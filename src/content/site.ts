@@ -4,7 +4,7 @@ export const siteIdentity: SiteIdentity = {
   ownerName: "Florian Lauer",
   primaryCtaHref: "https://www.linkedin.com/in/florian-lauer/",
   heroImage: {
-    src: "/hero-1.jpeg",
+    src: "/hero-5.jpeg",
   },
   contactEmail: "contact@flauercase.dev",
 };
