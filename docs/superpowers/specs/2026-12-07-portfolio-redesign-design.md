@@ -33,7 +33,7 @@ Il a écarté le rétro, l'éditorial, la typographie suisse, le bento, le trop 
 
 ## Système visuel
 
-- **Fond.** Brun très sombre et uni, sans dégradé ni halo : le détecteur `impeccable` signale un halo radial sur fond sombre comme un signe de design généré. Seule la bande du parcours est un cran plus claire. Les tokens `.dark` de `src/styles.css` deviennent la base. Un mode clair reste possible plus tard, mais il ne fait pas partie de cette refonte.
+- **Fond.** Brun très sombre et uni, sans dégradé ni halo : le détecteur `impeccable` signale un halo radial sur fond sombre comme un signe de design généré. Seule la bande du parcours est un cran plus claire. Le site n'a qu'un thème, ses couleurs sont dans `:root` de `src/styles.css`. Un mode clair reste possible plus tard, mais il ne fait pas partie de cette refonte.
 - **Couleurs.** Une palette bois et sable tirée de la photo du haut de page :
 
   | Rôle               | Valeur                                                              |
