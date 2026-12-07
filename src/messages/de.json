@@ -345,6 +345,11 @@
       "img-9572": "Tayrona-Nationalpark, Kolumbien",
       "img-9611": "Cartagena, Kolumbien",
       "auroras-laponie": "Lappland, Finnland"
+    },
+    "filter": {
+      "label": "Nach Land filtern",
+      "all": "Alle",
+      "result": "{count, plural, one {# Foto} other {# Fotos}}"
     }
   },
   "travel": {

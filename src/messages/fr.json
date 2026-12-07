@@ -345,6 +345,11 @@
       "img-9572": "Parc national de Tayrona, Colombie",
       "img-9611": "Carthagène, Colombie",
       "auroras-laponie": "Laponie, Finlande"
+    },
+    "filter": {
+      "label": "Filtrer par pays",
+      "all": "Tous",
+      "result": "{count, plural, one {# photo} other {# photos}}"
     }
   },
   "travel": {

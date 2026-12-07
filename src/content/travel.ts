@@ -1,5 +1,6 @@
 import type { CountryCode, TravelRegion, VisitedCountry } from "@/types/travel";
 import { galleryItems } from "@/content/gallery";
+import type { GallerySearch } from "@/types/gallery";
 
 export type { CountryCode, TravelRegion, VisitedCountry } from "@/types/travel";
 
@@ -34,10 +35,17 @@ export function countVisitedIn(region: TravelRegion): number {
   return visitedCountries.filter((country) => country.region === region).length;
 }
 
+export const galleryCountries: readonly { code: CountryCode; count: number }[] =
+  visitedCountries.flatMap(({ code }) => {
+    const count = galleryItems.filter((item) => item.country === code).length;
+    return count > 0 ? [{ code, count }] : [];
+  });
+
 export const countriesWithPhotos: ReadonlySet<CountryCode> = new Set(
-  galleryItems.map((item) => item.country),
+  galleryCountries.map(({ code }) => code),
 );
 
-export function isCountryCode(value: unknown): value is CountryCode {
-  return visitedCountries.some((country) => country.code === value);
+/** The router merges the raw search into the result, so a rejected value must be set to undefined. */
+export function parseGallerySearch({ pays }: Record<string, unknown>): GallerySearch {
+  return { pays: galleryCountries.find(({ code }) => code === pays)?.code };
 }
