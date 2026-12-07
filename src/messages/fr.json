@@ -17,8 +17,7 @@
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
-    "openInNewTab": "(ouvre dans un nouvel onglet)",
-    "skillsForChapter": "Compétences"
+    "openInNewTab": "(ouvre dans un nouvel onglet)"
   },
   "hero": {
     "role": "Senior Fullstack Engineer",
