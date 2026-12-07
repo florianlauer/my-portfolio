@@ -2,7 +2,7 @@ import createGlobe from "cobe";
 import { countriesWithPhotos, visitedCountries, type CountryCode } from "@/content/travel";
 import { MARKER_ELEVATION, phiFacing, projectLocation } from "./projection";
 
-const ACCENT_RGB: [number, number, number] = [0.159, 0.13, 0.106];
+const SEA_RGB: [number, number, number] = [0.24, 0.2, 0.16];
 const PRIMARY_RGB: [number, number, number] = [0.923, 0.751, 0.482];
 const BACKGROUND_RGB: [number, number, number] = [0.08, 0.06, 0.044];
 
@@ -44,8 +44,8 @@ export function mountGlobe({
     dark: 0,
     diffuse: 1.2,
     mapSamples: 16000,
-    mapBrightness: 6,
-    baseColor: ACCENT_RGB,
+    mapBrightness: 8,
+    baseColor: SEA_RGB,
     markerColor: PRIMARY_RGB,
     glowColor: BACKGROUND_RGB,
     markerElevation: MARKER_ELEVATION,
