@@ -15,7 +15,7 @@ export function SiteFooter({ year }: SiteFooterProps): React.JSX.Element {
   const currentLocale = useLocale();
 
   return (
-    <footer className="relative z-10 mt-12 border-t border-border/40 bg-background/40 py-10">
+    <footer className="mt-12 border-t border-border py-10">
       <div className="mx-auto max-w-5xl px-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-muted-foreground">
           © {year} {t("ownerLabel")}
