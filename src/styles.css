@@ -17,6 +17,7 @@
 
 @theme {
   --breakpoint-split: 54rem;
+  --container-content: 77.5rem;
 }
 
 @theme inline {

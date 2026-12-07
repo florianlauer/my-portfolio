@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createTranslator, useTranslations } from "use-intl";
+import { PageHeader } from "@/components/page-shell/PageHeader";
 import { PageShell } from "@/components/page-shell/PageShell";
 import { Link } from "@/i18n/navigation";
 import { pageHead } from "@/i18n/metadata";
@@ -25,10 +26,7 @@ function AProposPage(): React.JSX.Element {
   return (
     <PageShell>
       <div>
-        <header className="mb-10">
-          <h1 className="text-3xl font-semibold tracking-tight">{t("pageTitle")}</h1>
-          <p className="mt-2 text-lg text-muted-foreground">{t("pageSubtitle")}</p>
-        </header>
+        <PageHeader title={t("pageTitle")} subtitle={t("pageSubtitle")} className="mb-10" />
 
         <div className="space-y-8">
           {aboutSectionIds.map((id) => (
