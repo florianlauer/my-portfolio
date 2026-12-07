@@ -1,6 +1,6 @@
 # Refonte du portfolio : design
 
-Date : 2026-12-07. Statut : à valider.
+Date : 2026-12-07. Statut : validé.
 
 ## Objectif
 
@@ -12,12 +12,14 @@ Le positionnement ne change pas. Florian est d'abord Senior Fullstack. Le profil
 
 C'est la direction A, « produit premium », avec un seul moment fort repris de la direction B : le parcours.
 
+La maquette de référence est `~/Documents/perso/portfolio-inspiration/mocks/fable/mock-a2.html` (captures `mock-a2-1440.png` et `mock-a2-390.png` dans le même dossier). Florian l'a validée le 2026-12-07. Quand cette spec et la maquette divergent, la maquette fait foi pour le rendu et la spec pour le contenu.
+
 Florian a passé en revue environ 240 portfolios dans la visionneuse de `~/Documents/perso/portfolio-inspiration/`, et en a aimé 22. Ce qui revient dans ses choix :
 
 - Des projets présentés comme des produits, avec une vraie capture, le besoin et un chiffre d'usage : [crllect.dev](https://crllect.dev), [mouayedbelkhir.vercel.app](https://mouayedbelkhir.vercel.app), [ferhatsn.fr](https://ferhatsn.fr), [yorben.me](https://yorben.me).
 - Un parcours raconté, avec l'année qui change au scroll : [mouayedbelkhir.vercel.app](https://mouayedbelkhir.vercel.app), [heyshaun.fr](https://heyshaun.fr), [ayush-yadav.com](https://ayush-yadav.com).
 - Une part humaine faite de photos, de passions et de voyages : [bsodium.fr](https://bsodium.fr), [olli.works](https://olli.works), [gabrielthecode.com](https://gabrielthecode.com).
-- Un fond sombre avec un seul dégradé doux : [crllect.dev](https://crllect.dev), [hellohaylee.com](https://hellohaylee.com).
+- Un fond sombre et sobre : [crllect.dev](https://crllect.dev), [hellohaylee.com](https://hellohaylee.com).
 
 Il a écarté le rétro, l'éditorial, la typographie suisse, le bento, le trop neutre ([kaicsm.dev](https://kaicsm.dev)), le trop brillant ([shivypatel.com](https://shivypatel.com)), le futuriste ([othmaro.dev](https://othmaro.dev)), l'effet papier ([sulayman-bowles.dev](https://sulayman-bowles.dev)) et le doublon de LinkedIn.
 
@@ -31,10 +33,25 @@ Il a écarté le rétro, l'éditorial, la typographie suisse, le bento, le trop 
 
 ## Système visuel
 
-- **Fond.** Sombre par défaut, avec un seul dégradé fixe et lent derrière la page. Les tokens `.dark` de `src/styles.css` deviennent la base. Un mode clair reste possible plus tard, mais il ne fait pas partie de cette refonte.
-- **Couleurs.** Un fond quasi noir légèrement bleuté, un texte presque blanc, un gris pour le texte secondaire et une seule couleur d'accent. L'accent est choisi au lot 1 sur une maquette du haut de page.
-- **Typographie.** Une seule famille sans-serif pour les titres et le texte, choisie au lot 1 entre Geist et Instrument Sans. Une police mono sert aux petits libellés, comme les années, la ligne tech des projets et les dates. Les polices restent auto-hébergées avec `@fontsource-variable`.
-- **Surfaces.** Les cartes sont légèrement plus claires que le fond, avec une bordure d'un pixel à faible contraste. Pas d'ombre colorée ni de lueur.
+- **Fond.** Brun très sombre et uni, sans dégradé ni halo : le détecteur `impeccable` signale un halo radial sur fond sombre comme un signe de design généré. Seule la bande du parcours est un cran plus claire. Les tokens `.dark` de `src/styles.css` deviennent la base. Un mode clair reste possible plus tard, mais il ne fait pas partie de cette refonte.
+- **Couleurs.** Une palette bois et sable tirée de la photo du haut de page :
+
+  | Rôle | Valeur |
+  |---|---|
+  | fond | `oklch(17.5% 0.012 62)` |
+  | bande du parcours | `oklch(19.5% 0.014 62)` |
+  | surface | `oklch(21% 0.014 62)` |
+  | surface au survol | `oklch(25.5% 0.016 62)` |
+  | filets et bordures | `oklch(31% 0.016 62)` |
+  | texte | `oklch(94.5% 0.014 82)` |
+  | texte secondaire | `oklch(79% 0.02 78)` |
+  | texte tertiaire | `oklch(67% 0.02 75)` |
+  | années estompées | `oklch(40% 0.018 68)`, décoratives et masquées aux lecteurs d'écran |
+  | accent sable | `oklch(83% 0.1 78)`, survol `oklch(88% 0.09 80)` |
+  | texte sur accent | `oklch(22% 0.03 70)` |
+
+- **Typographie.** Host Grotesk pour les titres et le texte, DM Mono pour les données (ligne tech, lieux, mois). La mono ne sert jamais de libellé au-dessus d'un titre. Les polices restent auto-hébergées avec `@fontsource-variable`.
+- **Surfaces.** Rayon de 6 px partout. Boutons rectangulaires. Les blocs se séparent par des filets d'un pixel et par l'espace, pas par des cartes empilées. Pas d'ombre colorée ni de lueur. Tout conteneur bordé ou coloré garde au moins 12 px de marge intérieure.
 
 ## Animations
 
@@ -42,7 +59,7 @@ Toutes passent par `motion`, déjà installé.
 
 - Les blocs apparaissent au scroll avec un fondu et une translation de 12 px. `ScrollReveal` est remplacé ou réécrit sur `motion`.
 - Dans le parcours, l'année reste fixée à l'écran et change de chapitre en chapitre (voir plus bas).
-- Les captures de projets réagissent au survol par un léger zoom, et la carte s'éclaircit.
+- Les captures de projets réagissent au survol par un léger zoom.
 - Le globe tourne lentement.
 - Quand le système demande moins d'animations (`prefers-reduced-motion`), rien ne bouge et tout s'affiche directement.
 
@@ -55,12 +72,12 @@ La barre de progression du scroll (`ScrollProgressBar`) disparaît, sauf si elle
 - Le nom, puis le titre « Senior Fullstack Engineer » et une seconde ligne « Tech Lead & Team Manager ». L'entreprise n'apparaît pas ici.
 - Une phrase sur le solo builder, qui fait le lien avec la section projets.
 - Deux chiffres : 9 ans d'expérience et 3 projets perso en ligne. Le second passe à 4 quand padel-matchmaking rejoindra la section projets.
-- Une petite photo fixe, sans animation.
+- La photo de Florian (`public/hero-5.jpeg`) en grand portrait 5:6 à droite, environ 500 px de large sur desktop, sans animation. Le nom s'affiche en très grand à gauche.
 - Deux boutons : « Voir les projets » et « Me contacter ».
 
 ### 2. Projets
 
-Trois grandes cartes, dans cet ordre : beercaps, table-des-recettes, prosed. Chaque carte contient une capture réelle du site, le nom, trois lignes (« Le besoin », « Qui l'utilise », « Ce que ça fait »), un chiffre, une ligne tech en mono et un lien vers le site.
+Titre « Trois outils que j'utilise vraiment ». Trois rangées, dans cet ordre : beercaps, table-des-recettes, prosed. Chaque rangée alterne la capture à gauche puis à droite, sans carte autour. Elle contient une capture réelle du site, le nom, le chiffre en accent, trois lignes (« Le besoin », « Qui l'utilise », « Ce que ça fait »), une ligne tech en mono et un lien vers le site.
 
 |                                                                 | Le besoin                                                                       | Qui l'utilise                                              | Ce que ça fait                                                                                                    | Chiffre        |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -72,16 +89,16 @@ Les données structurelles (id, URL, chemin de la capture, technos, chiffre) von
 
 ### 3. Parcours
 
-Sur desktop, l'année reste fixée dans la colonne de gauche pendant que les chapitres défilent à droite. Elle change avec une courte transition quand un chapitre passe au centre de l'écran. Sur mobile, l'année s'affiche en tête de chaque chapitre, sans effet fixe. Aucun trait vertical coloré.
+Sur desktop, une roue d'années reste fixée dans la colonne de gauche pendant que les chapitres défilent à droite. L'année active est nette, l'année précédente et la suivante sont estompées au-dessus et en dessous, et la roue tourne quand un chapitre passe au centre de l'écran. Chaque année porte son mois en DM Mono à sa droite, sur la ligne de base, pour distinguer les deux étapes de 2019. Le mois actif est en sable. Sur mobile, chaque chapitre commence par « mois année », sans roue. Aucun trait vertical coloré.
 
-| Année | Chapitre                                              | Changement de contenu            |
-| ----- | ----------------------------------------------------- | -------------------------------- |
-| 2017  | Nancy, Pharmagest : stage, puis analyste développeur  | aucun                            |
-| 2019  | Birmingham, PM Connect                                | aucun                            |
-| 2019  | Lille, Sencrop, développeur fullstack                 | « Six ans » devient « Sept ans » |
-| 2022  | Sencrop, Tech Lead & Team Manager                     | nouveau chapitre                 |
+| Date | Chapitre | Changement de contenu |
+|---|---|---|
+| avr. 2017 | Nancy, Pharmagest : stage, puis analyste développeur | aucun |
+| févr. 2019 | Birmingham, PM Connect | aucun |
+| oct. 2019 | Lille, Sencrop, développeur fullstack | « Six ans » devient « Sept ans » |
+| sept. 2022 | Sencrop, Tech Lead & Team Manager | nouveau chapitre : « Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code. » Étiquettes : Management, Design system, Architecture |
 
-`journeyChapterIds` gagne un quatrième id. Chaque chapitre reçoit son année dans `src/content/journey.ts`.
+`journeyChapterIds` gagne un quatrième id. Chaque chapitre reçoit son année et son mois dans `src/content/journey.ts`.
 
 ### 4. Stack
 
@@ -92,7 +109,7 @@ Une version courte de la section actuelle, avec un lien vers `/stack`.
 Cette section fusionne les passions, un aperçu de la galerie et le globe.
 
 - **Passions.** Sport, side projects et voyage, en texte court et sans emojis. Le texte voyage est recalculé à partir de la liste des pays.
-- **Aperçu de la galerie.** Six photos et un lien vers `/galerie`.
+- **Aperçu de la galerie.** Quatre à six photos et un lien vers `/galerie`. Ces photos-là reçoivent un traitement de type photographie professionnelle (étalonnage chaud accordé à la palette, noirs légèrement relevés, contraste doux), pour gommer l'effet « photo de téléphone ». Le traitement est fait une fois par un script qui écrit des fichiers dérivés dans `public/home/`. Il ne s'applique qu'à la home : `/galerie` garde les originaux. Le réglage exact se choisit au lot 4 sur une comparaison avant et après.
 - **Globe.** Fait avec [cobe](https://github.com/shuding/cobe) (environ 5 Ko, WebGL), avec un marqueur par pays visité. Il tourne lentement et se fait glisser. Un clic sur un pays qui a des photos ouvre `/galerie` filtrée sur ce pays. Le globe ne se charge qu'à l'entrée de la section dans l'écran. Sans WebGL, ou quand le système demande moins d'animations, une image fixe le remplace. Le globe se rend seulement côté client, et le serveur rend l'image fixe à sa place pour que l'hydratation corresponde.
 
 Pays visités, en plus de la France : Royaume-Uni, Allemagne, Autriche, Belgique, Pays-Bas, Espagne, Italie, Suède, Malte, Tchéquie, Hongrie, Croatie, Finlande, Albanie, États-Unis, Guatemala, Belize, Brésil, Colombie, Inde, Malaisie, Vietnam, Cambodge. La liste va dans `src/content/travel.ts` avec le code ISO et les coordonnées de chaque pays.
@@ -125,8 +142,7 @@ Chaque lot donne une PR. Le site reste publiable entre deux lots.
 
 ## Questions ouvertes
 
-- Le rôle de manager date au plus tard de début 2023 d'après Slack : Florian fait passer l'entretien de recrutement de Renaud en janvier 2023, et Thomas Le Blan lui écrit « en tant que manager » en janvier 2024. Le titre officiel User XP Software Team Manager date de septembre 2026. Le quatrième chapitre couvre donc les deux rôles, et son texte situe le management à partir de 2023. À confirmer par Florian.
-- La police (Geist ou Instrument Sans) et la couleur d'accent, à trancher au lot 1 sur une maquette.
+- Le réglage du traitement photo de la home, au lot 4.
 
 ## Hors périmètre
 
