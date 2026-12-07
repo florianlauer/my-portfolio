@@ -1,10 +1,7 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · produktorientiert",
-    "heroSubtitle": "Senior Fullstack-Entwickler, ~9 Jahre Erfahrung, mit Embedded-Hintergrund. Ich arbeite eng mit PMs und Designern und schaue gerne auf die Zahlen, bevor ich Code anfasse.",
-    "heroImageAlt": "Portraitfoto von Florian Lauer",
-    "primaryCta": "Kontakt aufnehmen"
+    "heroImageAlt": "Portraitfoto von Florian Lauer"
   },
   "nav": {
     "about": "Über mich",
@@ -20,14 +17,22 @@
   "a11y": {
     "skipToContent": "Zum Inhalt springen",
     "openInNewTab": "(öffnet in neuem Tab)",
-    "goToStackSection": "Zum Stack-Abschnitt springen",
-    "stackPrincipaleLabel": "Haupt-Stack",
     "visualLocationPrefix": "Ortsdarstellung",
     "skillsForChapter": "Kompetenzen",
     "flagOf": "Flagge von {label}"
   },
   "hero": {
-    "viewStackButton": "Stack ansehen"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "Nebenbei baue ich allein Tools, die ich wirklich brauche, und stelle sie online.",
+    "viewProjects": "Projekte ansehen",
+    "contactMe": "Kontakt aufnehmen",
+    "location": "Lille, Frankreich",
+    "facts": {
+      "experienceValue": "9 Jahre",
+      "experienceLabel": "Erfahrung",
+      "projectsLabel": "{count, plural, one {privates Projekt online} other {private Projekte online}}"
+    }
   },
   "projects": {
     "title": "Drei Tools, die ich wirklich nutze",

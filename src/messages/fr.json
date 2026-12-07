@@ -1,10 +1,7 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · orienté produit",
-    "heroSubtitle": "Dev fullstack senior, ~9 ans d'XP, formation en embarqué. Je code aux côtés des PM et designers, et j'aime regarder les chiffres avant de toucher au code.",
-    "heroImageAlt": "Photo de Florian Lauer",
-    "primaryCta": "Me contacter"
+    "heroImageAlt": "Photo de Florian Lauer"
   },
   "nav": {
     "about": "À propos",
@@ -20,14 +17,22 @@
   "a11y": {
     "skipToContent": "Aller au contenu",
     "openInNewTab": "(ouvre dans un nouvel onglet)",
-    "goToStackSection": "Aller à la section Stack",
-    "stackPrincipaleLabel": "Stack principale",
     "visualLocationPrefix": "Visuel lieu",
     "skillsForChapter": "Compétences",
     "flagOf": "Drapeau de {label}"
   },
   "hero": {
-    "viewStackButton": "Voir la stack"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "À côté, je construis seul des outils dont j'ai vraiment besoin, et je les mets en ligne.",
+    "viewProjects": "Voir les projets",
+    "contactMe": "Me contacter",
+    "location": "Lille, France",
+    "facts": {
+      "experienceValue": "9 ans",
+      "experienceLabel": "d'expérience",
+      "projectsLabel": "{count, plural, one {projet perso en ligne} other {projets perso en ligne}}"
+    }
   },
   "projects": {
     "title": "Trois outils que j'utilise vraiment",

@@ -1,10 +1,7 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · product-driven",
-    "heroSubtitle": "Senior fullstack dev, ~9 years of XP, embedded software background. I code alongside PMs and designers, and I like to look at the numbers before touching the code.",
-    "heroImageAlt": "Photo of Florian Lauer",
-    "primaryCta": "Get in touch"
+    "heroImageAlt": "Photo of Florian Lauer"
   },
   "nav": {
     "about": "About",
@@ -20,14 +17,22 @@
   "a11y": {
     "skipToContent": "Skip to content",
     "openInNewTab": "(opens in a new tab)",
-    "goToStackSection": "Go to Stack section",
-    "stackPrincipaleLabel": "Main stack",
     "visualLocationPrefix": "Location visual",
     "skillsForChapter": "Skills",
     "flagOf": "Flag of {label}"
   },
   "hero": {
-    "viewStackButton": "View the stack"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "On the side, I build tools I actually need, on my own, and put them online.",
+    "viewProjects": "See the projects",
+    "contactMe": "Get in touch",
+    "location": "Lille, France",
+    "facts": {
+      "experienceValue": "9 years",
+      "experienceLabel": "of experience",
+      "projectsLabel": "{count, plural, one {side project live} other {side projects live}}"
+    }
   },
   "projects": {
     "title": "Three tools I actually use",
