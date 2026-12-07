@@ -42,7 +42,7 @@ export function ScrollReveal({
         "scroll-reveal transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none",
         isVisible
           ? "scroll-reveal-visible"
-          : "scroll-reveal-hidden will-change-[opacity,transform] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100",
+          : "scroll-reveal-hidden will-change-[opacity,transform]",
         className,
       )}
     >

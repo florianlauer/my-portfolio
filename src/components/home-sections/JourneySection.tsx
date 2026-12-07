@@ -8,18 +8,6 @@ type JourneyVisual = {
   imageSrc?: string;
 };
 
-const chapterAccent: Record<string, { badge: string; border: string }> = {
-  depart: {
-    badge: "bg-amber-100/50 text-amber-600/80 dark:bg-amber-900/20 dark:text-amber-400/70",
-    border: "border-t-amber-500",
-  },
-  expansion: {
-    badge: "bg-sky-100/50 text-sky-600/80 dark:bg-sky-900/20 dark:text-sky-400/70",
-    border: "border-t-sky-500",
-  },
-  aujourdhui: { badge: "bg-primary/10 text-primary", border: "border-t-primary" },
-};
-
 const visualByKey: Record<string, JourneyVisual> = {
   "france-pin": { icon: "🇫🇷", label: "France" },
   "lorraine-flag": {
@@ -41,15 +29,8 @@ export const JourneySection = (): React.JSX.Element => {
   const tA11y = useTranslations("a11y");
 
   return (
-    <section
-      id="parcours"
-      aria-labelledby="journey-title"
-      className="scroll-mt-24 rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm"
-    >
-      <h2
-        id="journey-title"
-        className="border-l-2 border-primary pl-3 text-2xl font-semibold tracking-tight"
-      >
+    <section id="parcours" aria-labelledby="journey-title" className="scroll-mt-24 py-8 md:py-12">
+      <h2 id="journey-title" className="text-3xl font-medium tracking-tight">
         {t("sectionTitle")}
       </h2>
 
@@ -64,7 +45,7 @@ export const JourneySection = (): React.JSX.Element => {
           return (
             <article
               key={id}
-              className={`rounded-xl border border-border/70 border-t-2 p-4 transition-all duration-200 pointer-hover:-translate-y-1 pointer-hover:shadow-md pointer-hover:border-border md:pointer-hover:scale-[1.02] ${chapterAccent[id]?.border ?? ""}`}
+              className="rounded-lg border border-border p-4 transition-colors duration-200 pointer-hover:bg-card"
             >
               {chapterVisual?.imageSrc ? (
                 <FlagImage
@@ -80,17 +61,14 @@ export const JourneySection = (): React.JSX.Element => {
                 </p>
               )}
               <h3 className="mt-2 text-lg font-medium">{title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{location}</p>
+              <p className="mt-1 font-mono text-sm text-subtle">{location}</p>
               <p className="mt-3 text-sm text-muted-foreground">{description}</p>
               <ul
-                className="mt-4 flex flex-wrap gap-2"
+                className="mt-4 flex flex-wrap gap-x-3 gap-y-1"
                 aria-label={`${tA11y("skillsForChapter")} - ${title}`}
               >
                 {structure.skills.map((skill) => (
-                  <li
-                    key={`${id}-${skill}`}
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${chapterAccent[id]?.badge ?? "bg-secondary text-secondary-foreground"}`}
-                  >
+                  <li key={`${id}-${skill}`} className="font-mono text-xs text-subtle">
                     {skill}
                   </li>
                 ))}

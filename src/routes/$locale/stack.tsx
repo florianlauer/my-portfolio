@@ -25,7 +25,7 @@ function StackPage(): React.JSX.Element {
 
   return (
     <PageShell containerClassName="max-w-7xl">
-      <div className="rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm">
+      <div>
         <h1 className="mb-6 text-3xl font-semibold tracking-tight">{t("pageTitle")}</h1>
         <StackGraph data={stackGraph} />
       </div>

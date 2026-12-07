@@ -23,12 +23,9 @@ export const HeroSection = ({
   const ctaHref: string = primaryContactLink?.href ?? siteIdentity.primaryCtaHref;
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm"
-    >
+    <section aria-labelledby="hero-title" className="py-8 md:py-12">
       <div className="grid items-center gap-6 md:grid-cols-[140px_1fr]">
-        <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-border md:h-36 md:w-36">
+        <div className="relative h-28 w-28 overflow-hidden rounded-lg border border-border md:h-36 md:w-36">
           <Image
             src={siteIdentity.heroImage.src}
             alt={tSite("heroImageAlt")}
@@ -51,7 +48,7 @@ export const HeroSection = ({
       </div>
 
       <p
-        className="mt-6 text-sm font-semibold text-foreground/70 tracking-wide"
+        className="mt-6 font-mono text-sm text-muted-foreground"
         aria-label={tA11y("stackPrincipaleLabel")}
       >
         {stackLine}

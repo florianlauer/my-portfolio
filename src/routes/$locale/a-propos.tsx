@@ -24,7 +24,7 @@ function AProposPage(): React.JSX.Element {
 
   return (
     <PageShell>
-      <div className="rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm">
+      <div>
         <header className="mb-10">
           <h1 className="text-3xl font-semibold tracking-tight">{t("pageTitle")}</h1>
           <p className="mt-2 text-lg text-muted-foreground">{t("pageSubtitle")}</p>

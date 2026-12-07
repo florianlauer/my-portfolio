@@ -122,12 +122,20 @@
 
 .scroll-reveal-hidden {
   opacity: 0;
-  transform: translateY(1.5rem) scale(0.98);
+  transform: translateY(12px);
 }
 
 .scroll-reveal-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
+}
+
+/* Unlayered, so Tailwind's motion-reduce utilities could not override the hidden state. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Galerie infinite scroll : apparition par ligne en bas */

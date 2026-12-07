@@ -6,15 +6,8 @@ export const PassionsSection = (): React.JSX.Element => {
   const t = useTranslations("passions");
 
   return (
-    <section
-      id="passions"
-      aria-labelledby="passions-title"
-      className="scroll-mt-24 rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm"
-    >
-      <h2
-        id="passions-title"
-        className="border-l-2 border-primary pl-3 text-2xl font-semibold tracking-tight"
-      >
+    <section id="passions" aria-labelledby="passions-title" className="scroll-mt-24 py-8 md:py-12">
+      <h2 id="passions-title" className="text-3xl font-medium tracking-tight">
         {t("title")}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">{t("subtitle")}</p>
@@ -25,7 +18,7 @@ export const PassionsSection = (): React.JSX.Element => {
           return (
             <article
               key={id}
-              className="rounded-xl border border-border/70 border-t-2 border-t-primary p-4 transition-all duration-200 pointer-hover:-translate-y-1 pointer-hover:shadow-md pointer-hover:border-border md:pointer-hover:scale-[1.02]"
+              className="rounded-lg border border-border p-4 transition-colors duration-200 pointer-hover:bg-card"
             >
               <h3 className="text-lg font-medium">{t(`blocks.${id}.title`)}</h3>
               <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
@@ -33,9 +26,7 @@ export const PassionsSection = (): React.JSX.Element => {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-muted-foreground/70 italic">
-                {t(`blocks.${id}.closing`)}
-              </p>
+              <p className="mt-3 text-xs text-subtle italic">{t(`blocks.${id}.closing`)}</p>
             </article>
           );
         })}
