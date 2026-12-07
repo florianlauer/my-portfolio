@@ -151,23 +151,6 @@
   }
 }
 
-/* Galerie infinite scroll : apparition par ligne en bas */
-@keyframes gallery-row-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.gallery-item-new {
-  animation: gallery-row-in 0.65s ease-out forwards;
-}
-
 /* HomeNav : taille pilotée par des custom properties (1 élément muté, cascade aux enfants) */
 .home-nav {
   padding: var(--nav-padding, 16px);

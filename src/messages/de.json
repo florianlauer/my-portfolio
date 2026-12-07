@@ -254,17 +254,12 @@
   "gallery": {
     "pageTitle": "Galerie",
     "pageSubtitle": "Von der Tatacoa-Wüste (Kolumbien) bis zu den Dünen der Lençóis Maranhenses (Nordosten Brasiliens), vom Fuego (Guatemala) bis zu den Polarlichtern in Lappland.",
-    "loadingLabel": "Galerie wird geladen",
-    "loadingText": "Lädt…",
     "gridLabel": "Fotogalerie",
-    "loadMore": "Mehr ansehen",
     "lightboxLabel": "Bild {current} von {total}: {caption}",
     "closeLabel": "Schließen",
     "prevLabel": "Vorheriges Bild",
     "nextLabel": "Nächstes Bild",
     "viewLargerLabel": "{caption} in voller Größe ansehen",
-    "endOfGallery": "Ende der Galerie — {count, plural, one {# Foto} other {# Fotos}}.",
-    "noPhotos": "Im Moment keine Fotos.",
     "captions": {
       "img-0039": "Caye Caulker, Belize",
       "img-0040": "Caye Caulker, Belize",

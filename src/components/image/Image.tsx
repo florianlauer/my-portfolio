@@ -2,10 +2,10 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { IMAGE_WIDTHS } from "./widths";
 
-// srcSet/loading/fetchPriority/decoding are derived here, so callers cannot pass them.
+// srcSet/fetchPriority/decoding are derived here, so callers cannot pass them.
 type ImageProps = Omit<
   ComponentProps<"img">,
-  "src" | "alt" | "srcSet" | "loading" | "fetchPriority" | "decoding"
+  "src" | "alt" | "srcSet" | "fetchPriority" | "decoding"
 > & {
   src: string;
   alt: string;
@@ -23,7 +23,16 @@ function optimizedUrl(src: string, width: number): string {
  * `<img>` with a responsive srcset served by Vercel Image Optimization (resize + AVIF/WebP).
  * Outside Vercel (dev, local preview) the original file is served as-is.
  */
-export function Image({ src, alt, fill, priority, sizes, className, ...props }: ImageProps) {
+export function Image({
+  src,
+  alt,
+  fill,
+  priority,
+  loading = "lazy",
+  sizes,
+  className,
+  ...props
+}: ImageProps) {
   const optimize = __VERCEL_IMAGES__ && src.startsWith("/");
   return (
     <img
@@ -34,7 +43,7 @@ export function Image({ src, alt, fill, priority, sizes, className, ...props }: 
         optimize ? IMAGE_WIDTHS.map((w) => `${optimizedUrl(src, w)} ${w}w`).join(", ") : undefined
       }
       sizes={sizes}
-      loading={priority ? "eager" : "lazy"}
+      loading={priority ? "eager" : loading}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={cn(fill && "absolute inset-0 size-full", className)}

@@ -6,6 +6,8 @@ export type GalleryItemId = keyof Messages["gallery"]["captions"];
 export type GalleryItemStructure = {
   id: GalleryItemId;
   src: string;
+  width: number;
+  height: number;
   country: CountryCode;
 };
 

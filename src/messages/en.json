@@ -254,17 +254,12 @@
   "gallery": {
     "pageTitle": "Gallery",
     "pageSubtitle": "From the Tatacoa desert (Colombia) to the dunes of Lençóis Maranhenses (Brazilian Northeast), from the Fuego (Guatemala) to the Lapland auroras.",
-    "loadingLabel": "Loading the gallery",
-    "loadingText": "Loading…",
     "gridLabel": "Photo gallery",
-    "loadMore": "View more",
     "lightboxLabel": "Image {current} of {total}: {caption}",
     "closeLabel": "Close",
     "prevLabel": "Previous image",
     "nextLabel": "Next image",
     "viewLargerLabel": "View {caption} in full size",
-    "endOfGallery": "End of gallery — {count, plural, one {# photo} other {# photos}}.",
-    "noPhotos": "No photos for now.",
     "captions": {
       "img-0039": "Caye Caulker, Belize",
       "img-0040": "Caye Caulker, Belize",

@@ -1,5 +1,6 @@
-import { Image } from "@/components/image/Image";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useCallback } from "react";
+import { Image } from "@/components/image/Image";
 import { createPortal } from "react-dom";
 import { useTranslations } from "use-intl";
 import { useSwipe } from "@/hooks/useSwipe";
@@ -61,9 +62,14 @@ export function Lightbox({
     closeBtnRef.current?.focus();
 
     return () => {
-      if (previouslyFocusedRef.current instanceof HTMLElement) {
-        previouslyFocusedRef.current.focus();
-      }
+      const previouslyFocused = previouslyFocusedRef.current;
+      const returnFocusTo =
+        previouslyFocused instanceof HTMLElement &&
+        previouslyFocused !== document.body &&
+        previouslyFocused.isConnected
+          ? previouslyFocused
+          : document.querySelector("main");
+      returnFocusTo?.focus({ preventScroll: true });
     };
   }, []);
 
@@ -107,7 +113,7 @@ export function Lightbox({
   return createPortal(
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 touch-none cursor-pointer"
+      className="fixed inset-0 z-50 flex cursor-pointer touch-none items-center justify-center bg-background/95 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={t("lightboxLabel", {
@@ -127,9 +133,9 @@ export function Lightbox({
         ref={closeBtnRef}
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-[max(1rem,env(safe-area-inset-top,1rem))] z-10 min-h-[44px] min-w-[44px] inline-flex items-center justify-center cursor-pointer rounded-md bg-white/10 px-3 py-2 text-white pointer-hover:bg-white/20 focus-visible:outline-2 focus-visible:ring-2 focus-visible:ring-white"
-        aria-label={closeLabel}
+        className="absolute top-[max(1rem,env(safe-area-inset-top,1rem))] right-4 z-10 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-background text-foreground transition-colors pointer-hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring px-3.5 text-[0.9375rem]"
       >
+        <X aria-hidden className="size-4" strokeWidth={1.5} />
         {closeLabel}
       </button>
       <button
@@ -138,10 +144,10 @@ export function Lightbox({
           e.stopPropagation();
           onPrev();
         }}
-        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center cursor-pointer rounded-md bg-white/10 px-3 py-2 text-white pointer-hover:bg-white/20 focus-visible:outline-2 focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute top-1/2 left-4 z-10 -translate-y-1/2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-background text-foreground transition-colors pointer-hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label={t("prevLabel")}
       >
-        ←
+        <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
       </button>
       <button
         type="button"
@@ -149,10 +155,10 @@ export function Lightbox({
           e.stopPropagation();
           onNext();
         }}
-        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center cursor-pointer rounded-md bg-white/10 px-3 py-2 text-white pointer-hover:bg-white/20 focus-visible:outline-2 focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute top-1/2 right-4 z-10 -translate-y-1/2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-background text-foreground transition-colors pointer-hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label={t("nextLabel")}
       >
-        →
+        <ArrowRight aria-hidden className="size-4" strokeWidth={1.5} />
       </button>
 
       <div className="relative z-0 h-full w-full overflow-hidden" role="presentation">
@@ -177,14 +183,17 @@ export function Lightbox({
                   <Image
                     src={item.src}
                     alt={item.alt}
-                    width={1200}
-                    height={800}
+                    width={item.width}
+                    height={item.height}
                     sizes="(max-width: 768px) 100vw, 80vw"
-                    className="max-h-[85vh] w-auto object-contain"
+                    className="max-h-[80vh] w-auto rounded-lg object-contain"
                     priority={idx === currentIndex}
                   />
-                  <p className="mt-2 text-center text-sm text-white/90">
-                    {item.caption} — {idx + 1} / {n}
+                  <p className="mt-3 flex items-baseline gap-3 text-[0.9375rem] text-muted-foreground">
+                    {item.caption}
+                    <span className="font-mono text-[0.8125rem] text-subtle">
+                      {idx + 1} / {n}
+                    </span>
                   </p>
                 </div>
               </div>
