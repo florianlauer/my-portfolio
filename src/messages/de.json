@@ -8,6 +8,7 @@
     "gallery": "Galerie",
     "ariaLabel": "Abschnittsnavigation",
     "sections": {
+      "projets": "Projekte",
       "parcours": "Werdegang",
       "stack": "Stack",
       "passions": "Leidenschaften",
