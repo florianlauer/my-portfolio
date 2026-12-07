@@ -27,6 +27,7 @@ export function HomeNav(): React.JSX.Element {
   const t = useTranslations("nav");
   const navRef = useRef<HTMLElement>(null);
   const leftFadeRef = useRef<HTMLDivElement>(null);
+  const rightFadeRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
@@ -40,7 +41,6 @@ export function HomeNav(): React.JSX.Element {
   const pathname = usePathname();
   const locale = useLocale();
 
-  // Indicateur de scroll gauche sur la nav
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
@@ -48,10 +48,19 @@ export function HomeNav(): React.JSX.Element {
       if (leftFadeRef.current) {
         leftFadeRef.current.style.opacity = nav.scrollLeft > 4 ? "1" : "0";
       }
+      if (rightFadeRef.current) {
+        const hiddenRight = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+        rightFadeRef.current.style.opacity = hiddenRight > 4 ? "1" : "0";
+      }
     };
     nav.addEventListener("scroll", handleNavScroll, { passive: true });
+    const resizeObserver = new ResizeObserver(handleNavScroll);
+    resizeObserver.observe(nav);
     handleNavScroll();
-    return () => nav.removeEventListener("scroll", handleNavScroll);
+    return () => {
+      nav.removeEventListener("scroll", handleNavScroll);
+      resizeObserver.disconnect();
+    };
   }, []);
 
   // Détection section active au scroll
@@ -316,7 +325,8 @@ export function HomeNav(): React.JSX.Element {
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-linear-to-l from-background/98 to-transparent rounded-r-lg"
+          ref={rightFadeRef}
+          className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-linear-to-l from-background/98 to-transparent rounded-r-lg opacity-0 transition-opacity duration-200"
           aria-hidden
         />
       </div>
