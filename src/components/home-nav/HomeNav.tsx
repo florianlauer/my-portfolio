@@ -218,7 +218,7 @@ export function HomeNav(): React.JSX.Element {
   }, []);
 
   return (
-    <div className="fixed left-0 right-0 top-8 z-30 px-4">
+    <div className="fixed left-0 right-0 top-8 z-30 px-6">
       <div className="relative mx-auto max-w-content">
         <nav
           ref={navRef}
