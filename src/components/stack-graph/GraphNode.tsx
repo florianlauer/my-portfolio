@@ -136,7 +136,7 @@ function GraphNodeImpl({
           transformBox: "fill-box",
           transition: reducedMotion
             ? "none"
-            : `opacity 400ms ease ${enterDelay}ms, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) ${enterDelay}ms`,
+            : `opacity 400ms ease ${enterDelay}ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1) ${enterDelay}ms`,
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -147,8 +147,7 @@ function GraphNodeImpl({
         {/* Hit area: invisible circle that guarantees a 44×44 touch target */}
         <circle r={hitRadius} fill="transparent" pointerEvents="all" />
 
-        {/* Visible circle — drop-shadow filter is hoisted into StackGraph <defs> as glow-${family} */}
-        <circle r={r} fill={color} fillOpacity={0.95} filter={`url(#glow-${node.family})`} />
+        <circle r={r} fill={color} fillOpacity={0.95} />
 
         {/* Icon or abbreviation */}
         {icon ? (

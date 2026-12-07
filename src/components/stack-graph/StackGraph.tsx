@@ -387,27 +387,6 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
             aria-hidden="true"
             style={{ touchAction: "none" }}
           >
-            {/* Shared filters: one drop-shadow per family (≤8) instead of per node (39+) */}
-            <defs>
-              {data.familyColors.map((fc) => (
-                <filter
-                  key={fc.family}
-                  id={`glow-${fc.family}`}
-                  x="-50%"
-                  y="-50%"
-                  width="200%"
-                  height="200%"
-                >
-                  <feDropShadow
-                    dx="0"
-                    dy="0"
-                    stdDeviation="4"
-                    floodColor={fc.color}
-                    floodOpacity="0.25"
-                  />
-                </filter>
-              ))}
-            </defs>
             {/* Background rect: zoom/pan target, click to clear focus */}
             <rect
               ref={bgRectRef}
