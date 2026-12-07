@@ -186,7 +186,7 @@ export function Lightbox({
                     width={item.width}
                     height={item.height}
                     sizes="(max-width: 768px) 100vw, 80vw"
-                    className="max-h-[80vh] w-auto rounded-lg object-contain"
+                    className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg object-contain"
                     priority={idx === currentIndex}
                   />
                   <p className="mt-3 flex items-baseline gap-3 text-[0.9375rem] text-muted-foreground">
