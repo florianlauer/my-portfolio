@@ -362,6 +362,34 @@
       "auroras-laponie": "Lapland, Finland"
     }
   },
+  "travel": {
+    "countries": {
+      "FR": "France",
+      "GB": "United Kingdom",
+      "DE": "Germany",
+      "AT": "Austria",
+      "BE": "Belgium",
+      "NL": "Netherlands",
+      "ES": "Spain",
+      "IT": "Italy",
+      "SE": "Sweden",
+      "MT": "Malta",
+      "CZ": "Czechia",
+      "HU": "Hungary",
+      "HR": "Croatia",
+      "FI": "Finland",
+      "AL": "Albania",
+      "US": "United States",
+      "GT": "Guatemala",
+      "BZ": "Belize",
+      "BR": "Brazil",
+      "CO": "Colombia",
+      "IN": "India",
+      "MY": "Malaysia",
+      "VN": "Vietnam",
+      "KH": "Cambodia"
+    }
+  },
   "contact": {
     "title": "Contact",
     "primaryChannel": "Main channel",
