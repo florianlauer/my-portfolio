@@ -118,7 +118,8 @@
   "about": {
     "pageTitle": "À propos",
     "pageSubtitle": "En dehors du code",
-    "viewMorePhotosLink": "Voir plus de photos →",
+    "portraitAlt": "Florian assis à une terrasse, dans une ruelle colorée",
+    "viewMorePhotosLink": "Voir plus de photos",
     "sections": {
       "intro": {
         "title": "Qui je suis",

@@ -118,7 +118,8 @@
   "about": {
     "pageTitle": "About",
     "pageSubtitle": "Outside of code",
-    "viewMorePhotosLink": "See more photos →",
+    "portraitAlt": "Florian sitting at a café table in a colorful street",
+    "viewMorePhotosLink": "See more photos",
     "sections": {
       "intro": {
         "title": "Who I am",

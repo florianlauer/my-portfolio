@@ -118,7 +118,8 @@
   "about": {
     "pageTitle": "Über mich",
     "pageSubtitle": "Außerhalb vom Code",
-    "viewMorePhotosLink": "Mehr Fotos ansehen →",
+    "portraitAlt": "Florian sitzt an einem Cafétisch in einer bunten Gasse",
+    "viewMorePhotosLink": "Mehr Fotos ansehen",
     "sections": {
       "intro": {
         "title": "Wer ich bin",
