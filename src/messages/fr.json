@@ -29,6 +29,38 @@
   "hero": {
     "viewStackButton": "Voir la stack"
   },
+  "projects": {
+    "title": "Trois outils que j'utilise vraiment",
+    "intro": "Chacun part d'un besoin concret, le mien ou celui de ma famille. Ils sont en ligne, et ils servent.",
+    "labels": {
+      "need": "Le besoin",
+      "users": "Qui l'utilise",
+      "does": "Ce que ça fait"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "+1000 capsules",
+        "need": "Montrer la collection de capsules de bière commencée en 2015",
+        "users": "Moi pour la saisie, tout le monde pour le musée public",
+        "does": "Je photographie une capsule, l'app l'identifie (Gemini et recherche vectorielle) et l'ajoute à la collection",
+        "screenshotAlt": "Page d'accueil de beercaps : des capsules de bière en 3D sur fond bleu nuit"
+      },
+      "table-des-recettes": {
+        "figure": "+250 recettes",
+        "need": "Réunir les recettes de famille récupérées au fil des années dans des catalogues",
+        "users": "La famille",
+        "does": "Un site de recettes avec recherche",
+        "screenshotAlt": "La table des recettes : index alphabétique de 260 recettes avec recherche"
+      },
+      "prosed": {
+        "figure": "open source",
+        "need": "Corriger ses textes sans les envoyer à un serveur",
+        "users": "Moi tous les jours, et c'est open source",
+        "does": "Souligne les fautes dans le navigateur et dans les apps macOS et Windows, avec un modèle local",
+        "screenshotAlt": "Site de prosed : un correcteur de grammaire qui tourne sur la machine"
+      }
+    }
+  },
   "journey": {
     "sectionTitle": "Parcours",
     "chapters": {

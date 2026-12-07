@@ -7,6 +7,7 @@ import { ContactSection } from "@/components/home-sections/ContactSection";
 import { HeroSection } from "@/components/home-sections/HeroSection";
 import { JourneySection } from "@/components/home-sections/JourneySection";
 import { PassionsSection } from "@/components/home-sections/PassionsSection";
+import { ProjectsSection } from "@/components/home-sections/ProjectsSection";
 import { heroStack, siteIdentity } from "@/content/site";
 import { primaryContactLink, socialLinks } from "@/content/socialLinks";
 import { pageHead } from "@/i18n/metadata";
@@ -28,10 +29,12 @@ export const Route = createFileRoute("/$locale/")({
 
 function HomePage(): React.JSX.Element {
   return (
-    <PageShell>
+    <PageShell containerClassName="max-w-310">
       <ScrollReveal immediate>
         <HeroSection heroStack={heroStack} primaryContactLink={primaryContactLink} />
       </ScrollReveal>
+
+      <ProjectsSection />
 
       <ScrollReveal>
         <JourneySection />

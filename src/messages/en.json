@@ -29,6 +29,38 @@
   "hero": {
     "viewStackButton": "View the stack"
   },
+  "projects": {
+    "title": "Three tools I actually use",
+    "intro": "Each one started from a real need, mine or my family's. They are live, and they get used.",
+    "labels": {
+      "need": "The need",
+      "users": "Who uses it",
+      "does": "What it does"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "1,000+ bottle caps",
+        "need": "Show the beer cap collection started in 2015",
+        "users": "Me for data entry, everyone for the public museum",
+        "does": "I photograph a cap, the app identifies it (Gemini and vector search) and adds it to the collection",
+        "screenshotAlt": "beercaps home page: 3D beer caps on a midnight blue background"
+      },
+      "table-des-recettes": {
+        "figure": "250+ recipes",
+        "need": "Bring together the family recipes collected over the years from catalogues",
+        "users": "The family",
+        "does": "A recipe site with search",
+        "screenshotAlt": "La table des recettes: an alphabetical index of 260 recipes with search"
+      },
+      "prosed": {
+        "figure": "open source",
+        "need": "Proofread your writing without sending it to a server",
+        "users": "Me, every day, and it is open source",
+        "does": "Underlines mistakes in the browser and in macOS and Windows apps, with a local model",
+        "screenshotAlt": "prosed website: a grammar checker that runs on your machine"
+      }
+    }
+  },
   "journey": {
     "sectionTitle": "Journey",
     "chapters": {

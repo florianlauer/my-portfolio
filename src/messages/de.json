@@ -29,6 +29,38 @@
   "hero": {
     "viewStackButton": "Stack ansehen"
   },
+  "projects": {
+    "title": "Drei Tools, die ich wirklich nutze",
+    "intro": "Jedes entstand aus einem konkreten Bedarf, meinem oder dem meiner Familie. Sie sind online, und sie werden genutzt.",
+    "labels": {
+      "need": "Der Bedarf",
+      "users": "Wer es nutzt",
+      "does": "Was es macht"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "1.000+ Kronkorken",
+        "need": "Die 2015 begonnene Kronkorken-Sammlung zeigen",
+        "users": "Ich für die Erfassung, alle für das öffentliche Museum",
+        "does": "Ich fotografiere einen Kronkorken, die App erkennt ihn (Gemini und Vektorsuche) und fügt ihn der Sammlung hinzu",
+        "screenshotAlt": "Startseite von beercaps: 3D-Kronkorken auf nachtblauem Hintergrund"
+      },
+      "table-des-recettes": {
+        "figure": "250+ Rezepte",
+        "need": "Die über die Jahre aus Katalogen gesammelten Familienrezepte zusammenführen",
+        "users": "Die Familie",
+        "does": "Eine Rezeptseite mit Suche",
+        "screenshotAlt": "La table des recettes: alphabetischer Index mit 260 Rezepten und Suche"
+      },
+      "prosed": {
+        "figure": "Open Source",
+        "need": "Texte korrigieren, ohne sie an einen Server zu schicken",
+        "users": "Ich jeden Tag, und es ist Open Source",
+        "does": "Unterstreicht Fehler im Browser und in macOS- und Windows-Apps, mit einem lokalen Modell",
+        "screenshotAlt": "Website von prosed: eine Grammatikprüfung, die auf dem eigenen Rechner läuft"
+      }
+    }
+  },
   "journey": {
     "sectionTitle": "Werdegang",
     "chapters": {
