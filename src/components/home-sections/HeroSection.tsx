@@ -1,7 +1,6 @@
 import { Image } from "@/components/image/Image";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
-import { HeroImageParallax } from "@/components/hero/HeroImageParallax";
 import { siteIdentity } from "@/content/site";
 import type { HeroTech } from "@/types/site";
 import type { SocialLink } from "@/types/socialLinks";
@@ -29,18 +28,16 @@ export const HeroSection = ({
       className="rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm"
     >
       <div className="grid items-center gap-6 md:grid-cols-[140px_1fr]">
-        <HeroImageParallax>
-          <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-border md:h-36 md:w-36">
-            <Image
-              src={siteIdentity.heroImage.src}
-              alt={tSite("heroImageAlt")}
-              fill
-              priority
-              sizes="(min-width: 768px) 144px, 112px"
-              className="object-cover"
-            />
-          </div>
-        </HeroImageParallax>
+        <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-border md:h-36 md:w-36">
+          <Image
+            src={siteIdentity.heroImage.src}
+            alt={tSite("heroImageAlt")}
+            fill
+            priority
+            sizes="(min-width: 768px) 144px, 112px"
+            className="object-cover"
+          />
+        </div>
 
         <div>
           <p className="text-sm font-medium text-muted-foreground">{siteIdentity.ownerName}</p>

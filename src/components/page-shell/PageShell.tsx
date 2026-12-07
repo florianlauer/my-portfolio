@@ -1,6 +1,5 @@
 import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
-import { GlobalBackground } from "@/components/global-background/GlobalBackground";
 import { HomeNav } from "@/components/home-nav/HomeNav";
 
 type PageShellProps = {
@@ -10,7 +9,7 @@ type PageShellProps = {
 };
 
 /**
- * Coquille partagée pour les pages secondaires (à propos, galerie, stack).
+ * Shared shell for every page. The background is the plain body color.
  */
 export function PageShell({ children, containerClassName }: PageShellProps): React.JSX.Element {
   const tA11y = useTranslations("a11y");
@@ -21,7 +20,6 @@ export function PageShell({ children, containerClassName }: PageShellProps): Rea
       className="relative min-h-screen overflow-x-hidden text-foreground"
       tabIndex={-1}
     >
-      <GlobalBackground />
       <a
         href="#main-content"
         className="fixed left-4 top-4 z-100 -translate-y-20 rounded-md bg-primary px-4 py-2 text-primary-foreground shadow-md transition-transform focus-visible:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
