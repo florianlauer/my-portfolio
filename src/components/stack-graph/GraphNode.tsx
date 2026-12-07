@@ -173,7 +173,6 @@ function GraphNodeImpl({
               Math.round((r * 1.6) / Math.max(shortLabel.length * 0.55, 1)),
             )}
             fontWeight={600}
-            fontFamily="var(--font-dm-sans)"
           >
             {shortLabel}
           </text>

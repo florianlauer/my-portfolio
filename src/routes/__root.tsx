@@ -85,7 +85,7 @@ function RootDocument({ children }: { children: ReactNode }): React.JSX.Element 
     .replace(/&/g, "\\u0026");
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className="dark">
       <head>
         <HeadContent />
         {/* Umami, proxied through the /u route rule in vite.config.ts so ad blockers see a first-party script. */}
