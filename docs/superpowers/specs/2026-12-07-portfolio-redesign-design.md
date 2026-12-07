@@ -36,19 +36,19 @@ Il a écarté le rétro, l'éditorial, la typographie suisse, le bento, le trop 
 - **Fond.** Brun très sombre et uni, sans dégradé ni halo : le détecteur `impeccable` signale un halo radial sur fond sombre comme un signe de design généré. Seule la bande du parcours est un cran plus claire. Les tokens `.dark` de `src/styles.css` deviennent la base. Un mode clair reste possible plus tard, mais il ne fait pas partie de cette refonte.
 - **Couleurs.** Une palette bois et sable tirée de la photo du haut de page :
 
-  | Rôle | Valeur |
-  |---|---|
-  | fond | `oklch(17.5% 0.012 62)` |
-  | bande du parcours | `oklch(19.5% 0.014 62)` |
-  | surface | `oklch(21% 0.014 62)` |
-  | surface au survol | `oklch(25.5% 0.016 62)` |
-  | filets et bordures | `oklch(31% 0.016 62)` |
-  | texte | `oklch(94.5% 0.014 82)` |
-  | texte secondaire | `oklch(79% 0.02 78)` |
-  | texte tertiaire | `oklch(67% 0.02 75)` |
-  | années estompées | `oklch(40% 0.018 68)`, décoratives et masquées aux lecteurs d'écran |
-  | accent sable | `oklch(83% 0.1 78)`, survol `oklch(88% 0.09 80)` |
-  | texte sur accent | `oklch(22% 0.03 70)` |
+  | Rôle               | Valeur                                                              |
+  | ------------------ | ------------------------------------------------------------------- |
+  | fond               | `oklch(17.5% 0.012 62)`                                             |
+  | bande du parcours  | `oklch(19.5% 0.014 62)`                                             |
+  | surface            | `oklch(21% 0.014 62)`                                               |
+  | surface au survol  | `oklch(25.5% 0.016 62)`                                             |
+  | filets et bordures | `oklch(31% 0.016 62)`                                               |
+  | texte              | `oklch(94.5% 0.014 82)`                                             |
+  | texte secondaire   | `oklch(79% 0.02 78)`                                                |
+  | texte tertiaire    | `oklch(67% 0.02 75)`                                                |
+  | années estompées   | `oklch(40% 0.018 68)`, décoratives et masquées aux lecteurs d'écran |
+  | accent sable       | `oklch(83% 0.1 78)`, survol `oklch(88% 0.09 80)`                    |
+  | texte sur accent   | `oklch(22% 0.03 70)`                                                |
 
 - **Typographie.** Host Grotesk pour les titres et le texte, DM Mono pour les données (ligne tech, lieux, mois). La mono ne sert jamais de libellé au-dessus d'un titre. Les polices restent auto-hébergées avec `@fontsource-variable`.
 - **Surfaces.** Rayon de 6 px partout. Boutons rectangulaires. Les blocs se séparent par des filets d'un pixel et par l'espace, pas par des cartes empilées. Pas d'ombre colorée ni de lueur. Tout conteneur bordé ou coloré garde au moins 12 px de marge intérieure.
@@ -91,12 +91,12 @@ Les données structurelles (id, URL, chemin de la capture, technos, chiffre) von
 
 Sur desktop, une roue d'années reste fixée dans la colonne de gauche pendant que les chapitres défilent à droite. L'année active est nette, l'année précédente et la suivante sont estompées au-dessus et en dessous, et la roue tourne quand un chapitre passe au centre de l'écran. Chaque année porte son mois en DM Mono à sa droite, sur la ligne de base, pour distinguer les deux étapes de 2019. Le mois actif est en sable. Sur mobile, chaque chapitre commence par « mois année », sans roue. Aucun trait vertical coloré.
 
-| Date | Chapitre | Changement de contenu |
-|---|---|---|
-| avr. 2017 | Nancy, Pharmagest : stage, puis analyste développeur | aucun |
-| févr. 2019 | Birmingham, PM Connect | aucun |
-| oct. 2019 | Lille, Sencrop, développeur fullstack | « Six ans » devient « Sept ans » |
-| sept. 2022 | Sencrop, Tech Lead & Team Manager | nouveau chapitre : « Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code. » Étiquettes : Management, Design system, Architecture |
+| Date       | Chapitre                                             | Changement de contenu                                                                                                                                                                                       |
+| ---------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| avr. 2017  | Nancy, Pharmagest : stage, puis analyste développeur | aucun                                                                                                                                                                                                       |
+| févr. 2019 | Birmingham, PM Connect                               | aucun                                                                                                                                                                                                       |
+| oct. 2019  | Lille, Sencrop, développeur fullstack                | « Six ans » devient « Sept ans »                                                                                                                                                                            |
+| sept. 2022 | Sencrop, Tech Lead & Team Manager                    | nouveau chapitre : « Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code. » Étiquettes : Management, Design system, Architecture |
 
 `journeyChapterIds` gagne un quatrième id. Chaque chapitre reçoit son année et son mois dans `src/content/journey.ts`.
 
