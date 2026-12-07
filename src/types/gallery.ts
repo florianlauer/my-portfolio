@@ -22,3 +22,7 @@ export type GalleryPreviewPhoto = {
   height: number;
   wide: boolean;
 };
+
+export type GallerySearch = {
+  pays?: CountryCode;
+};

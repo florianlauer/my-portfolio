@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { Image } from "@/components/image/Image";
+import { TravelGlobe } from "@/components/travel-globe/TravelGlobe";
 import { galleryItems, galleryPreview } from "@/content/gallery";
-import { countVisitedIn, visitedCountries } from "@/content/travel";
+import { countVisitedIn, countriesWithPhotos, visitedCountries } from "@/content/travel";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { passionBlockIds } from "@/types/passions";
@@ -21,6 +22,7 @@ export const OffScreenSection = (): React.JSX.Element => {
     americas: countVisitedIn("americas"),
     asia: countVisitedIn("asia"),
   };
+  const countryNames = visitedCountries.map(({ code }) => tTravel(`countries.${code}`));
   const previewCountries = galleryPreview.flatMap(({ id }) => {
     const country = countryByPhoto.get(id);
     return country ? [tTravel(`countries.${country}`)] : [];
@@ -80,6 +82,45 @@ export const OffScreenSection = (): React.JSX.Element => {
               <ArrowRight aria-hidden className="size-[0.8em]" strokeWidth={1.5} />
             </Link>
           </p>
+        </div>
+      </div>
+
+      <div className="mt-[clamp(56px,7vw,96px)] grid items-center gap-[clamp(28px,4.5vw,72px)] border-t border-border pt-10 split:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] split:pt-[clamp(40px,5vw,64px)]">
+        <figure className="order-2 w-full max-w-110 justify-self-center split:order-none">
+          <TravelGlobe
+            alt={t("globe.alt", {
+              count: visitedCountries.length,
+              countries: countryNames.join(", "),
+            })}
+          />
+        </figure>
+        <div>
+          <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.04] font-medium tracking-[-0.03em] text-balance">
+            {t("globe.title", { count: visitedCountries.length })}
+          </h3>
+          <p className="mt-4 max-w-[46ch] text-muted-foreground">{t("globe.text")}</p>
+          <ul
+            aria-label={t("globe.listLabel")}
+            className="mt-5 flex flex-wrap gap-x-3 font-mono text-[0.8125rem] text-subtle"
+          >
+            {visitedCountries.map(({ code }, index) => (
+              <li key={code} className="flex items-center gap-3">
+                {countriesWithPhotos.has(code) ? (
+                  <Link
+                    href="/galerie"
+                    search={{ pays: code }}
+                    aria-label={t("globe.countryPhotos", { country: countryNames[index] })}
+                    className="inline-flex min-h-11 items-center text-foreground underline decoration-subtle underline-offset-[0.22em] transition-colors pointer-hover:decoration-primary"
+                  >
+                    {countryNames[index]}
+                  </Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center">{countryNames[index]}</span>
+                )}
+                {index < visitedCountries.length - 1 && <span aria-hidden>·</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

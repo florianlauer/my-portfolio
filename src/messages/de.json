@@ -106,7 +106,14 @@
         "text": "{total} Länder: {europe} in Europa, {americas} in Amerika, {asia} in Asien. Eine Schwäche für Lateinamerika, und alles mit dem iPhone fotografiert."
       }
     },
-    "galleryLink": "Zur Galerie"
+    "galleryLink": "Zur Galerie",
+    "globe": {
+      "title": "{count} Länder, und ein Globus, um sie wiederzufinden",
+      "text": "Der Globus dreht sich langsam und lässt sich ziehen. Ein Klick auf ein Land mit Fotos, auf dem Globus oder in der Liste, öffnet die Galerie für dieses Land.",
+      "alt": "Globus der {count} besuchten Länder: {countries}.",
+      "listLabel": "Besuchte Länder",
+      "countryPhotos": "{country}, Fotos ansehen"
+    }
   },
   "about": {
     "pageTitle": "Über mich",

@@ -106,7 +106,14 @@
         "text": "{total} countries: {europe} in Europe, {americas} in the Americas, {asia} in Asia. A soft spot for Latin America, and everything shot on an iPhone."
       }
     },
-    "galleryLink": "See the gallery"
+    "galleryLink": "See the gallery",
+    "globe": {
+      "title": "{count} countries, and a globe to find them",
+      "text": "The globe turns slowly and you can drag it. Click a country that has photos, on the globe or in the list, to open the gallery on that country.",
+      "alt": "Globe of the {count} countries visited: {countries}.",
+      "listLabel": "Countries visited",
+      "countryPhotos": "{country}, see the photos"
+    }
   },
   "about": {
     "pageTitle": "About",

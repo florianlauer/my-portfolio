@@ -106,7 +106,14 @@
         "text": "{total} pays : {europe} en Europe, {americas} dans les Amériques, {asia} en Asie. Un faible pour l'Amérique latine, et tout est photographié à l'iPhone."
       }
     },
-    "galleryLink": "Voir la galerie"
+    "galleryLink": "Voir la galerie",
+    "globe": {
+      "title": "{count} pays, et le globe pour les retrouver",
+      "text": "Le globe tourne doucement et se fait glisser. Un clic sur un pays qui a des photos, sur le globe ou dans la liste, ouvre la galerie sur ce pays.",
+      "alt": "Globe des {count} pays visités : {countries}.",
+      "listLabel": "Pays visités",
+      "countryPhotos": "{country}, voir les photos"
+    }
   },
   "about": {
     "pageTitle": "À propos",

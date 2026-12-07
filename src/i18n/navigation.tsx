@@ -1,6 +1,11 @@
-import type { ComponentProps } from "react";
-import { Link as RouterLink, useLocation } from "@tanstack/react-router";
+import { useCallback, type ComponentProps } from "react";
+import {
+  Link as RouterLink,
+  useLocation,
+  useNavigate as useRouterNavigate,
+} from "@tanstack/react-router";
 import { useLocale } from "use-intl";
+import type { GallerySearch } from "@/types/gallery";
 import { getPathname, hasLocale, toSourcePath, type Locale, type SourcePath } from "./routing";
 
 export { getPathname };
@@ -13,21 +18,39 @@ export const ROUTE_BY_SOURCE_PATH = {
   "/stack": "/$locale/stack",
 } as const satisfies Record<SourcePath, string>;
 
-type LinkProps = Omit<ComponentProps<"a">, "href"> & {
+type Destination = {
   href: SourcePath;
   /** Target locale, defaults to the current one. */
   locale?: Locale;
+  search?: GallerySearch;
 };
 
+type LinkProps = Omit<ComponentProps<"a">, "href"> & Destination;
+
 /** Locale-aware link taking a source path (`/a-propos`), rendered as the localized URL. */
-export function Link({ href, locale, ...props }: LinkProps): React.JSX.Element {
+export function Link({ href, locale, search, ...props }: LinkProps): React.JSX.Element {
   const currentLocale = useLocale();
   return (
     <RouterLink
       {...props}
       to={ROUTE_BY_SOURCE_PATH[href]}
       params={{ locale: locale ?? currentLocale }}
+      search={search}
     />
+  );
+}
+
+export function useNavigate(): (destination: Destination) => Promise<void> {
+  const navigate = useRouterNavigate();
+  const currentLocale = useLocale();
+  return useCallback(
+    ({ href, locale, search }: Destination) =>
+      navigate({
+        to: ROUTE_BY_SOURCE_PATH[href],
+        params: { locale: locale ?? currentLocale },
+        search,
+      }),
+    [navigate, currentLocale],
   );
 }
 

@@ -2,10 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createTranslator, useTranslations } from "use-intl";
 import { PageShell } from "@/components/page-shell/PageShell";
 import { galleryItems } from "@/content/gallery";
+import { isCountryCode } from "@/content/travel";
+import type { GallerySearch } from "@/types/gallery";
 import { pageHead } from "@/i18n/metadata";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
 
 export const Route = createFileRoute("/$locale/galerie")({
+  validateSearch: ({ pays }: Record<string, unknown>): GallerySearch =>
+    isCountryCode(pays) ? { pays } : {},
   head: ({ match }) => {
     const { locale, messages } = match.context;
     const t = createTranslator({ locale, messages, namespace: "metadata" });
