@@ -18,9 +18,7 @@
   "a11y": {
     "skipToContent": "Zum Inhalt springen",
     "openInNewTab": "(öffnet in neuem Tab)",
-    "visualLocationPrefix": "Ortsdarstellung",
-    "skillsForChapter": "Kompetenzen",
-    "flagOf": "Flagge von {label}"
+    "skillsForChapter": "Kompetenzen"
   },
   "hero": {
     "role": "Senior Fullstack Engineer",
