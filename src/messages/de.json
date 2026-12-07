@@ -22,10 +22,9 @@
   "hero": {
     "role": "Senior Fullstack Engineer",
     "roleSecondary": "Tech Lead & Team Manager",
-    "pitch": "Nebenbei baue ich allein Tools, die ich wirklich brauche, und stelle sie online.",
+    "pitch": "Nebenbei programmiere ich allein Tools, die ich brauche, und stelle sie online.",
     "viewProjects": "Projekte ansehen",
     "contactMe": "Kontakt aufnehmen",
-    "location": "Lille, Frankreich",
     "facts": {
       "experienceValue": "9 Jahre",
       "experienceLabel": "Erfahrung",
@@ -33,8 +32,8 @@
     }
   },
   "projects": {
-    "title": "Drei Tools, die ich wirklich nutze",
-    "intro": "Jedes entstand aus einem konkreten Bedarf, meinem oder dem meiner Familie. Sie sind online, und sie werden genutzt.",
+    "title": "Drei Tools, die ich nutze",
+    "intro": "Jedes entstand aus einem Problem, das ich oder meine Familie hatte. Alle drei laufen in Produktion.",
     "labels": {
       "need": "Der Bedarf",
       "users": "Wer es nutzt",
@@ -43,23 +42,23 @@
     "items": {
       "beercaps": {
         "figure": "1.000+ Kronkorken",
-        "need": "Die 2015 begonnene Kronkorken-Sammlung zeigen",
+        "need": "Meine 2015 begonnene Kronkorken-Sammlung teilen",
         "users": "Ich für die Erfassung, alle für das öffentliche Museum",
         "does": "Ich fotografiere einen Kronkorken, die App erkennt ihn (Gemini und Vektorsuche) und fügt ihn der Sammlung hinzu",
         "screenshotAlt": "Startseite von beercaps: 3D-Kronkorken auf nachtblauem Hintergrund"
       },
       "table-des-recettes": {
         "figure": "250+ Rezepte",
-        "need": "Die über die Jahre aus Katalogen gesammelten Familienrezepte zusammenführen",
+        "need": "Den Ordner mit über Jahre aus Katalogen ausgeschnittenen Rezepten ersetzen",
         "users": "Die Familie",
-        "does": "Eine Rezeptseite mit Suche",
+        "does": "Ich scanne eine Katalogseite, ein LLM erkennt die Rezepte darauf und zieht Zutaten und Schritte heraus. Ich prüfe, dann veröffentliche ich.",
         "screenshotAlt": "La table des recettes: alphabetischer Index mit 260 Rezepten und Suche"
       },
       "prosed": {
         "figure": "Open Source",
-        "need": "Texte korrigieren, ohne sie an einen Server zu schicken",
+        "need": "Meine Texte korrigieren, ohne sie an einen Server zu schicken",
         "users": "Ich jeden Tag, und es ist Open Source",
-        "does": "Unterstreicht Fehler im Browser und in macOS- und Windows-Apps, mit einem lokalen Modell",
+        "does": "Es unterstreicht Fehler im Browser und in macOS- und Windows-Apps, mit einem lokal laufenden Modell",
         "screenshotAlt": "Website von prosed: eine Grammatikprüfung, die auf dem eigenen Rechner läuft"
       }
     }
@@ -85,13 +84,13 @@
       "leadership": {
         "title": "Tech Lead & Team Manager",
         "location": "Lille • Frankreich",
-        "description": "2022 Tech Lead des Teams, ab 2023 dann sein Manager. Ich begleite die Entwickler und programmiere selbst weiter mit."
+        "description": "2022 Tech Lead des Teams, ab 2023 dann sein Manager. Ich kümmere mich um die Devs und programmiere weiter."
       }
     }
   },
   "offScreen": {
     "title": "Offline",
-    "intro": "Sport, Basteleien, die im 3D-Drucker landen, und Reisen.",
+    "intro": "Wenn ich nicht programmiere, mache ich Sport, drucke Sachen in 3D und reise.",
     "passions": {
       "sport": {
         "title": "Sport & Outdoor",
@@ -99,17 +98,17 @@
       },
       "side-projects": {
         "title": "Nebenprojekte",
-        "text": "Smart Home mit Home Assistant, 3D-Druck, Dev-Tools. Meine „das wäre praktisch, wenn“-Ideen enden oft auf dem Druckbett."
+        "text": "Smart Home mit Home Assistant, 3D-Druck, Dev-Tools. Aus meinen „das wäre praktisch, wenn“-Ideen wird oft ein 3D-Druck."
       },
       "voyage": {
         "title": "Reisen",
-        "text": "{total} Länder: {europe} in Europa, {americas} in Amerika, {asia} in Asien. Eine Schwäche für Lateinamerika, und alles mit dem iPhone fotografiert."
+        "text": "{total} Länder: {europe} in Europa, {americas} in Amerika, {asia} in Asien. Alle meine Fotos sind mit dem iPhone gemacht."
       }
     },
     "galleryLink": "Zur Galerie",
     "globe": {
-      "title": "{count} Länder, und ein Globus, um sie wiederzufinden",
-      "text": "Der Globus dreht sich langsam und lässt sich ziehen. Ein Klick auf ein Land mit Fotos, auf dem Globus oder in der Liste, öffnet die Galerie für dieses Land.",
+      "title": "Bisher {count} Länder",
+      "text": "Lateinamerika wurde fast zufällig zur Obsession: Guatemala, Belize, Brasilien, Kolumbien. In Indien bin ich bei 40 °C mit dem Tuk-Tuk zum Taj Mahal gefahren. Ein Klick auf ein Land mit Fotos öffnet die Galerie.",
       "alt": "Globus der {count} besuchten Länder: {countries}.",
       "listLabel": "Besuchte Länder",
       "countryPhotos": "{country}, Fotos ansehen"

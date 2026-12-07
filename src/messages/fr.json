@@ -22,10 +22,9 @@
   "hero": {
     "role": "Senior Fullstack Engineer",
     "roleSecondary": "Tech Lead & Team Manager",
-    "pitch": "À côté, je construis seul des outils dont j'ai vraiment besoin, et je les mets en ligne.",
+    "pitch": "À côté du boulot, je code seul des outils dont j'ai besoin, et je les mets en ligne.",
     "viewProjects": "Voir les projets",
     "contactMe": "Me contacter",
-    "location": "Lille, France",
     "facts": {
       "experienceValue": "9 ans",
       "experienceLabel": "d'expérience",
@@ -33,8 +32,8 @@
     }
   },
   "projects": {
-    "title": "Trois outils que j'utilise vraiment",
-    "intro": "Chacun part d'un besoin concret, le mien ou celui de ma famille. Ils sont en ligne, et ils servent.",
+    "title": "Trois outils dont je me sers",
+    "intro": "Chacun est parti d'un problème que j'avais, moi ou ma famille. Les trois tournent en production.",
     "labels": {
       "need": "Le besoin",
       "users": "Qui l'utilise",
@@ -43,23 +42,23 @@
     "items": {
       "beercaps": {
         "figure": "+1000 capsules",
-        "need": "Montrer la collection de capsules de bière commencée en 2015",
+        "need": "Partager ma collection de capsules de bière commencée en 2015",
         "users": "Moi pour la saisie, tout le monde pour le musée public",
         "does": "Je photographie une capsule, l'app l'identifie (Gemini et recherche vectorielle) et l'ajoute à la collection",
         "screenshotAlt": "Page d'accueil de beercaps : des capsules de bière en 3D sur fond bleu nuit"
       },
       "table-des-recettes": {
         "figure": "+250 recettes",
-        "need": "Réunir les recettes de famille récupérées au fil des années dans des catalogues",
+        "need": "Remplacer le classeur de recettes découpées dans des catalogues au fil des années",
         "users": "La famille",
-        "does": "Un site de recettes avec recherche",
+        "does": "Je scanne une page de catalogue, un LLM repère les recettes dessus et en extrait ingrédients et étapes. Je relis, puis je publie.",
         "screenshotAlt": "La table des recettes : index alphabétique de 260 recettes avec recherche"
       },
       "prosed": {
         "figure": "open source",
-        "need": "Corriger ses textes sans les envoyer à un serveur",
+        "need": "Corriger mes textes sans les envoyer à un serveur",
         "users": "Moi tous les jours, et c'est open source",
-        "does": "Souligne les fautes dans le navigateur et dans les apps macOS et Windows, avec un modèle local",
+        "does": "Il souligne les fautes dans le navigateur et dans les apps macOS et Windows, avec un modèle qui tourne en local",
         "screenshotAlt": "Site de prosed : un correcteur de grammaire qui tourne sur la machine"
       }
     }
@@ -85,31 +84,31 @@
       "leadership": {
         "title": "Tech Lead & Team Manager",
         "location": "Lille • France",
-        "description": "Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code."
+        "description": "Tech Lead de l'équipe en 2022, puis manager à partir de 2023. Je m'occupe des devs, et je continue à coder."
       }
     }
   },
   "offScreen": {
     "title": "Hors écran",
-    "intro": "Du sport, des bricolages qui finissent imprimés en 3D, et des voyages.",
+    "intro": "Quand je ne code pas, je fais du sport, j'imprime des trucs en 3D et je voyage.",
     "passions": {
       "sport": {
         "title": "Sport & plein air",
-        "text": "Vélo de route, running, padel, randonnée. Seul ou à plusieurs, selon les jours."
+        "text": "Vélo de route, running, padel, randonnée. Solo ou à plusieurs, ça dépend des jours."
       },
       "side-projects": {
         "title": "Side projects",
-        "text": "Domotique avec Home Assistant, impression 3D, outils de dev. Mes « ce serait pratique si » finissent souvent sur le plateau de l'imprimante."
+        "text": "Domotique avec Home Assistant, impression 3D, outils de dev. Mes « ce serait pratique si » finissent souvent imprimés."
       },
       "voyage": {
         "title": "Voyage",
-        "text": "{total} pays : {europe} en Europe, {americas} dans les Amériques, {asia} en Asie. Un faible pour l'Amérique latine, et tout est photographié à l'iPhone."
+        "text": "{total} pays : {europe} en Europe, {americas} dans les Amériques, {asia} en Asie. Mes photos sont toutes prises à l'iPhone."
       }
     },
     "galleryLink": "Voir la galerie",
     "globe": {
-      "title": "{count} pays, et le globe pour les retrouver",
-      "text": "Le globe tourne doucement et se fait glisser. Un clic sur un pays qui a des photos, sur le globe ou dans la liste, ouvre la galerie sur ce pays.",
+      "title": "{count} pays visités, pour l'instant",
+      "text": "L'Amérique latine est devenue une obsession un peu par hasard : Guatemala, Belize, Brésil, Colombie. En Inde, j'ai rejoint le Taj Mahal en tuk-tuk sous 40°C. Un clic sur un pays qui a des photos ouvre la galerie.",
       "alt": "Globe des {count} pays visités : {countries}.",
       "listLabel": "Pays visités",
       "countryPhotos": "{country}, voir les photos"
