@@ -28,6 +28,7 @@ export function Lightbox({
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedRef = useRef<Element | null>(null);
 
   const {
@@ -37,7 +38,7 @@ export function Lightbox({
     handleTouchMove,
     handleTouchEnd,
     handleTransitionEnd,
-  } = useSwipe({ onPrev, onNext });
+  } = useSwipe({ onPrev, onNext, viewportRef });
 
   // use-latest : keyboard listener enregistré une seule fois
   const callbacksRef = useRef({ onClose, onPrev, onNext });
@@ -161,12 +162,15 @@ export function Lightbox({
         <ArrowRight aria-hidden className="size-4" strokeWidth={1.5} />
       </button>
 
-      <div className="relative z-0 h-full w-full overflow-hidden" role="presentation">
+      <div
+        ref={viewportRef}
+        className="relative z-0 h-full w-full overflow-hidden"
+        role="presentation"
+      >
         <div
           className="flex h-full"
           style={{
-            width: "300vw",
-            transform: `translateX(calc(-100vw + ${dragDelta}px))`,
+            transform: `translateX(calc(-100% + ${dragDelta}px))`,
             transition: isDragAnimating ? "transform 0.3s ease-out" : "none",
           }}
           onTransitionEnd={handleTransitionEnd}
@@ -177,7 +181,7 @@ export function Lightbox({
             return (
               <div
                 key={`${item.id}-${idx}`}
-                className="flex h-full w-screen shrink-0 items-center justify-center p-4"
+                className="flex h-full w-full shrink-0 items-center justify-center p-4"
               >
                 <div className="flex max-h-[85vh] w-full flex-col items-center justify-center">
                   <Image
