@@ -152,15 +152,6 @@
       "relatedToPrefix": "Lié à"
     },
     "filtersAriaLabel": "Filtrer par domaine",
-    "familyAccents": {
-      "frontend": "UI / Interfaces",
-      "mobile": "App native",
-      "backend": "API / Services",
-      "data": "Base de données",
-      "infra": "CI / Infra",
-      "integrations": "Intégrations",
-      "methods": "Craft"
-    },
     "opinion": "Capacitor m'a servi 6 ans en prod côté Sencrop. Pour un nouveau projet mobile, je partirais sur React Native ou Expo.",
     "exploreDetailCta": "Explorer la stack en détail",
     "families": {
@@ -391,9 +382,6 @@
   },
   "contact": {
     "title": "Contact",
-    "primaryChannel": "Canal principal",
-    "noPrimary": "Aucun lien de contact principal n'est configuré pour le moment.",
-    "emailLabel": "Email",
     "sendEmailAria": "Envoyer un email à",
     "socialNetworksLabel": "Réseaux sociaux"
   },
