@@ -6,7 +6,7 @@ import { StackSection } from "@/components/home-sections/StackSection";
 import { ContactSection } from "@/components/home-sections/ContactSection";
 import { HeroSection } from "@/components/home-sections/HeroSection";
 import { JourneySection } from "@/components/home-sections/JourneySection";
-import { PassionsSection } from "@/components/home-sections/PassionsSection";
+import { OffScreenSection } from "@/components/home-sections/OffScreenSection";
 import { ProjectsSection } from "@/components/home-sections/ProjectsSection";
 import { siteIdentity } from "@/content/site";
 import { primaryContactLink, socialLinks } from "@/content/socialLinks";
@@ -44,7 +44,7 @@ function HomePage(): React.JSX.Element {
       </ScrollReveal>
 
       <ScrollReveal>
-        <PassionsSection />
+        <OffScreenSection />
       </ScrollReveal>
 
       <ScrollReveal>

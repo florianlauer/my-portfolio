@@ -11,8 +11,8 @@
       "projets": "Projets",
       "parcours": "Parcours",
       "stack": "Stack",
-      "passions": "Passions",
-      "contact": "Contact"
+      "contact": "Contact",
+      "offScreen": "Hors écran"
     }
   },
   "a11y": {
@@ -89,32 +89,24 @@
       }
     }
   },
-  "passions": {
-    "title": "Passions",
-    "subtitle": "A part le code : voyage en Amérique latine, domotique à la maison, et pas mal de sports différents.",
-    "linkLabel": "En savoir plus",
-    "blocks": {
+  "offScreen": {
+    "title": "Hors écran",
+    "intro": "Du sport, des bricolages qui finissent imprimés en 3D, et des voyages.",
+    "passions": {
       "sport": {
         "title": "Sport & plein air",
-        "items": ["🚴 Cyclisme", "🏃 Running", "🎾 Padel", "🥾 Randonnée"],
-        "closing": "Solo ou à plusieurs, ça dépend des jours."
+        "text": "Vélo de route, running, padel, randonnée. Seul ou à plusieurs, selon les jours."
       },
       "side-projects": {
         "title": "Side projects",
-        "items": ["🏠 Domotique (Home Assistant)", "🖨️ Impression 3D", "⌨️ Outils dev"],
-        "closing": "Mes \"ce serait pratique si...\" qui finissent imprimés."
+        "text": "Domotique avec Home Assistant, impression 3D, outils de dev. Mes « ce serait pratique si » finissent souvent sur le plateau de l'imprimante."
       },
       "voyage": {
         "title": "Voyage",
-        "items": [
-          "🌍 Europe · 15 pays",
-          "🌎 Amériques · 4 pays",
-          "🌏 Asie · 2 pays",
-          "📷 Photographie"
-        ],
-        "closing": "Tout shooté à l'iPhone."
+        "text": "{total} pays : {europe} en Europe, {americas} dans les Amériques, {asia} en Asie. Un faible pour l'Amérique latine, et tout est photographié à l'iPhone."
       }
-    }
+    },
+    "galleryLink": "Voir la galerie"
   },
   "about": {
     "pageTitle": "À propos",

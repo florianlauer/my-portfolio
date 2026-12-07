@@ -1,4 +1,4 @@
-import type { GalleryItemStructure } from "@/types/gallery";
+import type { GalleryItemStructure, GalleryPreviewPhoto } from "@/types/gallery";
 
 /**
  * Liste des photos de la galerie.
@@ -93,4 +93,11 @@ export const galleryItems: GalleryItemStructure[] = [
     src: "/gallery/snowmobile-photography-trip-to-hunt-the-auroras_viky_2025-01-01_049_54242165974_o%202.compressed.JPG",
     country: "FI",
   },
+];
+
+export const galleryPreview: readonly GalleryPreviewPhoto[] = [
+  { id: "img-7796", src: "/home/great-blue-hole.webp", width: 1400, height: 1050, wide: true },
+  { id: "img-7570", src: "/home/volcan-fuego.webp", width: 788, height: 1050, wide: false },
+  { id: "img-9380", src: "/home/vallee-de-cocora.webp", width: 788, height: 1050, wide: false },
+  { id: "img-8310", src: "/home/lencois-maranhenses.webp", width: 1400, height: 1050, wide: true },
 ];

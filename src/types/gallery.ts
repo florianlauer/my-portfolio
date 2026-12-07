@@ -1,9 +1,10 @@
 import type { Messages } from "use-intl";
 import type { CountryCode } from "@/types/travel";
 
+export type GalleryItemId = keyof Messages["gallery"]["captions"];
+
 export type GalleryItemStructure = {
-  /** Caption key in src/messages/*.json (gallery.captions.*). */
-  id: keyof Messages["gallery"]["captions"];
+  id: GalleryItemId;
   src: string;
   country: CountryCode;
 };
@@ -12,4 +13,12 @@ export type GalleryItemStructure = {
 export type GalleryItem = GalleryItemStructure & {
   alt: string;
   caption: string;
+};
+
+export type GalleryPreviewPhoto = {
+  id: GalleryItemId;
+  src: string;
+  width: number;
+  height: number;
+  wide: boolean;
 };

@@ -11,8 +11,8 @@
       "projets": "Projekte",
       "parcours": "Werdegang",
       "stack": "Stack",
-      "passions": "Leidenschaften",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "offScreen": "Offline"
     }
   },
   "a11y": {
@@ -89,32 +89,24 @@
       }
     }
   },
-  "passions": {
-    "title": "Leidenschaften",
-    "subtitle": "Außerhalb vom Code: Reisen in Lateinamerika, Smart Home zuhause, und ziemlich viele verschiedene Sportarten.",
-    "linkLabel": "Mehr erfahren",
-    "blocks": {
+  "offScreen": {
+    "title": "Offline",
+    "intro": "Sport, Basteleien, die im 3D-Drucker landen, und Reisen.",
+    "passions": {
       "sport": {
         "title": "Sport & Outdoor",
-        "items": ["🚴 Radfahren", "🏃 Laufen", "🎾 Padel", "🥾 Wandern"],
-        "closing": "Allein oder mit Leuten, je nach Tag."
+        "text": "Rennrad, Laufen, Padel, Wandern. Allein oder mit Leuten, je nach Tag."
       },
       "side-projects": {
         "title": "Nebenprojekte",
-        "items": ["🏠 Smart Home (Home Assistant)", "🖨️ 3D-Druck", "⌨️ Dev-Tools"],
-        "closing": "Meine \"das wäre praktisch, wenn...\"-Ideen, die am Ende gedruckt werden."
+        "text": "Smart Home mit Home Assistant, 3D-Druck, Dev-Tools. Meine „das wäre praktisch, wenn“-Ideen enden oft auf dem Druckbett."
       },
       "voyage": {
         "title": "Reisen",
-        "items": [
-          "🌍 Europa · 15 Länder",
-          "🌎 Amerika · 4 Länder",
-          "🌏 Asien · 2 Länder",
-          "📷 Fotografie"
-        ],
-        "closing": "Alles mit dem iPhone aufgenommen."
+        "text": "{total} Länder: {europe} in Europa, {americas} in Amerika, {asia} in Asien. Eine Schwäche für Lateinamerika, und alles mit dem iPhone fotografiert."
       }
-    }
+    },
+    "galleryLink": "Zur Galerie"
   },
   "about": {
     "pageTitle": "Über mich",
