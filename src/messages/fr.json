@@ -78,10 +78,15 @@
         "location": "Birmingham • Royaume-Uni",
         "description": "Direction Birmingham pour refondre le site de PM Connect (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). Ma première startup, ma première équipe internationale, et l'anglais au quotidien a été un cap personnel autant que pro."
       },
-      "aujourdhui": {
-        "title": "Aujourd'hui",
+      "sencrop": {
+        "title": "Développeur fullstack",
         "location": "Lille • France",
-        "description": "Six ans chez Sencrop, en AgTech. J'ai monté l'équipe Growth, puis l'équipe Sales Impact pour faire monter le revenu et faire baisser le churn. Côté produit, j'ai porté l'app de tests et de suivi production de nos stations 4G : depuis le banc capteurs à l'usine jusqu'à l'intégration dans l'app météo agricole. Je contribue aussi au design system, repris par trois équipes. Côté tech : TypeScript partout (React, NestJS, GraphQL), du web et du natif via Capacitor, infra Terraform."
+        "description": "Sept ans chez Sencrop, en AgTech. J'ai monté l'équipe Growth, puis l'équipe Sales Impact pour faire monter le revenu et faire baisser le churn. Côté produit, j'ai porté l'app de tests et de suivi production de nos stations 4G : depuis le banc capteurs à l'usine jusqu'à l'intégration dans l'app météo agricole. Je contribue aussi au design system, repris par trois équipes. Côté tech : TypeScript partout (React, NestJS, GraphQL), du web et du natif via Capacitor, infra Terraform."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • France",
+        "description": "Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code."
       }
     }
   },
