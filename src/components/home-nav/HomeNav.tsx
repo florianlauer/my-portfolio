@@ -219,7 +219,7 @@ export function HomeNav(): React.JSX.Element {
 
   return (
     <div className="fixed left-0 right-0 top-8 z-30 px-4">
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-310">
         <nav
           ref={navRef}
           aria-label={t("ariaLabel")}
@@ -241,7 +241,7 @@ export function HomeNav(): React.JSX.Element {
             href="/"
             className={cn(
               linkBaseClass,
-              "relative z-10 hidden font-semibold text-foreground lg:inline-flex",
+              "relative z-10 hidden font-semibold text-foreground xl:inline-flex",
             )}
           >
             {siteIdentity.ownerName}
