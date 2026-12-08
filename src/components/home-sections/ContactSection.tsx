@@ -23,7 +23,7 @@ export const ContactSection = ({
       <a
         href={`mailto:${contactEmail}`}
         aria-label={`${t("sendEmailAria")} ${contactEmail}`}
-        className="text-[clamp(1.5rem,3.6vw,3rem)] leading-[1.15] font-medium tracking-[-0.03em] wrap-anywhere underline decoration-subtle decoration-1 underline-offset-[0.22em] transition-colors pointer-hover:decoration-primary"
+        className="inline-flex min-h-11 items-center py-2 text-[clamp(1.5rem,3.6vw,3rem)] leading-[1.15] font-medium tracking-[-0.03em] wrap-anywhere underline decoration-subtle decoration-1 underline-offset-[0.22em] transition-colors pointer-hover:decoration-primary"
       >
         {contactEmail}
       </a>
@@ -38,7 +38,7 @@ export const ContactSection = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${link.label} ${tA11y("openInNewTab")}`}
-              className="inline-flex min-h-11 items-center whitespace-nowrap underline decoration-transparent underline-offset-[0.22em] transition-colors pointer-hover:text-foreground pointer-hover:decoration-subtle"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap underline decoration-transparent underline-offset-[0.22em] transition-colors pointer-hover:text-foreground pointer-hover:decoration-subtle"
             >
               {link.label}
             </a>

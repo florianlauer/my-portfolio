@@ -29,7 +29,7 @@ export const Route = createFileRoute("/$locale/")({
 
 function HomePage(): React.JSX.Element {
   return (
-    <PageShell containerClassName="max-w-322">
+    <PageShell hero>
       <ScrollReveal immediate>
         <HeroSection />
       </ScrollReveal>

@@ -42,6 +42,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps): React.JS
         to: ROUTE_BY_SOURCE_PATH[pathname ?? "/"],
         params: { locale: nextLocale },
         hash: hash || undefined,
+        search: true,
         replace: true,
       });
     });
@@ -52,7 +53,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps): React.JS
       role="group"
       aria-label={t("ariaLabel")}
       aria-busy={isPending}
-      className={cn("inline-flex items-center gap-0.5", className)}
+      className={cn("inline-flex items-center", className)}
     >
       {routing.locales.map((locale) => {
         const active = locale === currentLocale;
@@ -71,13 +72,12 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps): React.JS
             aria-current={active ? "true" : undefined}
             onClick={() => switchTo(locale)}
             className={cn(
-              "inline-flex min-h-[44px] items-center gap-1 rounded-md px-3 py-2 text-xs font-medium transition sm:min-h-0 sm:px-2.5 sm:py-1",
-              active ? "bg-card text-foreground" : "text-subtle pointer-hover:text-foreground",
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 font-mono text-[0.8125rem] transition-colors",
+              active ? "font-medium text-foreground" : "text-subtle pointer-hover:text-foreground",
               isPending && !active && "opacity-50 cursor-not-allowed",
             )}
           >
-            <span aria-hidden="true">{meta.flag}</span>
-            <span>{meta.code}</span>
+            {meta.code}
           </button>
         );
       })}

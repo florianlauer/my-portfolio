@@ -5,6 +5,8 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   return (await import(`../messages/${locale}.json`)).default;
 }
 
+export const TIME_ZONE = "Europe/Paris";
+
 /** Missing keys render as `!!!ns.key!!!` in dev so they stand out, and as the key path in prod. */
 export const intlFallbacks = {
   onError(error: IntlError): void {

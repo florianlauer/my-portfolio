@@ -4,7 +4,7 @@ import { IntlProvider, createTranslator, useTranslations } from "use-intl";
 import { routing, hasLocale } from "@/i18n/routing";
 import { getCanonicalUrl } from "@/i18n/metadata";
 import { LOCALE_META } from "@/i18n/localeMeta";
-import { intlFallbacks, loadMessages } from "@/i18n/messages";
+import { TIME_ZONE, intlFallbacks, loadMessages } from "@/i18n/messages";
 import { Link } from "@/i18n/navigation";
 import { getBaseUrl } from "@/utils/siteUrl";
 import { siteIdentity } from "@/content/site";
@@ -97,7 +97,7 @@ function RootDocument({ children }: { children: ReactNode }): React.JSX.Element 
         />
       </head>
       <body className="antialiased">
-        <IntlProvider locale={locale} messages={messages} {...intlFallbacks}>
+        <IntlProvider locale={locale} messages={messages} timeZone={TIME_ZONE} {...intlFallbacks}>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
           {children}
           <SiteFooter year={year} />

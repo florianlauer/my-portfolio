@@ -1,17 +1,17 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.2
-milestone_name: CI & Motion Home
-status: phase-7-complete
+milestone: v2.1
+milestone_name: Stack
+status: planned
 stopped_at: ""
-last_updated: "2026-05-11T00:00:00.000Z"
-last_activity: 2026-05-11 -- Phase 7 (CI quality gate) complete
+last_updated: "2026-12-08T00:00:00.000Z"
+last_activity: 2026-12-08 -- Phase 9 (Refonte UX/UI) shipped via PR #12 to #17
 progress:
   total_phases: 2
-  completed_phases: 1
+  completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 33
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -21,17 +21,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-10 after v1.1 close)
 
 **Core value:** Le visiteur comprend en un coup d'oeil les relations entre les compétences de Florian
-**Current focus:** v1.2 — CI & Motion Home (CI quality gate + raffinement motion home)
+**Current focus:** v2.1 — Stack (contraste de la section Stack de la home, nouvelle proposition visuelle de la page /stack)
 
 ## Current Position
 
-Milestone: v1.2 -- phase 7 complete, phase 8 not started
-Phase: 7 (CI Quality Gate) complete; next = 8 (Motion Home Polish)
-Plan: 07-01 (complete)
-Status: Phase 7 shipped via PR #5
-Last activity: 2026-05-11 -- Phase 7 (CI quality gate) complete
+Milestone: v2.1 -- planned (v2.0 Refonte UX/UI shipped, phase 8 superseded by it)
+Phase: next = 10 (Contraste section Stack) and 11 (Page /stack visuelle)
+Plan: none started
+Status: Phase 9 (Refonte UX/UI) shipped via PR #12 to #17
+Last activity: 2026-12-08 -- Phase 9 (Refonte UX/UI) shipped
 
-Next step: `/gsd-plan-phase 8` (Motion Home Polish — MOTION-01..04)
+Next step: phase 10 et phase 11 (11-01 : propositions visuelles à valider avant implémentation)
 
 ## Performance Metrics
 

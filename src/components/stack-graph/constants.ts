@@ -8,15 +8,8 @@ export const NODE_RADIUS_BY_LEVEL: Record<ExperienceLevel, number> = {
   basics: 14,
 };
 
-// Spacing added on top of radius for d3-force collision boundaries
-const COLLIDE_PADDING = 6;
-
-export const COLLIDE_RADIUS_BY_LEVEL: Record<ExperienceLevel, number> = {
-  expert: NODE_RADIUS_BY_LEVEL.expert + COLLIDE_PADDING,
-  advanced: NODE_RADIUS_BY_LEVEL.advanced + COLLIDE_PADDING,
-  intermediate: NODE_RADIUS_BY_LEVEL.intermediate + COLLIDE_PADDING,
-  basics: NODE_RADIUS_BY_LEVEL.basics + COLLIDE_PADDING,
-};
+// Spacing added on top of a node's touch target for d3-force collision boundaries
+export const COLLIDE_PADDING = 6;
 
 // d3-force tuning constants — shared between init and filter rebuilds
 export const FORCE_CONFIG = {
@@ -45,11 +38,10 @@ export const CLICK_THRESHOLD = 8;
 // Viewport width below which the graph switches to compact mode
 // (smaller node radii, legend below the canvas instead of overlapping).
 // 768px aligns with Tailwind's `md:` breakpoint and the existing
-// `aspect-[3/4] md:aspect-[4/3]` switch on the container.
+// `aspect-[3/5] md:aspect-[4/3]` switch on the container.
 export const STACK_GRAPH_COMPACT_BREAKPOINT_PX = 768;
 
-// Radius multiplier applied to NODE_RADIUS_BY_LEVEL and COLLIDE_RADIUS_BY_LEVEL
-// when the container width is below the compact breakpoint.
-// 0.7 packs ~30% more nodes per surface unit — measured to give d3-force
-// enough room for 39 nodes in a 320×426 viewBox without clumping.
+// Scale applied to node radii and to the simulation lengths (link distance,
+// charge, clamp padding) when the container width is below the compact
+// breakpoint, so the graph's footprint shrinks with the box.
 export const COMPACT_RADIUS_SCALE = 0.7;

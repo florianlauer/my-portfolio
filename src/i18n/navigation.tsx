@@ -36,6 +36,9 @@ export function Link({ href, locale, search, ...props }: LinkProps): React.JSX.E
       to={ROUTE_BY_SOURCE_PATH[href]}
       params={{ locale: locale ?? currentLocale }}
       search={search}
+      // The router sets aria-current="page" on active links. By default the home link counts as
+      // active on every page and "/galerie" with no filter on every filtered gallery.
+      activeOptions={{ exact: true, includeSearch: search !== undefined }}
     />
   );
 }
