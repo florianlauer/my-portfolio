@@ -4,7 +4,11 @@ import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import type { ZoomBehavior } from "d3-zoom";
 import "d3-transition";
-import type { StackGraph as StackGraphType } from "@/types/stack-graph";
+import {
+  stackPresets,
+  type StackGraph as StackGraphType,
+  type StackPreset,
+} from "@/types/stack-graph";
 import type { StackFamilyKey } from "@/types/stack";
 import { useForceLayout } from "@/components/stack-graph/use-force-layout";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -32,6 +36,7 @@ const FILTER_GROUPS: Record<string, StackFamilyKey[]> = {
   frontend: ["frontend", "mobile"],
   backend: ["backend", "data"],
   devops: ["infra", "integrations"],
+  ai: ["ai"],
 };
 
 export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
@@ -61,13 +66,12 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   // Tooltip position state (container-relative)
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  // Filter state — all 3 active by default
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    () => new Set(["frontend", "backend", "devops"]),
+    () => new Set(Object.keys(FILTER_GROUPS)),
   );
 
-  // Preset "ma stack typique" — purely visual highlight, independent of filter pills.
-  const [presetActive, setPresetActive] = useState(false);
+  // Presets are a visual highlight, independent of filter pills.
+  const [activePreset, setActivePreset] = useState<StackPreset | null>(null);
 
   const reducedMotion = usePrefersReducedMotion();
 
@@ -121,6 +125,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     size.width,
     size.height,
     reducedMotion,
+    radiusScale,
   );
 
   // Color lookup by family
@@ -227,7 +232,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     if (neighborSet !== null) {
       return neighborSet.has(nodeId) ? 1 : 0.15;
     }
-    if (presetActive) {
+    if (presetSet !== null) {
       return presetSet.has(nodeId) ? 1 : 0.2;
     }
     return 1;
@@ -237,7 +242,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     if (neighborSet !== null) {
       return neighborSet.has(source) && neighborSet.has(target) ? 1 : 0.15;
     }
-    if (presetActive) {
+    if (presetSet !== null) {
       return presetSet.has(source) && presetSet.has(target) ? 1 : 0.2;
     }
     return 1;
@@ -262,9 +267,10 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     return ids;
   }, [activeFilters, data.nodes]);
 
-  const presetSet = useMemo<Set<string>>(() => {
-    return new Set(data.presetTypicalStack);
-  }, [data.presetTypicalStack]);
+  const presetSet = useMemo<Set<string> | null>(
+    () => (activePreset === null ? null : new Set(data.presets[activePreset])),
+    [activePreset, data.presets],
+  );
 
   // Apply filter to running simulation when activeFilters changes
   useEffect(() => {
@@ -365,6 +371,11 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
       label: t("filterPills.devops"),
       color: data.familyColors.find((fc) => fc.family === "infra")?.color ?? "#888",
     },
+    {
+      key: "ai",
+      label: t("filterPills.ai"),
+      color: data.familyColors.find((fc) => fc.family === "ai")?.color ?? "#888",
+    },
   ];
 
   return (
@@ -373,11 +384,11 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
         filters={filterPills}
         activeFilters={activeFilters}
         onToggle={handleFilterToggle}
-        presetActive={presetActive}
-        onPresetToggle={() => setPresetActive((prev) => !prev)}
-        presetLabel={t("filterPills.preset")}
+        presets={stackPresets.map((key) => ({ key, label: t(`filterPills.presets.${key}`) }))}
+        activePreset={activePreset}
+        onPresetToggle={(key) => setActivePreset((prev) => (prev === key ? null : key))}
       />
-      <div ref={containerRef} className="relative w-full aspect-[3/4] md:aspect-[4/3]">
+      <div ref={containerRef} className="relative w-full aspect-[3/5] md:aspect-[4/3]">
         {size.width > 0 && size.height > 0 && (
           <svg
             ref={svgRef}
@@ -387,27 +398,6 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
             aria-hidden="true"
             style={{ touchAction: "none" }}
           >
-            {/* Shared filters: one drop-shadow per family (≤8) instead of per node (39+) */}
-            <defs>
-              {data.familyColors.map((fc) => (
-                <filter
-                  key={fc.family}
-                  id={`glow-${fc.family}`}
-                  x="-50%"
-                  y="-50%"
-                  width="200%"
-                  height="200%"
-                >
-                  <feDropShadow
-                    dx="0"
-                    dy="0"
-                    stdDeviation="4"
-                    floodColor={fc.color}
-                    floodOpacity="0.25"
-                  />
-                </filter>
-              ))}
-            </defs>
             {/* Background rect: zoom/pan target, click to clear focus */}
             <rect
               ref={bgRectRef}

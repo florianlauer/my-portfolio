@@ -1,17 +1,13 @@
 import { useTranslations } from "use-intl";
 import type { SocialLink } from "@/types/socialLinks";
 
-type ContactSectionProps = {
-  socialLinks: SocialLink[];
-  primaryContactLink: SocialLink | undefined;
-  contactEmail?: string;
-};
-
 export const ContactSection = ({
   socialLinks,
-  primaryContactLink,
   contactEmail,
-}: ContactSectionProps): React.JSX.Element => {
+}: {
+  socialLinks: SocialLink[];
+  contactEmail: string;
+}): React.JSX.Element => {
   const t = useTranslations("contact");
   const tA11y = useTranslations("a11y");
 
@@ -19,54 +15,30 @@ export const ContactSection = ({
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 rounded-2xl border border-border bg-background/92 p-6 md:p-8 backdrop-blur-sm"
+      className="flex scroll-mt-24 flex-wrap items-end justify-between gap-6 border-t border-border pt-[clamp(56px,7vw,96px)] pb-10"
     >
-      <h2
-        id="contact-title"
-        className="border-l-2 border-primary pl-3 text-2xl font-semibold tracking-tight"
-      >
+      <h2 id="contact-title" className="sr-only">
         {t("title")}
       </h2>
-
-      {primaryContactLink ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          {t("primaryChannel")}:{" "}
-          <a
-            className="font-medium text-foreground underline underline-offset-4 pointer-hover:text-primary transition-colors"
-            href={primaryContactLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${primaryContactLink.label} ${tA11y("openInNewTab")}`}
-          >
-            {primaryContactLink.label}
-          </a>
-        </p>
-      ) : (
-        <p className="mt-4 text-sm text-muted-foreground">{t("noPrimary")}</p>
-      )}
-
-      {contactEmail ? (
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("emailLabel")}:{" "}
-          <a
-            className="font-medium text-foreground underline underline-offset-4 pointer-hover:text-primary transition-colors"
-            href={`mailto:${contactEmail}`}
-            aria-label={`${t("sendEmailAria")} ${contactEmail}`}
-          >
-            {contactEmail}
-          </a>
-        </p>
-      ) : null}
-
-      <ul className="mt-6 flex flex-wrap gap-3" aria-label={t("socialNetworksLabel")}>
+      <a
+        href={`mailto:${contactEmail}`}
+        aria-label={`${t("sendEmailAria")} ${contactEmail}`}
+        className="inline-flex min-h-11 items-center py-2 text-[clamp(1.5rem,3.6vw,3rem)] leading-[1.15] font-medium tracking-[-0.03em] wrap-anywhere underline decoration-subtle decoration-1 underline-offset-[0.22em] transition-colors pointer-hover:decoration-primary"
+      >
+        {contactEmail}
+      </a>
+      <ul
+        aria-label={t("socialNetworksLabel")}
+        className="flex flex-wrap gap-x-6 text-muted-foreground"
+      >
         {socialLinks.map((link) => (
           <li key={link.id}>
             <a
-              className="text-sm text-foreground underline underline-offset-4 pointer-hover:text-primary transition-colors"
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${link.label} ${tA11y("openInNewTab")}`}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap underline decoration-transparent underline-offset-[0.22em] transition-colors pointer-hover:text-foreground pointer-hover:decoration-subtle"
             >
               {link.label}
             </a>

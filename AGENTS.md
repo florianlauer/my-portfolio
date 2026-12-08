@@ -53,7 +53,7 @@ Uses **Nix + devenv** (auto-activated via `devenv hook zsh`). Do not assume glob
 
 - **Path alias:** `@/*` maps to `src/*` — always use it for imports.
 - **Styling:** Tailwind v4 — uses `@import "tailwindcss"` in `src/styles.css` (via `@tailwindcss/vite`), theming via `@theme inline` with oklch CSS custom properties. No `tailwind.config.js`. Use `cn()` from `@/lib/utils` for conditional classes.
-- **Animations:** Scroll reveal via `ScrollReveal` (IntersectionObserver). Parallax via `useScrollY` hook + CSS transforms. `motion` (Framer Motion) is installed for complex animations.
+- **Animations:** Scroll reveal via `ScrollReveal` (IntersectionObserver). No parallax: `src/design-guardrails.test.ts` fails if it comes back. `motion` (Framer Motion) is installed for complex animations.
 - **SEO:** `head()` per route, JSON-LD in `src/routes/__root.tsx`, `robots.txt` and `sitemap.xml` server routes (multilingual with hreflang `x-default`). The base URL comes from `SITE_URL` (or Vercel's system env) at build time, see `vite.config.ts`.
 - **Images:** use `Image` from `@/components/image/Image` for local images. On Vercel it builds a srcset through Vercel Image Optimization (`/_vercel/image`, widths in `widths.ts`); elsewhere it serves the original file. Fonts are self-hosted with `@fontsource-variable`.
 - **Accessibility:** Skip-to-content links (translated), ARIA labels (translated), focus-visible rings, ≥44×44 touch targets on interactive elements. Run Lighthouse/axe audits after visual changes.

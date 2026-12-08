@@ -8,36 +8,51 @@ export const stackGroupStructure: StackGroupStructure[] = [
     itemIds: [
       "react",
       "typescript",
+      "tanstack-start",
       "nextjs",
       "vite",
+      "vitest",
+      "tailwind",
+      "shadcn",
       "angular",
-      "scss",
       "styled-components",
-      "gatsbyjs",
     ],
   },
   {
     family: "mobile",
-    itemIds: ["capacitor", "capacitor-plugin", "bitrise"],
+    itemIds: ["capacitor", "capacitor-plugin", "bitrise", "expo", "tauri", "swift"],
   },
   {
     family: "backend",
-    itemIds: ["nestjs", "nodejs", "graphql", "express", "python-fastapi", "kafka"],
+    itemIds: ["nestjs", "nodejs", "convex", "graphql", "express", "better-auth", "python", "kafka"],
   },
   {
     family: "data",
-    itemIds: ["postgresql", "mysql", "drizzle", "prisma"],
+    itemIds: ["postgresql", "mysql", "drizzle", "supabase", "prisma"],
   },
   {
     family: "infra",
-    itemIds: ["terraform", "docker", "github-actions", "aws", "datadog", "nix"],
+    itemIds: [
+      "terraform",
+      "docker",
+      "github-actions",
+      "aws",
+      "vercel",
+      "dokploy",
+      "datadog",
+      "nix",
+    ],
   },
   {
     family: "integrations",
     itemIds: ["hubspot", "chargebee", "mixpanel", "intercom", "contentful"],
   },
   {
+    family: "ai",
+    itemIds: ["coding-agents", "agent-config", "remote-dev", "mcp", "llm-apis", "modal"],
+  },
+  {
     family: "methods",
-    itemIds: ["ddd", "hexagonal", "adapter", "tdd", "cqrs", "clean-architecture", "microservices"],
+    itemIds: ["ddd", "hexagonal", "tdd", "cqrs", "clean-architecture", "microservices"],
   },
 ];

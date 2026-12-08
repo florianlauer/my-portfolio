@@ -4,7 +4,9 @@
 
 - ✅ **v1.0.0 Stack Graph** — Phases 1–4 (shipped 2026-04-25) — see [milestones/v1.0.0-ROADMAP.md](milestones/v1.0.0-ROADMAP.md)
 - ✅ **v1.1 Polish & Mobile** — Phases 5–6 (shipped 2026-05-10)
-- 🚧 **v1.2 CI & Motion Home** — Phases 7–8 (started 2026-05-10)
+- ✅ **v1.2 CI & Motion Home** — Phase 7 (shipped 2026-05-11), phase 8 remplacée par la refonte
+- ✅ **v2.0 Refonte UX/UI** — Phase 9 (shipped 2026-12-08)
+- 📋 **v2.1 Stack** — Phases 10–11 (planned)
 
 ## Phases
 
@@ -30,7 +32,7 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 
 </details>
 
-### 🚧 v1.2 CI & Motion Home (Phases 7–8)
+### ✅ v1.2 CI & Motion Home (Phases 7–8)
 
 #### Phase 7: CI Quality Gate
 
@@ -51,7 +53,9 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 4. Job build : `npm run build` rouge sur erreur TS/bundle, vert sinon
 5. Run total < 3 min (cache npm + Next.js build cache si pertinent)
 
-#### Phase 8: Motion Home Polish
+#### Phase 8: Motion Home Polish (remplacée)
+
+> Remplacée par la refonte v2.0 (phase 9), qui refait la home et son motion. Le parallax (MOTION-04) est désormais interdit par `src/design-guardrails.test.ts`.
 
 **Goal:** Raffiner le motion de la home (indicator HomeNav animé, progress bar scroll, reveal renforcé sur toutes sections, parallax fin) en respectant `prefers-reduced-motion`.
 
@@ -73,6 +77,67 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 6. Pas de régression scroll-spy existant (HomeNav active state continue de fonctionner)
 7. Build + lint + fmt:check verts (validés par CI Phase 7)
 
+### ✅ v2.0 Refonte UX/UI (Phase 9)
+
+#### Phase 9: Refonte UX/UI
+
+**Goal:** Moderniser tout le site en gardant le contenu : nouvelle base visuelle, hero, section projets, parcours, section hors écran avec globe, pages secondaires.
+
+**Spec:** [docs/superpowers/specs/2026-12-07-portfolio-redesign-design.md](../docs/superpowers/specs/2026-12-07-portfolio-redesign-design.md)
+
+**Plans:**
+
+- [x] Lot 1 : base visuelle (palette, polices, fond uni) — PR #12
+- [x] Lot 2 : hero et section projets — PR #13
+- [x] Lot 3 : parcours avec la roue des années — PR #14
+- [x] Lot 4 : hors écran, globe, Stack et Contact de la home — PR #15
+- [x] Lot 5 : pages secondaires et filtre pays de la galerie — PR #16
+- [x] Finitions : textes, portrait K, contraste du globe, mise à jour de /stack (presets perso et pro) — PR #17
+
+### 📋 v2.1 Stack (Phases 10–11)
+
+#### Phase 10: Contraste de la section Stack (home)
+
+**Goal:** Améliorer le contraste de la section Stack de la home (`src/components/home-sections/StackSection.tsx`) pour qu'elle se lise mieux dans la nouvelle palette.
+
+**UI hint:** yes
+
+**Plans:**
+
+- [ ] 10-01 : mesure des contrastes actuels, correction dans la palette de la refonte
+
+**Success criteria:**
+
+1. Textes et éléments interactifs de la section au moins au niveau AA (4,5:1 pour le texte courant, 3:1 pour le texte large et les éléments graphiques), mesuré
+2. La section reste dans la direction visuelle de la refonte (pas de nouvelle couleur hors palette sans validation)
+3. Accessibilité Lighthouse toujours à 100 sur la home
+4. `pnpm check`, `pnpm test` et `pnpm build` verts
+
+#### Phase 11: Page /stack, nouvelle proposition visuelle
+
+**Goal:** Revoir la présentation visuelle de la page détaillée `/stack` (graphe, filtres, presets, fiches) pour l'aligner sur la refonte. D'abord des propositions sous forme de maquettes, à valider par Florian, puis l'implémentation de la variante retenue.
+
+**UI hint:** yes
+
+**Plans:**
+
+- [ ] 11-01 : 2 ou 3 propositions visuelles en maquettes (1440 px et 390 px), sans toucher au code du site
+- [ ] 11-02 : implémentation de la proposition retenue
+
+**Success criteria:**
+
+1. Florian a choisi une proposition avant toute implémentation
+2. Le contenu de la page ne change pas (nœuds, niveaux, textes, presets perso et pro, famille IA)
+3. Graphe lisible à 390 px sans chevauchement de nœuds, navigation clavier conservée
+4. Textes en FR, EN et DE sans clé manquante
+5. `pnpm check`, `pnpm test` et `pnpm build` verts
+
+**Défauts connus à reprendre** (relevés le 2026-12-08 par le vérificateur de la PR #17, présents avant elle) :
+
+- En mouvement réduit, la mise en page n'est pas recalculée au redimensionnement. Passer de 390 à 1024 px fait grossir les nœuds sur place et en fait se chevaucher (17 paires mesurées) (`use-force-layout.ts`, branche reduced-motion).
+- Après un élargissement de 390 à 1024 px sans rechargement, la boîte du graphe garde la forme mobile (976×1627 au lieu de 976×732) : le `viewBox` du SVG pousse le conteneur au-delà de son `aspect-[4/3]` (`StackGraph.tsx`).
+- Sur desktop, la légende recouvre en partie un nœud en bas à gauche du graphe.
+
 ## Progress
 
 | Phase                       | Milestone | Plans Complete | Status      | Completed  |
@@ -84,4 +149,7 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 | 5. Visual Polish            | v1.1      | 2/2            | Complete    | 2026-05-10 |
 | 6. Mobile                   | v1.1      | 2/2            | Complete    | 2026-05-10 |
 | 7. CI Quality Gate          | v1.2      | 1/1            | Complete    | 2026-05-11 |
-| 8. Motion Home Polish       | v1.2      | 0/2            | Not started | —          |
+| 8. Motion Home Polish       | v1.2      | 0/2            | Superseded  | —          |
+| 9. Refonte UX/UI            | v2.0      | 6/6            | Complete    | 2026-12-08 |
+| 10. Contraste section Stack | v2.1      | 0/1            | Not started | —          |
+| 11. Page /stack visuelle    | v2.1      | 0/2            | Not started | —          |

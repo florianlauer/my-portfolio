@@ -56,7 +56,7 @@ export function GraphTooltip({
       role="tooltip"
       aria-hidden={!visible}
       className={cn(
-        "absolute z-10 rounded-xl border border-border bg-popover/95 backdrop-blur-sm p-3 shadow-lg",
+        "absolute z-10 rounded-lg border border-border bg-popover p-3.5",
         "transition-all duration-150 ease-out pointer-events-none",
         visible ? "opacity-100 scale-100" : "opacity-0 scale-95",
       )}
@@ -70,26 +70,26 @@ export function GraphTooltip({
       {node && (
         <>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <strong className="text-sm font-semibold text-foreground leading-tight">
+            <strong className="text-[0.9375rem] leading-tight font-medium text-foreground">
               {t(`itemLabels.${node.id}`)}
             </strong>
-            <span className="text-xs bg-white/10 px-2 py-0.5 rounded-full text-foreground/70 shrink-0">
+            <span className="shrink-0 font-mono text-[0.75rem] text-primary">
               {t(`levels.${node.level}`)}
             </span>
           </div>
 
-          <p className="text-xs text-foreground/70 leading-relaxed mb-2">
+          <p className="mb-2.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
             {t(`nodeDescriptions.${node.id}`)}
           </p>
 
           {neighbors.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-2.5">
               {neighbors.map((neighbor) => {
                 const color = familyColorMap.get(neighbor.family) ?? "#888";
                 return (
                   <span
                     key={neighbor.id}
-                    className="flex items-center gap-1 text-xs text-foreground/60 bg-foreground/5 px-1.5 py-0.5 rounded"
+                    className="flex items-center gap-1.5 font-mono text-[0.75rem] text-subtle"
                   >
                     <span
                       className="inline-block w-1.5 h-1.5 rounded-full shrink-0"

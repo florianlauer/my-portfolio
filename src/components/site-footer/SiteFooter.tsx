@@ -15,8 +15,8 @@ export function SiteFooter({ year }: SiteFooterProps): React.JSX.Element {
   const currentLocale = useLocale();
 
   return (
-    <footer className="relative z-10 mt-12 border-t border-border/40 bg-background/40 py-10">
-      <div className="mx-auto max-w-5xl px-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <footer className="mx-auto box-content max-w-content px-6">
+      <div className="flex flex-col gap-4 border-t border-border py-8 md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-muted-foreground">
           © {year} {t("ownerLabel")}
         </div>
@@ -46,27 +46,28 @@ export function SiteFooter({ year }: SiteFooterProps): React.JSX.Element {
                       : "text-muted-foreground pointer-hover:text-foreground")
                   }
                 >
-                  <span aria-hidden="true">{meta.flag}</span>
-                  <span className="ml-1">{meta.native}</span>
+                  {meta.native}
                 </Link>
               </span>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-4 text-sm">
-          {socialLinks.map((s) => (
-            <a
-              key={s.id}
-              href={s.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex min-h-[44px] items-center px-2 py-2 rounded-sm text-muted-foreground pointer-hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {s.label}
-            </a>
-          ))}
-        </div>
+        {pathname !== "/" && (
+          <div className="flex items-center gap-4 text-sm">
+            {socialLinks.map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-[44px] min-w-11 items-center justify-center px-2 py-2 rounded-sm text-muted-foreground pointer-hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </footer>
   );

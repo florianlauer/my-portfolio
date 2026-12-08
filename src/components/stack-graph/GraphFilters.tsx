@@ -1,5 +1,7 @@
 import { useTranslations } from "use-intl";
-import { cn } from "@/lib/utils";
+import { Star } from "lucide-react";
+import { filterChipClass } from "@/lib/filterChipClass";
+import type { StackPreset } from "@/types/stack-graph";
 
 type FilterPill = {
   key: string;
@@ -11,22 +13,22 @@ type GraphFiltersProps = {
   filters: FilterPill[];
   activeFilters: Set<string>;
   onToggle: (key: string) => void;
-  presetActive: boolean;
-  onPresetToggle: () => void;
-  presetLabel: string;
+  presets: { key: StackPreset; label: string }[];
+  activePreset: StackPreset | null;
+  onPresetToggle: (key: StackPreset) => void;
 };
 
 export function GraphFilters({
   filters,
   activeFilters,
   onToggle,
-  presetActive,
+  presets,
+  activePreset,
   onPresetToggle,
-  presetLabel,
 }: GraphFiltersProps): React.JSX.Element {
   const t = useTranslations("stack");
   return (
-    <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label={t("filtersAriaLabel")}>
+    <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t("filtersAriaLabel")}>
       {filters.map((filter) => {
         const isActive = activeFilters.has(filter.key);
         return (
@@ -35,35 +37,37 @@ export function GraphFilters({
             type="button"
             onClick={() => onToggle(filter.key)}
             aria-pressed={isActive}
-            className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-all duration-150",
-              isActive
-                ? "bg-foreground/10 text-foreground border-foreground/20"
-                : "bg-transparent text-foreground/40 border-border",
-            )}
+            className={filterChipClass(isActive)}
           >
             <span
-              className="inline-block w-2 h-2 rounded-full shrink-0"
+              aria-hidden="true"
+              className="inline-block size-2 shrink-0 rounded-full"
               style={{ backgroundColor: isActive ? filter.color : "currentColor" }}
             />
             {filter.label}
           </button>
         );
       })}
-      <button
-        type="button"
-        onClick={onPresetToggle}
-        aria-pressed={presetActive}
-        className={cn(
-          "flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-all duration-150 focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none",
-          presetActive
-            ? "bg-foreground text-background border-foreground"
-            : "bg-transparent text-foreground/60 border-foreground/30 hover:text-foreground hover:border-foreground/60",
-        )}
-      >
-        <span aria-hidden="true">★</span>
-        {presetLabel}
-      </button>
+      {presets.map(({ key, label }) => {
+        const isActive = activePreset === key;
+        return (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onPresetToggle(key)}
+            aria-pressed={isActive}
+            className={filterChipClass(isActive)}
+          >
+            <Star
+              aria-hidden="true"
+              className="size-3.5"
+              strokeWidth={1.5}
+              fill={isActive ? "currentColor" : "none"}
+            />
+            {label}
+          </button>
+        );
+      })}
     </div>
   );
 }

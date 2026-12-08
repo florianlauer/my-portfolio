@@ -1,33 +1,67 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · product-driven",
-    "heroSubtitle": "Senior fullstack dev, ~9 years of XP, embedded software background. I code alongside PMs and designers, and I like to look at the numbers before touching the code.",
-    "heroImageAlt": "Photo of Florian Lauer",
-    "primaryCta": "Get in touch"
+    "heroImageAlt": "Photo of Florian Lauer"
   },
   "nav": {
     "about": "About",
     "gallery": "Gallery",
     "ariaLabel": "Section navigation",
     "sections": {
+      "projets": "Projects",
       "parcours": "Journey",
       "stack": "Stack",
-      "passions": "Passions",
-      "contact": "Contact"
+      "contact": "Contact",
+      "offScreen": "Off screen"
     }
   },
   "a11y": {
     "skipToContent": "Skip to content",
-    "openInNewTab": "(opens in a new tab)",
-    "goToStackSection": "Go to Stack section",
-    "stackPrincipaleLabel": "Main stack",
-    "visualLocationPrefix": "Location visual",
-    "skillsForChapter": "Skills",
-    "flagOf": "Flag of {label}"
+    "openInNewTab": "(opens in a new tab)"
   },
   "hero": {
-    "viewStackButton": "View the stack"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "Outside work, I code the tools I need by myself and put them online.",
+    "viewProjects": "See the projects",
+    "contactMe": "Get in touch",
+    "facts": {
+      "experienceValue": "9 years",
+      "experienceLabel": "of experience",
+      "projectsLabel": "{count, plural, one {side project live} other {side projects live}}"
+    }
+  },
+  "projects": {
+    "title": "Three tools I use",
+    "intro": "Each one started from a problem I had, or my family had. All three run in production.",
+    "labels": {
+      "need": "The need",
+      "users": "Who uses it",
+      "does": "What it does"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "1,000+ bottle caps",
+        "need": "Share my beer cap collection, started in 2015",
+        "users": "Me for data entry, everyone for the public museum",
+        "does": "I photograph a cap, the app identifies it (Gemini and vector search) and adds it to the collection",
+        "screenshotAlt": "beercaps home page: 3D beer caps on a midnight blue background"
+      },
+      "table-des-recettes": {
+        "figure": "250+ recipes",
+        "need": "Replace the binder of recipes cut out of catalogues over the years",
+        "users": "The family",
+        "does": "I scan a catalogue page, an LLM finds the recipes on it and pulls out ingredients and steps. I review, then publish.",
+        "screenshotAlt": "La table des recettes: an alphabetical index of 260 recipes with search"
+      },
+      "prosed": {
+        "figure": "open source",
+        "need": "Proofread my writing without sending it to a server",
+        "users": "Me, every day, and it is open source",
+        "does": "It underlines mistakes in the browser and in macOS and Windows apps, with a model that runs locally",
+        "screenshotAlt": "prosed website: a grammar checker that runs on your machine"
+      }
+    }
   },
   "journey": {
     "sectionTitle": "Journey",
@@ -42,44 +76,49 @@
         "location": "Birmingham • United Kingdom",
         "description": "Off to Birmingham to rebuild the PM Connect website (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). My first startup, my first international team, and English all day long was a personal milestone as much as a professional one."
       },
-      "aujourdhui": {
-        "title": "Today",
+      "sencrop": {
+        "title": "Fullstack developer",
         "location": "Lille • France",
-        "description": "Six years at Sencrop, in AgTech. I built and led the Growth team, then the Sales Impact team to push revenue up and churn down. On the product side, I owned the QA and production-tracking app for our 4G stations: from the sensor test bench in the factory all the way through to integration in the agricultural weather app. I also contribute to the design system, now used by three teams. Tech-wise: TypeScript everywhere (React, NestJS, GraphQL), web and native via Capacitor, Terraform infra."
+        "description": "Seven years at Sencrop, in AgTech. I built and led the Growth team, then the Sales Impact team to push revenue up and churn down. On the product side, I owned the QA and production-tracking app for our 4G stations: from the sensor test bench in the factory all the way through to integration in the agricultural weather app. I also contribute to the design system, now used by three teams. Tech-wise: TypeScript everywhere (React, NestJS, GraphQL), web and native via Capacitor, Terraform infra."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • France",
+        "description": "Tech Lead of the team in 2022, then its manager from 2023. I look after the devs, and I still code."
       }
     }
   },
-  "passions": {
-    "title": "Passions",
-    "subtitle": "Outside of code: travel in Latin America, home automation, and quite a few different sports.",
-    "linkLabel": "Learn more",
-    "blocks": {
+  "offScreen": {
+    "title": "Off screen",
+    "intro": "When I'm not coding, I do sport, 3D print things and travel.",
+    "passions": {
       "sport": {
         "title": "Sports & outdoors",
-        "items": ["🚴 Cycling", "🏃 Running", "🎾 Padel", "🥾 Hiking"],
-        "closing": "Solo or with people, depends on the day."
+        "text": "Road cycling, running, padel, hiking. Solo or with people, depending on the day."
       },
       "side-projects": {
         "title": "Side projects",
-        "items": ["🏠 Home automation (Home Assistant)", "🖨️ 3D printing", "⌨️ Dev tools"],
-        "closing": "My \"that'd be handy if...\" thoughts that end up printed."
+        "text": "Home automation with Home Assistant, 3D printing, dev tools. My \"that'd be handy if\" ideas often end up printed."
       },
       "voyage": {
         "title": "Travel",
-        "items": [
-          "🌍 Europe · 15 countries",
-          "🌎 Americas · 4 countries",
-          "🌏 Asia · 2 countries",
-          "📷 Photography"
-        ],
-        "closing": "All shot on iPhone."
+        "text": "{total} countries: {europe} in Europe, {americas} in the Americas, {asia} in Asia. All my photos are shot on an iPhone."
       }
+    },
+    "galleryLink": "See the gallery",
+    "globe": {
+      "title": "{count} countries so far",
+      "text": "Latin America became an obsession almost by accident: Guatemala, Belize, Brazil, Colombia. In India, I rode a tuk-tuk to the Taj Mahal in 40°C heat. Click a country with photos to open the gallery.",
+      "alt": "Globe of the {count} countries visited: {countries}.",
+      "listLabel": "Countries visited",
+      "countryPhotos": "{country}, see the photos"
     }
   },
   "about": {
     "pageTitle": "About",
     "pageSubtitle": "Outside of code",
-    "viewMorePhotosLink": "See more photos →",
+    "portraitAlt": "Florian sitting at a café table in a colorful street",
+    "viewMorePhotosLink": "See more photos",
     "sections": {
       "intro": {
         "title": "Who I am",
@@ -106,31 +145,27 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "devops": "DevOps",
-      "preset": "My typical stack"
+      "ai": "AI",
+      "presets": {
+        "perso": "My personal stack",
+        "pro": "My work stack"
+      }
     },
     "graph": {
       "techsListLabel": "Technology list",
       "relatedToPrefix": "Related to"
     },
     "filtersAriaLabel": "Filter by domain",
-    "familyAccents": {
-      "frontend": "UI / Interfaces",
-      "mobile": "Native apps",
-      "backend": "API / Services",
-      "data": "Database",
-      "infra": "CI / Infra",
-      "integrations": "Integrations",
-      "methods": "Craft"
-    },
     "opinion": "Capacitor served me well for 6 years in production at Sencrop. For a new mobile project, I'd go with React Native or Expo.",
     "exploreDetailCta": "Explore the full stack",
     "families": {
       "frontend": "Frontend",
-      "mobile": "Mobile",
+      "mobile": "Mobile & desktop",
       "backend": "Backend & API",
       "data": "Data",
       "infra": "Infra / DevOps",
       "integrations": "SaaS Integrations",
+      "ai": "AI & agents",
       "methods": "Methods & Architecture"
     },
     "levels": {
@@ -143,11 +178,9 @@
       "react": "React",
       "typescript": "TypeScript",
       "nextjs": "Next.js",
-      "vite": "Vite",
+      "vite": "Vite (Vite+)",
       "angular": "Angular",
-      "scss": "SCSS",
       "styled-components": "Styled Components",
-      "gatsbyjs": "Gatsby",
       "capacitor": "Capacitor (iOS/Android)",
       "capacitor-plugin": "Capacitor Plugins",
       "bitrise": "Bitrise CI",
@@ -155,7 +188,6 @@
       "nodejs": "Node.js",
       "graphql": "GraphQL (Apollo)",
       "express": "Express",
-      "python-fastapi": "Python / FastAPI",
       "kafka": "Kafka",
       "postgresql": "PostgreSQL",
       "mysql": "MySQL",
@@ -174,21 +206,37 @@
       "contentful": "Contentful",
       "ddd": "DDD (Sencrop BFF)",
       "hexagonal": "Hexagonal Architecture (Sencrop BFF)",
-      "adapter": "Adapter Pattern & domain split",
       "tdd": "TDD",
       "cqrs": "CQRS",
       "clean-architecture": "Clean Architecture",
-      "microservices": "Microservices"
+      "microservices": "Microservices",
+      "tanstack-start": "TanStack Start / Router",
+      "vitest": "Vitest",
+      "tailwind": "Tailwind CSS v4",
+      "shadcn": "shadcn/ui",
+      "expo": "Expo / React Native",
+      "tauri": "Tauri (Rust)",
+      "swift": "Swift / SwiftUI",
+      "convex": "Convex",
+      "better-auth": "Better Auth",
+      "python": "Python",
+      "supabase": "Supabase",
+      "vercel": "Vercel",
+      "dokploy": "Dokploy (self-hosting)",
+      "coding-agents": "Claude Code / Codex",
+      "agent-config": "Versioned agent config",
+      "remote-dev": "Remote dev (VPS + Tailscale)",
+      "mcp": "MCP servers",
+      "llm-apis": "LLM APIs (OpenRouter, Ollama, Gemini Nano)",
+      "modal": "Modal (GPU)"
     },
     "nodeDescriptions": {
       "react": "My main UI library — I've built dozens of React projects since 2018.",
       "nextjs": "React framework I know well — App Router, SSR, RSC. Used on several personal and pro projects.",
       "typescript": "On every project since 2019. Once you switch to strict types, going back to plain JS is impossible.",
-      "vite": "Ultra-fast bundler I use on projects that aren't on Next.js.",
+      "vite": "My default bundler outside Next.js. With Vite+, build, lint, format and tests go through one CLI.",
       "angular": "Used on enterprise projects for 2 years. I know the ecosystem but I prefer React.",
-      "scss": "Used before Tailwind — I know how to use it but I don't go back.",
       "styled-components": "CSS-in-JS used daily on professional projects.",
-      "gatsbyjs": "React static site generator — used for showcase sites before adopting Next.js.",
       "capacitor": "Shipped hybrid iOS/Android apps from existing React codebases.",
       "capacitor-plugin": "Custom native plugins to fill gaps for business needs.",
       "bitrise": "Mobile CI/CD set up for iOS and Android builds.",
@@ -196,12 +244,11 @@
       "nestjs": "Well-structured for big APIs: modules, guards, interceptors. When you're a few people on the codebase, it helps.",
       "express": "The Node.js classic — used on many projects before NestJS.",
       "graphql": "GraphQL APIs with Apollo Server and Client. Schemas, resolvers, subscriptions.",
-      "python-fastapi": "Used for data microservices and lightweight Python APIs.",
       "kafka": "Basics only. I've consumed and produced messages in production, but without managing the stack myself.",
       "postgresql": "My default database. Handles the load, and the Postgres docs are still the reference.",
       "mysql": "Used on legacy projects, I prefer PostgreSQL.",
-      "drizzle": "Lighter than Prisma, better typed. I'm adopting it on new personal projects.",
-      "prisma": "Well-typed ORM, used on NestJS before Drizzle.",
+      "drizzle": "Part of my work stack. Lighter than Prisma and better typed.",
+      "prisma": "Used with NestJS before Drizzle. I no longer use it day to day.",
       "terraform": "Infrastructure as Code to provision reproducible AWS environments.",
       "docker": "Systematic containerization. Multi-stage Dockerfiles, compose, registries. Used both personally and at work.",
       "github-actions": "CI/CD pipelines on all my repos — tests, lint, automated deploys.",
@@ -218,23 +265,37 @@
       "hexagonal": "Ports & Adapters — decoupling business domain from technical dependencies.",
       "cqrs": "Read/write separation for scalable, maintainable systems.",
       "clean-architecture": "Layered structuring with dependency inversion — business code isolated and testable.",
-      "microservices": "Splitting into autonomous services communicating via API and events — deployed independently."
+      "microservices": "Splitting into autonomous services communicating via API and events — deployed independently.",
+      "tanstack-start": "My default React framework for a new project. Typed routes, SSR and server functions. This portfolio runs on it.",
+      "vitest": "My test runner on Vite projects. It reuses the build config, with no separate Jest or Babel setup.",
+      "tailwind": "On this portfolio and a few side projects. Elsewhere I write plain CSS or CSS Modules.",
+      "shadcn": "On this portfolio: components copied into the repo that I edit freely.",
+      "expo": "What I pick today for a new mobile project, instead of Capacitor. Expo Router and one React codebase for iOS and Android.",
+      "tauri": "I shipped a macOS and Windows desktop app with Tauri. TypeScript for the UI, Rust for system access.",
+      "swift": "Basics. I reach for it when I need native integration across Apple devices: iOS, watchOS, tvOS.",
+      "convex": "My default backend on recent projects. Database, server functions and realtime in one place, typed end to end in TypeScript.",
+      "better-auth": "TypeScript auth library I plug into Convex. Accounts and sessions stay in my own database.",
+      "python": "For CLIs, data pipelines and jobs on Modal.",
+      "supabase": "Hosted Postgres with auth and storage. I use it when a personal project needs SQL rather than Convex.",
+      "vercel": "Where I deploy most of my frontends. A preview per PR, and the image optimization this portfolio uses.",
+      "dokploy": "I self-host apps on a VPS with Dokploy, which deploys my Docker containers behind Traefik. My machines talk over Tailscale.",
+      "coding-agents": "Every day, on every project. I run several agents in parallel, with skills and workflows I write myself.",
+      "agent-config": "My Claude Code and Codex config and my shared skills sit in three git repos, synced across five machines. A hook scans for secrets on every commit.",
+      "remote-dev": "I code on a VPS and home servers connected over Tailscale. T3 Code lets me drive the agents from a browser.",
+      "mcp": "I connect my agents to docs, a browser, tickets and monitoring through MCP servers.",
+      "llm-apis": "I call models through OpenRouter, or locally with Ollama and Gemini Nano when the text must stay on the machine.",
+      "modal": "For on-demand GPU jobs in Python, without keeping a machine running."
     }
   },
   "gallery": {
     "pageTitle": "Gallery",
     "pageSubtitle": "From the Tatacoa desert (Colombia) to the dunes of Lençóis Maranhenses (Brazilian Northeast), from the Fuego (Guatemala) to the Lapland auroras.",
-    "loadingLabel": "Loading the gallery",
-    "loadingText": "Loading…",
     "gridLabel": "Photo gallery",
-    "loadMore": "View more",
     "lightboxLabel": "Image {current} of {total}: {caption}",
     "closeLabel": "Close",
     "prevLabel": "Previous image",
     "nextLabel": "Next image",
     "viewLargerLabel": "View {caption} in full size",
-    "endOfGallery": "End of gallery — {count, plural, one {# photo} other {# photos}}.",
-    "noPhotos": "No photos for now.",
     "captions": {
       "img-0039": "Caye Caulker, Belize",
       "img-0040": "Caye Caulker, Belize",
@@ -320,13 +381,43 @@
       "img-9572": "Tayrona National Park, Colombia",
       "img-9611": "Cartagena, Colombia",
       "auroras-laponie": "Lapland, Finland"
+    },
+    "filter": {
+      "label": "Filter by country",
+      "all": "All",
+      "result": "{count, plural, one {# photo} other {# photos}}"
+    }
+  },
+  "travel": {
+    "countries": {
+      "FR": "France",
+      "GB": "United Kingdom",
+      "DE": "Germany",
+      "AT": "Austria",
+      "BE": "Belgium",
+      "NL": "Netherlands",
+      "ES": "Spain",
+      "IT": "Italy",
+      "SE": "Sweden",
+      "MT": "Malta",
+      "CZ": "Czechia",
+      "HU": "Hungary",
+      "HR": "Croatia",
+      "FI": "Finland",
+      "AL": "Albania",
+      "US": "United States",
+      "GT": "Guatemala",
+      "BZ": "Belize",
+      "BR": "Brazil",
+      "CO": "Colombia",
+      "IN": "India",
+      "MY": "Malaysia",
+      "VN": "Vietnam",
+      "KH": "Cambodia"
     }
   },
   "contact": {
     "title": "Contact",
-    "primaryChannel": "Main channel",
-    "noPrimary": "No main contact link is set up at the moment.",
-    "emailLabel": "Email",
     "sendEmailAria": "Send an email to",
     "socialNetworksLabel": "Social networks"
   },
