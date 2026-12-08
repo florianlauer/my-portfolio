@@ -38,7 +38,10 @@ const SHORT_LABEL: Record<string, string> = {
   "capacitor-plugin": "Plug.",
   chargebee: "CB",
   dokploy: "Dokploy",
-  "agent-config": "Config",
+  "agent-skills": "Skills",
+  harness: "Harness",
+  "multi-agent": "Multi",
+  "agent-evals": "Evals",
   "llm-apis": "LLM",
 };
 

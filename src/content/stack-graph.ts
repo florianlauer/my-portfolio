@@ -69,7 +69,10 @@ export const stackGraph = {
 
     // ── AI & agents ───────────────────────────────────────────────
     { id: "coding-agents", family: "ai", level: "expert" },
-    { id: "agent-config", family: "ai", level: "advanced" },
+    { id: "agent-skills", family: "ai", level: "expert" },
+    { id: "harness", family: "ai", level: "advanced" },
+    { id: "multi-agent", family: "ai", level: "advanced" },
+    { id: "agent-evals", family: "ai", level: "intermediate" },
     { id: "remote-dev", family: "ai", level: "advanced" },
     { id: "mcp", family: "ai", level: "advanced" },
     { id: "llm-apis", family: "ai", level: "intermediate" },
@@ -154,7 +157,10 @@ export const stackGraph = {
     { source: "intercom", target: "react" },
 
     // ── AI & agents ───────────────────────────────────────────────
-    { source: "coding-agents", target: "agent-config" },
+    { source: "coding-agents", target: "harness" },
+    { source: "coding-agents", target: "agent-skills" },
+    { source: "coding-agents", target: "multi-agent" },
+    { source: "agent-skills", target: "agent-evals" },
     { source: "coding-agents", target: "mcp" },
     { source: "coding-agents", target: "remote-dev" },
     { source: "remote-dev", target: "dokploy" },

@@ -49,7 +49,17 @@ export const stackGroupStructure: StackGroupStructure[] = [
   },
   {
     family: "ai",
-    itemIds: ["coding-agents", "agent-config", "remote-dev", "mcp", "llm-apis", "modal"],
+    itemIds: [
+      "coding-agents",
+      "agent-skills",
+      "harness",
+      "multi-agent",
+      "mcp",
+      "remote-dev",
+      "agent-evals",
+      "llm-apis",
+      "modal",
+    ],
   },
   {
     family: "methods",
