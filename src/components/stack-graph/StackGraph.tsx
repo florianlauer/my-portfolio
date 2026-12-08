@@ -66,7 +66,6 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   // Tooltip position state (container-relative)
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  // Filter state — all active by default
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
     () => new Set(Object.keys(FILTER_GROUPS)),
   );

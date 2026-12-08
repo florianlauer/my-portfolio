@@ -67,7 +67,7 @@ export const stackGraph = {
     { id: "intercom", family: "integrations", level: "advanced" },
     { id: "contentful", family: "integrations", level: "advanced" },
 
-    // ── IA & agents ───────────────────────────────────────────────
+    // ── AI & agents ───────────────────────────────────────────────
     { id: "coding-agents", family: "ai", level: "expert" },
     { id: "agent-config", family: "ai", level: "advanced" },
     { id: "remote-dev", family: "ai", level: "advanced" },
@@ -153,7 +153,7 @@ export const stackGraph = {
     { source: "mixpanel", target: "react" },
     { source: "intercom", target: "react" },
 
-    // ── IA & agents ───────────────────────────────────────────────
+    // ── AI & agents ───────────────────────────────────────────────
     { source: "coding-agents", target: "agent-config" },
     { source: "coding-agents", target: "mcp" },
     { source: "coding-agents", target: "remote-dev" },

@@ -100,12 +100,9 @@ export const iconMap: Record<string, IconEntry | undefined> = {
   intercom: { path: siIntercom.path, viewBox: "0 0 24 24" },
   contentful: { path: siContentful.path, viewBox: "0 0 24 24" },
 
-  // IA & agents
+  // AI & agents
   "coding-agents": { path: siClaude.path, viewBox: "0 0 24 24" },
   "remote-dev": { path: siTailscale.path, viewBox: "0 0 24 24" },
   mcp: { path: siModelcontextprotocol.path, viewBox: "0 0 24 24" },
   modal: { path: siModal.path, viewBox: "0 0 24 24" },
-
-  // Nodes without icons: capacitor-plugin, aws, dokploy, chargebee, agent-config,
-  // llm-apis, tdd, ddd, hexagonal, cqrs, clean-architecture, microservices
 };

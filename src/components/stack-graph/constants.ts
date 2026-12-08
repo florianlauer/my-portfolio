@@ -50,6 +50,6 @@ export const STACK_GRAPH_COMPACT_BREAKPOINT_PX = 768;
 
 // Radius multiplier applied to NODE_RADIUS_BY_LEVEL and COLLIDE_RADIUS_BY_LEVEL
 // when the container width is below the compact breakpoint.
-// 0.7 packs ~30% more nodes per surface unit — measured to give d3-force
-// enough room for 54 nodes in a 320×533 viewBox without clumping.
+// 0.7 packs ~30% more nodes per surface unit, measured to keep d3-force
+// from clumping the full graph in a 320×533 viewBox.
 export const COMPACT_RADIUS_SCALE = 0.7;
