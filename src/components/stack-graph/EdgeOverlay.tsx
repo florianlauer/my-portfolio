@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import type { StackNodeId } from "@/types/stack-graph";
 import { edgePath, type EdgeTone, type Point } from "@/components/stack-graph/stack-view";
+import { useStackMotion } from "@/components/stack-graph/stack-motion";
 
 export type DrawnEdge = {
   key: string;
@@ -15,6 +17,8 @@ const EDGE_CLASS: Record<DrawnEdge["tone"], string> = {
   hot: "stroke-primary [stroke-opacity:0.85] [stroke-width:1.5]",
   off: "stroke-subtle [stroke-opacity:0] [stroke-width:1]",
 };
+const PATH_CLASS =
+  "fill-none transition-[stroke,stroke-opacity,stroke-width] duration-250 motion-reduce:transition-none";
 
 type Layout = { width: number; height: number; centers: ReadonlyMap<string, Point> };
 
@@ -35,45 +39,75 @@ function measure(wrap: HTMLElement): Layout {
 type EdgeOverlayProps = {
   wrapRef: React.RefObject<HTMLElement | null>;
   edges: readonly DrawnEdge[];
+  /** Selection the lit links belong to: a new one draws them in again. */
+  selectedId: StackNodeId | null;
 };
 
 /**
  * Links between disc centers, under the nodes. Centers are measured on the
  * client only, so the server and the first client render draw no links.
- * Remount it (with a `key`) when the set of laid-out nodes changes.
+ * Give it a new `key` inside `AnimatePresence` when the set of laid-out nodes
+ * changes: the old links fade out and the new ones wait for the layout to settle.
  */
-export function EdgeOverlay({ wrapRef, edges }: EdgeOverlayProps): React.JSX.Element {
+export function EdgeOverlay({ wrapRef, edges, selectedId }: EdgeOverlayProps): React.JSX.Element {
+  const timings = useStackMotion();
   const [layout, setLayout] = useState<Layout | null>(null);
+  // Fixed at mount: this instance measures once its layout has settled.
+  const [settleMs] = useState(timings.settleMs);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
     // Fires once on observe, then on every resize of the wrapper.
     const observer = new ResizeObserver(() => setLayout(measure(wrap)));
-    observer.observe(wrap);
-    return () => observer.disconnect();
-  }, [wrapRef]);
+    const timer = window.setTimeout(() => observer.observe(wrap), settleMs);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [wrapRef, settleMs]);
+
+  const drawn = layout
+    ? edges.flatMap((edge) => {
+        const a = layout.centers.get(edge.source);
+        const b = layout.centers.get(edge.target);
+        // A lit link starts at the selected node, so it draws in from it.
+        return a && b ? [{ ...edge, d: edgePath(a, b, edge.target === selectedId) }] : [];
+      })
+    : [];
 
   return (
-    <svg
+    <motion.svg
       aria-hidden="true"
       width={layout?.width}
       height={layout?.height}
+      exit={{ opacity: 0, transition: timings.leave }}
       className="pointer-events-none absolute inset-0 z-0 hidden overflow-visible md:block"
     >
-      {layout &&
-        edges.map(({ key, source, target, tone }) => {
-          const a = layout.centers.get(source);
-          const b = layout.centers.get(target);
-          if (!a || !b) return null;
-          return (
+      {layout && (
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={timings.linksIn}>
+          {/* Lit links are drawn on top, by their own layer below. */}
+          {drawn.map(({ key, d, tone }) => (
             <path
               key={key}
-              d={edgePath(a, b)}
-              className={`fill-none transition-[stroke,stroke-opacity,stroke-width] duration-250 motion-reduce:transition-none ${EDGE_CLASS[tone]}`}
+              d={d}
+              className={`${PATH_CLASS} ${EDGE_CLASS[tone === "hot" ? "off" : tone]}`}
             />
-          );
-        })}
-    </svg>
+          ))}
+          {drawn
+            .filter(({ tone }) => tone === "hot")
+            .map(({ key, d }) => (
+              <motion.path
+                key={`${selectedId}:${key}`}
+                d={d}
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={timings.draw}
+                className={`${PATH_CLASS} ${EDGE_CLASS.hot}`}
+              />
+            ))}
+        </motion.g>
+      )}
+    </motion.svg>
   );
 }

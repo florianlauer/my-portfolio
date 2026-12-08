@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { useTranslations } from "use-intl";
 import type { ExperienceLevel, GraphNode } from "@/types/stack-graph";
 import { NodeIcon } from "@/components/stack-graph/NodeIcon";
@@ -57,7 +58,9 @@ export function StackNodeButton({
   const label = t(`itemLabels.${node.id}`);
   const style = TONE_CLASS[tone];
   return (
-    <button
+    <motion.button
+      // Glides to its new place when a filter adds or removes families.
+      layout="position"
       type="button"
       data-stack-node={node.id}
       aria-pressed={tone === "selected"}
@@ -79,6 +82,6 @@ export function StackNodeButton({
       >
         {nodeName(node.id, label)}
       </span>
-    </button>
+    </motion.button>
   );
 }

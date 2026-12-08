@@ -3,6 +3,7 @@ import type { StackGraph, StackNodeId } from "@/types/stack-graph";
 import {
   buildStackModel,
   cardSlotIndex,
+  edgePath,
   edgeTone,
   initialStackView,
   nodeName,
@@ -193,6 +194,16 @@ describe("cardSlotIndex", () => {
   it("stops at the last node of a partial last row", () => {
     expect([8, 9].map((i) => cardSlotIndex(i, 10, 4))).toEqual([9, 9]);
     expect(cardSlotIndex(0, 1, 4)).toBe(0);
+  });
+});
+
+describe("edgePath", () => {
+  it("bows a curve between two centers", () => {
+    expect(edgePath([0, 0], [100, 0])).toBe("M0,0 Q50,12 100,0");
+  });
+
+  it("traces the same curve backwards from the end", () => {
+    expect(edgePath([0, 0], [100, 0], true)).toBe("M100,0 Q50,12 0,0");
   });
 });
 

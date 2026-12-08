@@ -216,14 +216,20 @@ export function cardSlotIndex(index: number, count: number, columns: number): nu
 
 export type Point = readonly [x: number, y: number];
 
-/** A shallow curve between two disc centers, bowed to the left of the a→b direction. */
-export function edgePath([x1, y1]: Point, [x2, y2]: Point): string {
+/**
+ * A shallow curve between two disc centers, bowed to the left of the a→b
+ * direction. `fromEnd` traces the same curve from b back to a, so a link can
+ * be drawn in starting from either node.
+ */
+export function edgePath([x1, y1]: Point, [x2, y2]: Point, fromEnd = false): string {
   const bow = 0.12;
   const dx = x2 - x1;
   const dy = y2 - y1;
   const cx = (x1 + x2) / 2 - dy * bow;
   const cy = (y1 + y2) / 2 + dx * bow;
-  return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
+  return fromEnd
+    ? `M${x2},${y2} Q${cx},${cy} ${x1},${y1}`
+    : `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
 }
 
 // Abbreviations shown in place of a missing icon, and as the node name.
