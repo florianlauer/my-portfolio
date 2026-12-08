@@ -17,10 +17,7 @@
   },
   "a11y": {
     "skipToContent": "Zum Inhalt springen",
-    "openInNewTab": "(öffnet in neuem Tab)",
-    "visualLocationPrefix": "Ortsdarstellung",
-    "skillsForChapter": "Kompetenzen",
-    "flagOf": "Flagge von {label}"
+    "openInNewTab": "(öffnet in neuem Tab)"
   },
   "hero": {
     "role": "Senior Fullstack Engineer",
@@ -80,10 +77,15 @@
         "location": "Birmingham • Vereinigtes Königreich",
         "description": "Auf nach Birmingham, um die PM-Connect-Website neu zu bauen (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). Mein erstes Startup, mein erstes internationales Team, und Englisch im Alltag — persönlich wie beruflich ein großer Schritt."
       },
-      "aujourdhui": {
-        "title": "Heute",
+      "sencrop": {
+        "title": "Fullstack-Entwickler",
         "location": "Lille • Frankreich",
-        "description": "Sechs Jahre bei Sencrop, im AgTech-Bereich. Ich habe das Growth-Team aufgebaut und geleitet, dann das Sales-Impact-Team — Umsatz hoch, Churn runter. Auf Produktseite habe ich die Test- und Produktions-Tracking-App für unsere 4G-Stationen verantwortet: vom Sensor-Prüfstand in der Fabrik bis zur Integration in die Wetter-App für Landwirte. Ich trage außerdem zum Design System bei, das nun von drei Teams genutzt wird. Tech: TypeScript überall (React, NestJS, GraphQL), Web und Native via Capacitor, Infrastruktur mit Terraform."
+        "description": "Sieben Jahre bei Sencrop, im AgTech-Bereich. Ich habe das Growth-Team aufgebaut und geleitet, dann das Sales-Impact-Team — Umsatz hoch, Churn runter. Auf Produktseite habe ich die Test- und Produktions-Tracking-App für unsere 4G-Stationen verantwortet: vom Sensor-Prüfstand in der Fabrik bis zur Integration in die Wetter-App für Landwirte. Ich trage außerdem zum Design System bei, das nun von drei Teams genutzt wird. Tech: TypeScript überall (React, NestJS, GraphQL), Web und Native via Capacitor, Infrastruktur mit Terraform."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • Frankreich",
+        "description": "2022 Tech Lead des Teams, ab 2023 dann sein Manager. Ich begleite die Entwickler und programmiere selbst weiter mit."
       }
     }
   },

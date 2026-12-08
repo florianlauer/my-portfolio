@@ -17,10 +17,7 @@
   },
   "a11y": {
     "skipToContent": "Skip to content",
-    "openInNewTab": "(opens in a new tab)",
-    "visualLocationPrefix": "Location visual",
-    "skillsForChapter": "Skills",
-    "flagOf": "Flag of {label}"
+    "openInNewTab": "(opens in a new tab)"
   },
   "hero": {
     "role": "Senior Fullstack Engineer",
@@ -80,10 +77,15 @@
         "location": "Birmingham • United Kingdom",
         "description": "Off to Birmingham to rebuild the PM Connect website (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). My first startup, my first international team, and English all day long was a personal milestone as much as a professional one."
       },
-      "aujourdhui": {
-        "title": "Today",
+      "sencrop": {
+        "title": "Fullstack developer",
         "location": "Lille • France",
-        "description": "Six years at Sencrop, in AgTech. I built and led the Growth team, then the Sales Impact team to push revenue up and churn down. On the product side, I owned the QA and production-tracking app for our 4G stations: from the sensor test bench in the factory all the way through to integration in the agricultural weather app. I also contribute to the design system, now used by three teams. Tech-wise: TypeScript everywhere (React, NestJS, GraphQL), web and native via Capacitor, Terraform infra."
+        "description": "Seven years at Sencrop, in AgTech. I built and led the Growth team, then the Sales Impact team to push revenue up and churn down. On the product side, I owned the QA and production-tracking app for our 4G stations: from the sensor test bench in the factory all the way through to integration in the agricultural weather app. I also contribute to the design system, now used by three teams. Tech-wise: TypeScript everywhere (React, NestJS, GraphQL), web and native via Capacitor, Terraform infra."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • France",
+        "description": "Tech Lead of the team in 2022, then its manager from 2023. I coach the developers and keep my hands in the code."
       }
     }
   },
