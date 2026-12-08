@@ -132,6 +132,12 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 4. Textes en FR, EN et DE sans clé manquante
 5. `pnpm check`, `pnpm test` et `pnpm build` verts
 
+**Défauts connus à reprendre** (relevés le 2026-12-08 par le vérificateur de la PR #17, présents avant elle) :
+
+- En mouvement réduit, la mise en page n'est pas recalculée au redimensionnement. Passer de 390 à 1024 px fait grossir les nœuds sur place et en fait se chevaucher (17 paires mesurées) (`use-force-layout.ts`, branche reduced-motion).
+- Après un élargissement de 390 à 1024 px sans rechargement, la boîte du graphe garde la forme mobile (976×1627 au lieu de 976×732) : le `viewBox` du SVG pousse le conteneur au-delà de son `aspect-[4/3]` (`StackGraph.tsx`).
+- Sur desktop, la légende recouvre en partie un nœud en bas à gauche du graphe.
+
 ## Progress
 
 | Phase                       | Milestone | Plans Complete | Status      | Completed  |
