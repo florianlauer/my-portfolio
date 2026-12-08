@@ -65,9 +65,8 @@ export function EdgeOverlay({ wrapRef, edges, selectedId }: EdgeOverlayProps): R
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
     let frame = 0;
-    // Measures again each frame until the discs stop moving, in case a busy main
-    // thread delayed the layout animation past `settleMs`. Exact comparison: the
-    // ease-out tail moves less than a pixel per frame long before it ends.
+    // Follows a layout a busy main thread pushed past `settleMs`; exact comparison
+    // because the ease-out tail moves under a pixel per frame long before it stops.
     const follow = (previous: Layout) => {
       frame = requestAnimationFrame(() => {
         const next = measure(wrap);

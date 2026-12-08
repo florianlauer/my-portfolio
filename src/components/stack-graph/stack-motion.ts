@@ -32,7 +32,6 @@ const FULL: StackMotion = {
   unfold: { duration: 0.28, ease: EASE_OUT_EXPO },
   draw: { duration: 0.52, ease: EASE_OUT_EXPO },
   linksIn: { duration: 0.25 },
-  // Links are measured once every leaving, moving and entering node has stopped.
   settleMs: Math.max(LEAVE_S + MOVE_S, ENTER_DELAY_S + ENTER_S) * 1000 + 40,
   scroll: { behavior: "smooth", delayMs: 300 },
 };

@@ -6,7 +6,7 @@ import { cardSlotIndex } from "@/components/stack-graph/stack-view";
 import type { StackFamilyKey } from "@/types/stack";
 import type { GraphNode, StackNodeId } from "@/types/stack-graph";
 
-// Column count of the `grid-cols-4` mobile grid, where the card opens inline.
+// Must match `grid-cols-4` on the mobile grid below.
 const MOBILE_COLUMNS = 4;
 
 type FamilyBlockProps = {
