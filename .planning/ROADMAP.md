@@ -104,9 +104,9 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 
 **Plans:**
 
-- [x] 10-01 : mesure des contrastes actuels, correction dans la palette de la refonte — 2026-12-08
+- [x] 10-01 : mesure des contrastes actuels, puis refonte de la liste en variante A (rangées hiérarchisées, choisie parmi 3 maquettes) — 2026-12-08
 
-**Résultat** (mesuré dans Chromium sur le fond `oklch(17.5% 0.012 62)`, à 1440 et 390 px, en FR, EN et DE) : avant la correction, tous les textes passaient déjà AA, mais la liste des technos (`texte secondaire`, 9,83:1) et le nom de famille (`texte tertiaire`, 6,37:1) se lisaient comme deux gris voisins. La liste passe au `texte` de la palette (16,18:1), comme les valeurs de la section projets, et le nom de famille reste son libellé. Le lien « Explorer » ne change pas : texte et flèche à 16,18:1, soulignement à 6,37:1 (11,2:1 au survol), anneau de focus clavier en accent sable à 11,2:1. Les filets entre les lignes (1,45:1) restent décoratifs : la structure passe par le `<dl>` et la mise en page, ce qui les sort du critère 1.4.11.
+**Résultat** (mesuré dans Chromium sur le fond `oklch(17.5% 0.012 62)`, à 1440 et 390 px, en FR, EN et DE) : avant la correction, tous les textes passaient déjà AA, mais les 54 technos formaient une seule ligne de mono 13 px par famille, sans rien qui ressorte. Chaque techno est maintenant un élément séparé, trié par niveau (les niveaux du graphe de `/stack`). Expert et avancé sont en `texte` (16,18:1), intermédiaire et notions en `texte secondaire` (9,83:1), et les technos expert ont un point sable (11,21:1). Une légende en mono (6,37:1 au plus bas) explique le code, et chaque techno annonce son niveau aux lecteurs d'écran. Les précisions entre parenthèses passent en mono 12 px `texte tertiaire` (6,37:1), et « (BFF Sencrop) » disparaît des libellés DDD et architecture hexagonale. Le nom de famille passe en `texte` (16,18:1). Le lien « Explorer » ne change pas : texte et flèche à 16,18:1, soulignement à 6,37:1 (11,2:1 au survol), anneau de focus clavier en accent sable à 11,2:1. Les filets entre les lignes (1,45:1) restent décoratifs : la structure passe par le `<dl>` et la mise en page, ce qui les sort du critère 1.4.11.
 
 **Success criteria:**
 
