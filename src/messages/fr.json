@@ -146,7 +146,10 @@
       "backend": "Backend",
       "devops": "DevOps",
       "ai": "IA",
-      "preset": "Ma stack typique"
+      "presets": {
+        "perso": "Ma stack perso",
+        "pro": "Ma stack pro"
+      }
     },
     "graph": {
       "techsListLabel": "Liste des technologies",
@@ -265,11 +268,11 @@
       "microservices": "Découpage en services autonomes communiquant par API et événements — déployés indépendamment.",
       "tanstack-start": "Mon framework React par défaut pour un nouveau projet. Routes typées, SSR et server functions. Ce portfolio tourne dessus.",
       "vitest": "Mon runner de tests sur les projets Vite. Il reprend la config du build, sans setup Jest ou Babel à part.",
-      "tailwind": "Mon CSS par défaut. En v4, le thème se déclare en CSS avec @theme, sans tailwind.config.js.",
-      "shadcn": "Des composants copiés dans le repo que je modifie librement, plutôt qu'une lib à surcharger.",
+      "tailwind": "Sur ce portfolio et quelques projets perso. Ailleurs, j'écris du CSS simple ou des CSS Modules.",
+      "shadcn": "Sur ce portfolio : des composants copiés dans le repo que je modifie librement.",
       "expo": "Ce que je prends aujourd'hui pour un nouveau projet mobile, à la place de Capacitor. Expo Router et une base React commune à iOS et Android.",
       "tauri": "J'ai livré une app desktop macOS et Windows avec Tauri. Interface en TypeScript, Rust pour l'accès au système.",
-      "swift": "Notions. Assez pour lire et retoucher du code natif iOS ou macOS quand un plugin l'exige.",
+      "swift": "Notions. Je m'en sers quand j'ai besoin d'une intégration native entre appareils Apple : iOS, watchOS, tvOS.",
       "convex": "Mon backend par défaut sur les projets récents. Base de données, fonctions serveur et temps réel au même endroit, typés en TypeScript de bout en bout.",
       "better-auth": "Librairie d'auth en TypeScript que je branche sur Convex. Les comptes et les sessions restent dans ma propre base.",
       "python": "Pour des CLI, des pipelines de données et des jobs sur Modal.",

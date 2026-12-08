@@ -4,7 +4,11 @@ import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
 import type { ZoomBehavior } from "d3-zoom";
 import "d3-transition";
-import type { StackGraph as StackGraphType } from "@/types/stack-graph";
+import {
+  stackPresets,
+  type StackGraph as StackGraphType,
+  type StackPreset,
+} from "@/types/stack-graph";
 import type { StackFamilyKey } from "@/types/stack";
 import { useForceLayout } from "@/components/stack-graph/use-force-layout";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -67,8 +71,8 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     () => new Set(Object.keys(FILTER_GROUPS)),
   );
 
-  // Preset "ma stack typique" — purely visual highlight, independent of filter pills.
-  const [presetActive, setPresetActive] = useState(false);
+  // Presets are a visual highlight, independent of filter pills.
+  const [activePreset, setActivePreset] = useState<StackPreset | null>(null);
 
   const reducedMotion = usePrefersReducedMotion();
 
@@ -228,7 +232,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     if (neighborSet !== null) {
       return neighborSet.has(nodeId) ? 1 : 0.15;
     }
-    if (presetActive) {
+    if (presetSet !== null) {
       return presetSet.has(nodeId) ? 1 : 0.2;
     }
     return 1;
@@ -238,7 +242,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     if (neighborSet !== null) {
       return neighborSet.has(source) && neighborSet.has(target) ? 1 : 0.15;
     }
-    if (presetActive) {
+    if (presetSet !== null) {
       return presetSet.has(source) && presetSet.has(target) ? 1 : 0.2;
     }
     return 1;
@@ -263,9 +267,10 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     return ids;
   }, [activeFilters, data.nodes]);
 
-  const presetSet = useMemo<Set<string>>(() => {
-    return new Set(data.presetTypicalStack);
-  }, [data.presetTypicalStack]);
+  const presetSet = useMemo<Set<string> | null>(
+    () => (activePreset === null ? null : new Set(data.presets[activePreset])),
+    [activePreset, data.presets],
+  );
 
   // Apply filter to running simulation when activeFilters changes
   useEffect(() => {
@@ -379,9 +384,9 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
         filters={filterPills}
         activeFilters={activeFilters}
         onToggle={handleFilterToggle}
-        presetActive={presetActive}
-        onPresetToggle={() => setPresetActive((prev) => !prev)}
-        presetLabel={t("filterPills.preset")}
+        presets={stackPresets.map((key) => ({ key, label: t(`filterPills.presets.${key}`) }))}
+        activePreset={activePreset}
+        onPresetToggle={(key) => setActivePreset((prev) => (prev === key ? null : key))}
       />
       <div ref={containerRef} className="relative w-full aspect-[3/5] md:aspect-[4/3]">
         {size.width > 0 && size.height > 0 && (

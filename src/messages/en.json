@@ -146,7 +146,10 @@
       "backend": "Backend",
       "devops": "DevOps",
       "ai": "AI",
-      "preset": "My typical stack"
+      "presets": {
+        "perso": "My personal stack",
+        "pro": "My work stack"
+      }
     },
     "graph": {
       "techsListLabel": "Technology list",
@@ -265,11 +268,11 @@
       "microservices": "Splitting into autonomous services communicating via API and events — deployed independently.",
       "tanstack-start": "My default React framework for a new project. Typed routes, SSR and server functions. This portfolio runs on it.",
       "vitest": "My test runner on Vite projects. It reuses the build config, with no separate Jest or Babel setup.",
-      "tailwind": "My default for CSS. In v4 the theme is declared in CSS with @theme, no tailwind.config.js.",
-      "shadcn": "Components copied into the repo that I edit freely, instead of a library I have to override.",
+      "tailwind": "On this portfolio and a few side projects. Elsewhere I write plain CSS or CSS Modules.",
+      "shadcn": "On this portfolio: components copied into the repo that I edit freely.",
       "expo": "What I pick today for a new mobile project, instead of Capacitor. Expo Router and one React codebase for iOS and Android.",
       "tauri": "I shipped a macOS and Windows desktop app with Tauri. TypeScript for the UI, Rust for system access.",
-      "swift": "Basics. Enough to read and patch native iOS or macOS code when a plugin needs it.",
+      "swift": "Basics. I reach for it when I need native integration across Apple devices: iOS, watchOS, tvOS.",
       "convex": "My default backend on recent projects. Database, server functions and realtime in one place, typed end to end in TypeScript.",
       "better-auth": "TypeScript auth library I plug into Convex. Accounts and sessions stay in my own database.",
       "python": "For CLIs, data pipelines and jobs on Modal.",

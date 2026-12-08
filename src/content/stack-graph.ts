@@ -20,8 +20,8 @@ export const stackGraph = {
     { id: "tanstack-start", family: "frontend", level: "advanced" },
     { id: "vite", family: "frontend", level: "advanced" },
     { id: "vitest", family: "frontend", level: "advanced" },
-    { id: "tailwind", family: "frontend", level: "advanced" },
-    { id: "shadcn", family: "frontend", level: "advanced" },
+    { id: "tailwind", family: "frontend", level: "intermediate" },
+    { id: "shadcn", family: "frontend", level: "basics" },
     { id: "angular", family: "frontend", level: "intermediate" },
     { id: "styled-components", family: "frontend", level: "advanced" },
 
@@ -178,21 +178,38 @@ export const stackGraph = {
     { source: "microservices", target: "docker" },
     { source: "microservices", target: "kafka" },
   ],
-  presetTypicalStack: [
-    "typescript",
-    "react",
-    "tanstack-start",
-    "vite",
-    "tailwind",
-    "shadcn",
-    "convex",
-    "better-auth",
-    "vitest",
-    "vercel",
-    "dokploy",
-    "nix",
-    "expo",
-  ],
+  presets: {
+    perso: [
+      "typescript",
+      "react",
+      "tanstack-start",
+      "vite",
+      "convex",
+      "better-auth",
+      "vitest",
+      "vercel",
+      "dokploy",
+      "nix",
+      "expo",
+    ],
+    pro: [
+      "typescript",
+      "react",
+      "nextjs",
+      "styled-components",
+      "nodejs",
+      "nestjs",
+      "graphql",
+      "postgresql",
+      "drizzle",
+      "docker",
+      "aws",
+      "datadog",
+      "tdd",
+      "ddd",
+      "hexagonal",
+    ],
+  },
 } as const satisfies StackGraph;
 
 // Dev-only validation — catches orphan references at build time
@@ -204,7 +221,7 @@ if (import.meta.env.DEV) {
     if (!nodeIds.has(edge.target))
       throw new Error(`[stack-graph] Unknown edge target: ${edge.target}`);
   }
-  for (const id of stackGraph.presetTypicalStack) {
-    if (!nodeIds.has(id)) throw new Error(`[stack-graph] Unknown presetTypicalStack id: ${id}`);
+  for (const id of Object.values(stackGraph.presets).flat()) {
+    if (!nodeIds.has(id)) throw new Error(`[stack-graph] Unknown preset id: ${id}`);
   }
 }

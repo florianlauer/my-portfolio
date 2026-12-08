@@ -146,7 +146,10 @@
       "backend": "Backend",
       "devops": "DevOps",
       "ai": "KI",
-      "preset": "Mein typischer Stack"
+      "presets": {
+        "perso": "Mein privater Stack",
+        "pro": "Mein Stack im Job"
+      }
     },
     "graph": {
       "techsListLabel": "Liste der Technologien",
@@ -265,11 +268,11 @@
       "microservices": "Aufteilung in autonome Services, die per API und Events kommunizieren — unabhängig deploybar.",
       "tanstack-start": "Mein Standard-React-Framework für neue Projekte. Typisierte Routen, SSR und Server Functions. Dieses Portfolio läuft darauf.",
       "vitest": "Mein Test-Runner in Vite-Projekten. Er nutzt die Build-Konfiguration, ohne separates Jest- oder Babel-Setup.",
-      "tailwind": "Mein Standard für CSS. In v4 wird das Theme in CSS mit @theme deklariert, ohne tailwind.config.js.",
-      "shadcn": "Komponenten, die im Repo liegen und die ich frei anpasse, statt eine Bibliothek zu überschreiben.",
+      "tailwind": "Auf diesem Portfolio und in ein paar privaten Projekten. Sonst schreibe ich einfaches CSS oder CSS Modules.",
+      "shadcn": "Auf diesem Portfolio: Komponenten, die im Repo liegen und die ich frei anpasse.",
       "expo": "Das nehme ich heute für neue Mobile-Projekte statt Capacitor. Expo Router und eine gemeinsame React-Codebasis für iOS und Android.",
       "tauri": "Ich habe eine Desktop-App für macOS und Windows mit Tauri ausgeliefert. TypeScript für die Oberfläche, Rust für den Systemzugriff.",
-      "swift": "Grundkenntnisse. Genug, um nativen iOS- oder macOS-Code zu lesen und anzupassen, wenn ein Plugin es braucht.",
+      "swift": "Grundkenntnisse. Ich nutze es, wenn ich eine native Integration zwischen Apple-Geräten brauche: iOS, watchOS, tvOS.",
       "convex": "Mein Standard-Backend in neueren Projekten. Datenbank, Server-Funktionen und Realtime an einem Ort, durchgehend in TypeScript typisiert.",
       "better-auth": "TypeScript-Auth-Bibliothek, die ich an Convex anbinde. Konten und Sessions bleiben in meiner eigenen Datenbank.",
       "python": "Für CLIs, Datenpipelines und Jobs auf Modal.",
