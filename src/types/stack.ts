@@ -10,6 +10,7 @@ export type StackFamilyKey =
   | "data"
   | "infra"
   | "integrations"
+  | "ai"
   | "methods";
 
 export const stackFamilyOrder: readonly StackFamilyKey[] = [
@@ -19,6 +20,7 @@ export const stackFamilyOrder: readonly StackFamilyKey[] = [
   "data",
   "infra",
   "integrations",
+  "ai",
   "methods",
 ] as const;
 

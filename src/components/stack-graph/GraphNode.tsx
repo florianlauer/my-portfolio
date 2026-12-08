@@ -37,6 +37,9 @@ const SHORT_LABEL: Record<string, string> = {
   microservices: "Micro",
   "capacitor-plugin": "Plug.",
   chargebee: "CB",
+  dokploy: "Dokploy",
+  "agent-config": "Config",
+  "llm-apis": "LLM",
 };
 
 function clientToSVG(zoomGroup: SVGGElement, clientX: number, clientY: number) {

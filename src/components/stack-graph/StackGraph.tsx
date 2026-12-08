@@ -32,6 +32,7 @@ const FILTER_GROUPS: Record<string, StackFamilyKey[]> = {
   frontend: ["frontend", "mobile"],
   backend: ["backend", "data"],
   devops: ["infra", "integrations"],
+  ai: ["ai"],
 };
 
 export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
@@ -61,9 +62,9 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   // Tooltip position state (container-relative)
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  // Filter state — all 3 active by default
+  // Filter state — all active by default
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    () => new Set(["frontend", "backend", "devops"]),
+    () => new Set(Object.keys(FILTER_GROUPS)),
   );
 
   // Preset "ma stack typique" — purely visual highlight, independent of filter pills.
@@ -365,6 +366,11 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
       label: t("filterPills.devops"),
       color: data.familyColors.find((fc) => fc.family === "infra")?.color ?? "#888",
     },
+    {
+      key: "ai",
+      label: t("filterPills.ai"),
+      color: data.familyColors.find((fc) => fc.family === "ai")?.color ?? "#888",
+    },
   ];
 
   return (
@@ -377,7 +383,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
         onPresetToggle={() => setPresetActive((prev) => !prev)}
         presetLabel={t("filterPills.preset")}
       />
-      <div ref={containerRef} className="relative w-full aspect-[3/4] md:aspect-[4/3]">
+      <div ref={containerRef} className="relative w-full aspect-[3/5] md:aspect-[4/3]">
         {size.width > 0 && size.height > 0 && (
           <svg
             ref={svgRef}
