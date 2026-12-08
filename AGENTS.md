@@ -36,7 +36,7 @@ Uses **Nix + devenv** (auto-activated via `devenv hook zsh`). Do not assume glob
 
 **Component organization:** Feature-based folders under `src/components/` (e.g. `home-nav/`, `home-sections/`, `language-switcher/`, `site-footer/`, `gallery/`, `stack-graph/`). `src/components/ui/` is the shadcn/ui output directory — add components with `npx shadcn@latest add <name>`.
 
-**Types:** Shared types in `src/types/`. Each content domain has a matching type file. `global.d.ts` augments use-intl's `AppConfig` with the `fr.json` shape, so `t()` keys are checked at compile time. Content ids used in dynamic keys (`StackItemId`, `StackNodeId`, gallery ids) derive from the message keys, so an id without a translation fails the type check.
+**Types:** Shared types in `src/types/`. Each content domain has a matching type file. `global.d.ts` augments use-intl's `AppConfig` with the `fr.json` shape, so `t()` keys are checked at compile time. Content ids used in dynamic keys (`StackNodeId`, gallery ids) derive from the message keys, so an id without a translation fails the type check.
 
 ## i18n
 

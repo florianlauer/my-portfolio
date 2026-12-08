@@ -1,6 +1,6 @@
 import { memo, useCallback, useRef } from "react";
 import { useTranslations } from "use-intl";
-import type { GraphNode as GraphNodeType } from "@/types/stack-graph";
+import type { GraphNode as GraphNodeType, StackNodeId } from "@/types/stack-graph";
 import { iconMap } from "@/components/stack-graph/icon-map";
 import {
   CLICK_THRESHOLD,
@@ -27,7 +27,7 @@ type GraphNodeProps = {
 };
 
 // Short labels for nodes without icons
-const SHORT_LABEL: Record<string, string> = {
+const SHORT_LABEL: Partial<Record<StackNodeId, string>> = {
   tdd: "TDD",
   ddd: "DDD",
   cqrs: "CQRS",

@@ -1,28 +1,45 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { stackGroupStructure } from "@/content/stack";
 import { stackGraph } from "@/content/stack-graph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { stackFamilyOrder } from "@/types/stack";
 import { experienceLevels, type ExperienceLevel } from "@/types/stack-graph";
 import { underlinedLinkClass } from "./underlinedLinkClass";
 
-type GraphNodeId = (typeof stackGraph.nodes)[number]["id"];
+type LevelTier = { className: string; dot: boolean };
 
-const levelByNodeId: ReadonlyMap<GraphNodeId, ExperienceLevel> = new Map(
-  stackGraph.nodes.map(({ id, level }) => [id, level] as const),
-);
+const expertTier: LevelTier = { className: "font-medium text-foreground", dot: true };
+const advancedTier: LevelTier = { className: "font-medium text-foreground", dot: false };
+const learningTier: LevelTier = { className: "text-muted-foreground", dot: false };
 
-const levelOf = (id: GraphNodeId): ExperienceLevel => {
-  const level = levelByNodeId.get(id);
-  if (!level) throw new Error(`[stack] No graph node for ${id}`);
-  return level;
+const tierByLevel: Record<ExperienceLevel, LevelTier> = {
+  expert: expertTier,
+  advanced: advancedTier,
+  intermediate: learningTier,
+  basics: learningTier,
 };
 
-const rankedGroups = stackGroupStructure.map(({ family, itemIds }) => ({
+const levelsByRank = [...experienceLevels].reverse();
+
+const sameLook = (a: LevelTier, b: LevelTier): boolean =>
+  a.className === b.className && a.dot === b.dot;
+
+const legendTiers = levelsByRank.reduce<{ tier: LevelTier; levels: ExperienceLevel[] }[]>(
+  (groups, level) => {
+    const tier = tierByLevel[level];
+    const last = groups.at(-1);
+    if (last && sameLook(last.tier, tier)) last.levels.push(level);
+    else groups.push({ tier, levels: [level] });
+    return groups;
+  },
+  [],
+);
+
+const rankedGroups = stackFamilyOrder.map((family) => ({
   family,
-  items: itemIds
-    .map((id) => ({ id, level: levelOf(id) }))
+  nodes: stackGraph.nodes
+    .filter((node) => node.family === family)
     .sort((a, b) => experienceLevels.indexOf(b.level) - experienceLevels.indexOf(a.level)),
 }));
 
@@ -57,22 +74,17 @@ export const StackSection = (): React.JSX.Element => {
         <p className="mt-4.5 max-w-[52ch] text-[1.1875rem] text-muted-foreground">{t("opinion")}</p>
       </div>
 
-      <p
-        aria-hidden
-        className="mb-3.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8125rem] text-subtle"
-      >
-        <span className="whitespace-nowrap">
-          <ExpertDot />
-          {t("levels.expert")}
-        </span>
-        <span className="whitespace-nowrap text-foreground">{t("levels.advanced")}</span>
-        <span className="whitespace-nowrap text-muted-foreground">
-          {t("levels.intermediate")} · {t("levels.basics")}
-        </span>
+      <p aria-hidden className="mb-3.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8125rem]">
+        {legendTiers.map(({ tier, levels }) => (
+          <span key={levels.join()} className={cn("whitespace-nowrap", tier.className)}>
+            {tier.dot && <ExpertDot />}
+            {levels.map((level) => t(`levels.${level}`)).join(" · ")}
+          </span>
+        ))}
       </p>
 
       <dl>
-        {rankedGroups.map(({ family, items }) => (
+        {rankedGroups.map(({ family, nodes }) => (
           <div
             key={family}
             className="grid gap-2 border-t border-border py-4.5 last:border-b split:grid-cols-[14rem_minmax(0,1fr)] split:gap-4"
@@ -82,23 +94,20 @@ export const StackSection = (): React.JSX.Element => {
             </dt>
             <dd>
               <ul className="flex flex-wrap gap-x-5.5 gap-y-1.5 text-[0.96875rem]">
-                {items.map(({ id, level }) => {
+                {nodes.map(({ id, level }) => {
                   const [main, detail] = splitLabel(t(`itemLabels.${id}`));
+                  const { className, dot } = tierByLevel[level];
                   return (
-                    <li
-                      key={id}
-                      className={
-                        level === "expert" || level === "advanced"
-                          ? "text-foreground"
-                          : "text-muted-foreground"
-                      }
-                    >
-                      {level === "expert" && <ExpertDot />}
+                    <li key={id} className={className}>
+                      {dot && <ExpertDot />}
                       {main}
                       {detail && (
-                        <span className="ml-[0.4em] font-mono text-[0.75rem] text-subtle">
-                          {detail}
-                        </span>
+                        <>
+                          {" "}
+                          <span className="font-mono text-[0.75rem] font-normal text-subtle">
+                            {detail}
+                          </span>
+                        </>
                       )}
                       <span className="sr-only">, {t(`levels.${level}`)}</span>
                     </li>
