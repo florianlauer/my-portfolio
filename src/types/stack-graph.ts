@@ -31,5 +31,5 @@ export type StackGraph = {
   nodes: readonly GraphNode[];
   edges: readonly GraphEdge[];
   familyColors: readonly FamilyColor[];
-  presets: Record<StackPreset, readonly string[]>;
+  presets: Record<StackPreset, readonly StackNodeId[]>;
 };
