@@ -17,17 +17,23 @@ type StackMotion = {
   scroll: { behavior: ScrollBehavior; delayMs: number };
 };
 
+const LEAVE_S = 0.16;
+const MOVE_S = 0.36;
+const ENTER_DELAY_S = 0.08;
+const ENTER_S = 0.3;
+
 const FULL: StackMotion = {
-  leave: { duration: 0.16, ease: "easeIn" },
-  move: { duration: 0.36, ease: EASE_OUT_EXPO },
-  enter: { duration: 0.3, delay: 0.08, ease: "easeOut" },
+  leave: { duration: LEAVE_S, ease: "easeIn" },
+  move: { duration: MOVE_S, ease: EASE_OUT_EXPO },
+  enter: { duration: ENTER_S, delay: ENTER_DELAY_S, ease: "easeOut" },
   cardOut: { duration: 0.11, ease: "easeIn" },
   cardIn: { duration: 0.24, ease: "easeOut" },
   fold: { duration: 0.2, ease: "easeIn" },
   unfold: { duration: 0.28, ease: EASE_OUT_EXPO },
   draw: { duration: 0.52, ease: EASE_OUT_EXPO },
   linksIn: { duration: 0.25 },
-  settleMs: 560,
+  // Links are measured once every leaving, moving and entering node has stopped.
+  settleMs: Math.max(LEAVE_S + MOVE_S, ENTER_DELAY_S + ENTER_S) * 1000 + 40,
   scroll: { behavior: "smooth", delayMs: 300 },
 };
 

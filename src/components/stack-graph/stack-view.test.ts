@@ -3,6 +3,7 @@ import type { StackGraph, StackNodeId } from "@/types/stack-graph";
 import {
   buildStackModel,
   cardSlotIndex,
+  discText,
   edgePath,
   edgeTone,
   initialStackView,
@@ -48,9 +49,22 @@ const tones = (state: StackViewState) =>
 
 const edge = (source: StackNodeId, target: StackNodeId) => ({ source, target });
 
+const linkTone = (state: StackViewState, link: ReturnType<typeof edge>) =>
+  edgeTone(model, state, activeFamilies(state.filters), link);
+
 describe("buildStackModel", () => {
   it("sorts each family by level, highest first", () => {
     expect(model.familyNodes.get("frontend")?.map((n) => n.id)).toEqual(["react", "vite"]);
+  });
+});
+
+describe("selection", () => {
+  it("ignores a node its filter has just hidden", () => {
+    const state = run({ type: "toggleFilter", key: "frontend" }, { type: "select", id: "react" });
+    expect(state.selectedId).toBeNull();
+    expect(
+      run({ type: "toggleFilter", key: "frontend" }, { type: "toggleNode", id: "vite" }).selectedId,
+    ).toBeNull();
   });
 });
 
@@ -154,27 +168,33 @@ describe("nodeTone", () => {
 
 describe("edgeTone", () => {
   it("draws every visible link faintly at rest", () => {
-    expect(edgeTone(model, initialStackView, edge("nestjs", "docker"))).toBe("rest");
+    expect(linkTone(initialStackView, edge("nestjs", "docker"))).toBe("rest");
   });
 
   it("lights the selected node's links and turns the others off", () => {
     const state = run({ type: "select", id: "react" });
-    expect(edgeTone(model, state, edge("react", "nestjs"))).toBe("hot");
-    expect(edgeTone(model, state, edge("vite", "react"))).toBe("hot");
-    expect(edgeTone(model, state, edge("nestjs", "docker"))).toBe("off");
+    expect(linkTone(state, edge("react", "nestjs"))).toBe("hot");
+    expect(linkTone(state, edge("vite", "react"))).toBe("hot");
+    expect(linkTone(state, edge("nestjs", "docker"))).toBe("off");
   });
 
   it("peeks at the hovered node's links without touching the selection's", () => {
     const state = run({ type: "select", id: "react" }, { type: "hover", id: "docker" });
-    expect(edgeTone(model, state, edge("nestjs", "docker"))).toBe("peek");
-    expect(edgeTone(model, state, edge("react", "nestjs"))).toBe("hot");
-    expect(edgeTone(model, state, edge("tdd", "nestjs"))).toBe("off");
+    expect(linkTone(state, edge("nestjs", "docker"))).toBe("peek");
+    expect(linkTone(state, edge("react", "nestjs"))).toBe("hot");
+    expect(linkTone(state, edge("tdd", "nestjs"))).toBe("off");
+  });
+
+  it("turns off the links that leave the active preset", () => {
+    const state = run({ type: "togglePreset", preset: "perso" });
+    expect(linkTone(state, edge("vite", "react"))).toBe("rest");
+    expect(linkTone(state, edge("react", "nestjs"))).toBe("off");
   });
 
   it("hides links to a hidden family, even from the selected node", () => {
     const state = run({ type: "select", id: "nestjs" }, { type: "toggleFilter", key: "devops" });
-    expect(edgeTone(model, state, edge("nestjs", "docker"))).toBe("hidden");
-    expect(edgeTone(model, state, edge("react", "nestjs"))).toBe("hot");
+    expect(linkTone(state, edge("nestjs", "docker"))).toBe("hidden");
+    expect(linkTone(state, edge("react", "nestjs"))).toBe("hot");
   });
 });
 
@@ -207,12 +227,19 @@ describe("edgePath", () => {
   });
 });
 
-describe("nodeName", () => {
-  it("strips the parenthesis from a label", () => {
-    expect(nodeName("terraform", "Terraform (HCL)")).toBe("Terraform");
+describe("discText", () => {
+  it("uses the abbreviation of a node without an icon", () => {
+    expect(discText("llm-apis", "APIs LLM (OpenRouter)")).toBe("LLM");
   });
 
-  it("prefers the abbreviation when there is one", () => {
-    expect(nodeName("aws", "AWS (Lambda, S3)")).toBe("AWS");
+  it("falls back to the first five letters of the label", () => {
+    expect(discText("react", "React")).toBe("React");
+    expect(discText("terraform", "Terraform (HCL)")).toBe("Terra");
+  });
+});
+
+describe("nodeName", () => {
+  it("strips the parenthesis from a label", () => {
+    expect(nodeName("Terraform (HCL)")).toBe("Terraform");
   });
 });

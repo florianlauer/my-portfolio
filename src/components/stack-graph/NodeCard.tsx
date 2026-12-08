@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useIsPresent } from "motion/react";
 import { useTranslations } from "use-intl";
 import { experienceLevels, type GraphNode, type StackNodeId } from "@/types/stack-graph";
 import { NodeIcon } from "@/components/stack-graph/NodeIcon";
@@ -21,9 +22,11 @@ export function NodeCard({
   const titleId = useId();
   const label = t(`itemLabels.${node.id}`);
   const filled = experienceLevels.indexOf(node.level) + 1;
+  // A card fading out no longer reflects the state, so its buttons stop answering.
+  const present = useIsPresent();
   return (
     <section
-      data-stack-card
+      inert={!present}
       aria-labelledby={titleId}
       style={{ "--fam": color }}
       className="rounded-lg border border-border bg-card p-5"
@@ -71,7 +74,7 @@ export function NodeCard({
                   className="size-1.5 rounded-full"
                   style={{ backgroundColor: otherColor }}
                 />
-                {nodeName(other.id, t(`itemLabels.${other.id}`))}
+                {nodeName(t(`itemLabels.${other.id}`))}
               </button>
             ))}
           </div>

@@ -35,6 +35,17 @@ function measure(wrap: HTMLElement): Layout {
   return { width: box.width, height: box.height, centers };
 }
 
+function sameLayout(a: Layout, b: Layout): boolean {
+  if (a.width !== b.width || a.height !== b.height || a.centers.size !== b.centers.size) {
+    return false;
+  }
+  for (const [id, [x, y]] of a.centers) {
+    const other = b.centers.get(id);
+    if (!other || other[0] !== x || other[1] !== y) return false;
+  }
+  return true;
+}
+
 type EdgeOverlayProps = {
   wrapRef: React.RefObject<HTMLElement | null>;
   edges: readonly DrawnEdge[];
@@ -53,11 +64,29 @@ export function EdgeOverlay({ wrapRef, edges, selectedId }: EdgeOverlayProps): R
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
+    let frame = 0;
+    // Measures again each frame until the discs stop moving, in case a busy main
+    // thread delayed the layout animation past `settleMs`. Exact comparison: the
+    // ease-out tail moves less than a pixel per frame long before it ends.
+    const follow = (previous: Layout) => {
+      frame = requestAnimationFrame(() => {
+        const next = measure(wrap);
+        if (sameLayout(previous, next)) return;
+        setLayout(next);
+        follow(next);
+      });
+    };
     // Fires once on observe, then on every resize of the wrapper.
-    const observer = new ResizeObserver(() => setLayout(measure(wrap)));
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      const next = measure(wrap);
+      setLayout(next);
+      follow(next);
+    });
     const timer = window.setTimeout(() => observer.observe(wrap), settleMs);
     return () => {
       window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
       observer.disconnect();
     };
   }, [wrapRef, settleMs]);

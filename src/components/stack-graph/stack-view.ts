@@ -12,7 +12,7 @@ export const filterKeys = ["frontend", "backend", "devops", "ai"] as const;
 export type FilterKey = (typeof filterKeys)[number];
 
 // "methods" has no chip: it is always visible.
-export const FILTER_GROUPS: Record<FilterKey, readonly StackFamilyKey[]> = {
+export const FILTER_GROUPS: Record<FilterKey, readonly [StackFamilyKey, ...StackFamilyKey[]]> = {
   frontend: ["frontend", "mobile"],
   backend: ["backend", "data"],
   devops: ["infra", "integrations"],
@@ -24,8 +24,6 @@ export const STACK_COLUMNS: readonly (readonly StackFamilyKey[])[] = [
   ["backend", "data", "integrations"],
   ["infra", "ai", "methods"],
 ];
-
-export const MOBILE_GRID_COLUMNS = 4;
 
 export type StackViewState = {
   filters: ReadonlySet<FilterKey>;
@@ -108,9 +106,9 @@ export function stackViewReducer(
     case "togglePreset":
       return { ...state, preset: state.preset === action.preset ? null : action.preset };
     case "toggleNode":
-      return { ...state, selectedId: state.selectedId === action.id ? null : action.id };
+      return select(model, state, state.selectedId === action.id ? null : action.id);
     case "select":
-      return { ...state, selectedId: action.id };
+      return select(model, state, action.id);
     case "hover":
       return state.hoveredId === action.id ? state : { ...state, hoveredId: action.id };
     default: {
@@ -118,6 +116,12 @@ export function stackViewReducer(
       return unhandled;
     }
   }
+}
+
+// A node a filter just hid can still be clicked while it fades out.
+function select(model: StackModel, state: StackViewState, id: StackNodeId | null): StackViewState {
+  if (id !== null && !isNodeVisible(model, activeFamilies(state.filters), id)) return state;
+  return { ...state, selectedId: id };
 }
 
 function toggleFilter(model: StackModel, state: StackViewState, key: FilterKey): StackViewState {
@@ -174,9 +178,9 @@ export type EdgeTone = "hot" | "peek" | "off" | "rest" | "hidden";
 export function edgeTone(
   model: StackModel,
   state: StackViewState,
+  families: ReadonlySet<StackFamilyKey>,
   { source, target }: GraphEdge,
 ): EdgeTone {
-  const families = activeFamilies(state.filters);
   const touches = (id: StackNodeId | null) => id !== null && (source === id || target === id);
   if (!isNodeVisible(model, families, source) || !isNodeVisible(model, families, target)) {
     return "hidden";
@@ -184,7 +188,9 @@ export function edgeTone(
   if (touches(state.selectedId)) return "hot";
   if (touches(peekId(state))) return "peek";
   if (state.selectedId !== null) return "off";
-  return "rest";
+  const inPreset = (id: StackNodeId) =>
+    state.preset === null || model.presets[state.preset].has(id);
+  return inPreset(source) && inPreset(target) ? "rest" : "off";
 }
 
 export function visibleNeighbors(
@@ -235,8 +241,8 @@ const SHORT_LABEL: Partial<Record<StackNodeId, string>> = {
   "llm-apis": "LLM",
 };
 
-export function nodeName(id: StackNodeId, label: string): string {
-  return SHORT_LABEL[id] ?? label.replace(/\s*\(.*\)\s*/, "").trim();
+export function nodeName(label: string): string {
+  return label.replace(/\s*\(.*\)\s*/, "").trim();
 }
 
 export function discText(id: StackNodeId, label: string): string {

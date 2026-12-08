@@ -1,15 +1,13 @@
-import { Fragment, useEffect, useMemo, useReducer, useRef } from "react";
+import { useEffect, useMemo, useReducer, useRef } from "react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { useTranslations } from "use-intl";
 import type { StackFamilyKey } from "@/types/stack";
 import type { StackGraph as StackGraphType, StackNodeId } from "@/types/stack-graph";
 import {
   FILTER_GROUPS,
-  MOBILE_GRID_COLUMNS,
   STACK_COLUMNS,
   activeFamilies,
   buildStackModel,
-  cardSlotIndex,
   edgeTone,
   initialStackView,
   nodeTone,
@@ -84,13 +82,15 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     if (id === null || id !== selectedId) return undefined;
     pendingFocusRef.current = null;
     const button = nodeButton(rootRef.current, id);
-    button?.focus({ preventScroll: true });
-    if (!button || window.matchMedia(DESKTOP_QUERY).matches) return undefined;
-    // On mobile, scroll once the previous card has folded and the new one unfolded.
-    const timer = window.setTimeout(
-      () => button.scrollIntoView({ block: "center", behavior: timings.scroll.behavior }),
-      timings.scroll.delayMs,
-    );
+    if (!button) return undefined;
+    button.focus({ preventScroll: true });
+    // Scrolls once the cards have swapped: a smooth scroll started during the swap is cancelled.
+    const block = window.matchMedia(DESKTOP_QUERY).matches ? "nearest" : "center";
+    const timer = window.setTimeout(() => {
+      if (document.activeElement === button) {
+        button.scrollIntoView({ block, behavior: timings.scroll.behavior });
+      }
+    }, timings.scroll.delayMs);
     return () => window.clearTimeout(timer);
   }, [selectedId, timings.scroll]);
 
@@ -113,7 +113,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   );
 
   const edges: DrawnEdge[] = model.edges.flatMap(({ source, target }) => {
-    const tone = edgeTone(model, view, { source, target });
+    const tone = edgeTone(model, view, families, { source, target });
     return tone === "hidden" ? [] : [{ key: `${source}>${target}`, source, target, tone }];
   });
 
@@ -123,11 +123,11 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   })).filter((column) => column.families.length > 0);
 
   return (
-    <MotionConfig reducedMotion="user" transition={timings.move}>
+    <MotionConfig transition={timings.move}>
       <div ref={rootRef} className="flex flex-col gap-5">
         <StackToolbar
           filters={filters}
-          filterColor={(key) => colorOf(FILTER_GROUPS[key][0] ?? "methods")}
+          filterColor={(key) => colorOf(FILTER_GROUPS[key][0])}
           onToggleFilter={(key) => dispatch({ type: "toggleFilter", key })}
           preset={preset}
           presetSize={(key) => model.presets[key].size}
@@ -159,48 +159,30 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
                       className="flex min-w-0 flex-1 flex-col"
                     >
                       <AnimatePresence initial={false}>
-                        {column.families.map((family) => {
-                          const nodes = model.familyNodes.get(family) ?? [];
-                          const selectedIndex = nodes.findIndex((node) => node.id === selectedId);
-                          const slot =
-                            selectedIndex === -1
-                              ? -1
-                              : cardSlotIndex(selectedIndex, nodes.length, MOBILE_GRID_COLUMNS);
-                          return (
-                            <FamilyBlock key={family} family={family} count={nodes.length}>
-                              {nodes.map((node, index) => (
-                                <Fragment key={node.id}>
-                                  <StackNodeButton
-                                    node={node}
-                                    tone={nodeTone(model, view, node.id)}
-                                    color={colorOf(node.family)}
-                                    onToggle={() => dispatch({ type: "toggleNode", id: node.id })}
-                                    onHover={(hovered) =>
-                                      dispatch({ type: "hover", id: hovered ? node.id : null })
-                                    }
-                                  />
-                                  <AnimatePresence initial={false}>
-                                    {index === slot && (
-                                      <motion.div
-                                        key={selectedId}
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{
-                                          height: "auto",
-                                          opacity: 1,
-                                          transition: timings.unfold,
-                                        }}
-                                        exit={{ height: 0, opacity: 0, transition: timings.fold }}
-                                        className="col-span-full overflow-hidden md:hidden"
-                                      >
-                                        <div className="py-1">{card}</div>
-                                      </motion.div>
-                                    )}
-                                  </AnimatePresence>
-                                </Fragment>
-                              ))}
-                            </FamilyBlock>
-                          );
-                        })}
+                        {column.families.map((family) => (
+                          <FamilyBlock
+                            key={family}
+                            family={family}
+                            nodes={model.familyNodes.get(family) ?? []}
+                            selectedId={selectedId}
+                            card={card}
+                            renderNode={(node) => (
+                              <StackNodeButton
+                                node={node}
+                                tone={nodeTone(model, view, node.id)}
+                                color={colorOf(node.family)}
+                                onToggle={() => {
+                                  // Drops a request left by a related pick the reducer refused.
+                                  pendingFocusRef.current = null;
+                                  dispatch({ type: "toggleNode", id: node.id });
+                                }}
+                                onHover={(hovered) =>
+                                  dispatch({ type: "hover", id: hovered ? node.id : null })
+                                }
+                              />
+                            )}
+                          />
+                        ))}
                       </AnimatePresence>
                     </motion.div>
                   ))}
@@ -209,7 +191,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
             </LayoutGroup>
           </div>
           {/* Sticks below the fixed site nav, like the home sections' scroll-mt-24. */}
-          <aside aria-live="polite" className="sticky top-28 hidden md:block">
+          <aside data-stack-card aria-live="polite" className="sticky top-28 hidden md:block">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={selectedId ?? "opinion"}

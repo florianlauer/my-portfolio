@@ -13,6 +13,7 @@ const DISC_SIZE: Record<ExperienceLevel, string> = {
 
 // Dimming mixes colors toward the background so discs and names stay opaque
 // and the links keep passing under them.
+// Dimmed names keep 4.5:1 against the background: they are still buttons.
 const TONE_CLASS: Record<NodeTone, { disc: string; name: string }> = {
   normal: {
     disc: "border-(color:--fam) bg-background text-(color:--fam)",
@@ -33,7 +34,7 @@ const TONE_CLASS: Record<NodeTone, { disc: string; name: string }> = {
   },
   dimmed: {
     disc: "border-[color-mix(in_oklch,var(--fam)_22%,var(--background))] bg-background text-[color-mix(in_oklch,var(--fam)_22%,var(--background))]",
-    name: "text-[color-mix(in_oklch,var(--muted-foreground)_30%,var(--background))]",
+    name: "text-[color-mix(in_oklch,var(--muted-foreground)_68%,var(--background))]",
   },
 };
 
@@ -66,7 +67,7 @@ export function StackNodeButton({
       onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}
       style={{ "--fam": color }}
-      className="flex min-h-11 flex-col items-center gap-2 rounded-lg px-0.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="flex min-h-11 scroll-mt-28 flex-col items-center gap-2 rounded-lg px-0.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span
         data-disc
@@ -77,7 +78,7 @@ export function StackNodeButton({
       <span
         className={`max-w-[84px] rounded-[3px] bg-background px-[3px] text-center font-mono text-[10.5px] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 motion-reduce:transition-none md:text-[11.5px] ${style.name}`}
       >
-        {nodeName(node.id, label)}
+        {nodeName(label)}
       </span>
     </motion.button>
   );

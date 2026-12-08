@@ -30,7 +30,7 @@ export function StackToolbar({
       aria-label={t("filtersAriaLabel")}
       className="flex flex-wrap items-center gap-2"
     >
-      <div className="grid w-full grid-cols-4 gap-2 md:flex md:w-auto md:flex-wrap">
+      <div className="grid w-full grid-cols-2 gap-2 min-[380px]:grid-cols-4 md:flex md:w-auto md:flex-wrap">
         {filterKeys.map((key) => {
           const isActive = filters.has(key);
           return (
@@ -67,7 +67,7 @@ export function StackToolbar({
               className={cn(
                 filterChipClass(isActive),
                 isActive && "border-primary bg-primary text-primary-foreground",
-                "max-md:min-w-0 max-md:justify-center max-md:px-2 max-md:text-sm",
+                "max-md:min-w-0 max-md:justify-center max-md:px-2 max-md:text-sm max-md:whitespace-normal",
               )}
             >
               <Star
@@ -92,7 +92,7 @@ function LevelKey(): React.JSX.Element {
   return (
     <div
       aria-hidden="true"
-      className="flex w-full items-center justify-between gap-3.5 pt-1 text-[0.78rem] text-subtle md:ml-auto md:w-auto md:justify-start md:pt-0"
+      className="flex w-full flex-wrap items-center justify-between gap-x-3.5 gap-y-1.5 pt-1 text-[0.78rem] text-subtle md:ml-auto md:w-auto md:justify-start md:pt-0"
     >
       {experienceLevels.map((level, index) => (
         <span key={level} className="inline-flex items-center gap-1.5">
