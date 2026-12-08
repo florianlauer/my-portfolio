@@ -1,16 +1,14 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · produktorientiert",
-    "heroSubtitle": "Senior Fullstack-Entwickler, ~9 Jahre Erfahrung, mit Embedded-Hintergrund. Ich arbeite eng mit PMs und Designern und schaue gerne auf die Zahlen, bevor ich Code anfasse.",
-    "heroImageAlt": "Portraitfoto von Florian Lauer",
-    "primaryCta": "Kontakt aufnehmen"
+    "heroImageAlt": "Portraitfoto von Florian Lauer"
   },
   "nav": {
     "about": "Über mich",
     "gallery": "Galerie",
     "ariaLabel": "Abschnittsnavigation",
     "sections": {
+      "projets": "Projekte",
       "parcours": "Werdegang",
       "stack": "Stack",
       "passions": "Leidenschaften",
@@ -19,15 +17,52 @@
   },
   "a11y": {
     "skipToContent": "Zum Inhalt springen",
-    "openInNewTab": "(öffnet in neuem Tab)",
-    "goToStackSection": "Zum Stack-Abschnitt springen",
-    "stackPrincipaleLabel": "Haupt-Stack",
-    "visualLocationPrefix": "Ortsdarstellung",
-    "skillsForChapter": "Kompetenzen",
-    "flagOf": "Flagge von {label}"
+    "openInNewTab": "(öffnet in neuem Tab)"
   },
   "hero": {
-    "viewStackButton": "Stack ansehen"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "Nebenbei baue ich allein Tools, die ich wirklich brauche, und stelle sie online.",
+    "viewProjects": "Projekte ansehen",
+    "contactMe": "Kontakt aufnehmen",
+    "location": "Lille, Frankreich",
+    "facts": {
+      "experienceValue": "9 Jahre",
+      "experienceLabel": "Erfahrung",
+      "projectsLabel": "{count, plural, one {privates Projekt online} other {private Projekte online}}"
+    }
+  },
+  "projects": {
+    "title": "Drei Tools, die ich wirklich nutze",
+    "intro": "Jedes entstand aus einem konkreten Bedarf, meinem oder dem meiner Familie. Sie sind online, und sie werden genutzt.",
+    "labels": {
+      "need": "Der Bedarf",
+      "users": "Wer es nutzt",
+      "does": "Was es macht"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "1.000+ Kronkorken",
+        "need": "Die 2015 begonnene Kronkorken-Sammlung zeigen",
+        "users": "Ich für die Erfassung, alle für das öffentliche Museum",
+        "does": "Ich fotografiere einen Kronkorken, die App erkennt ihn (Gemini und Vektorsuche) und fügt ihn der Sammlung hinzu",
+        "screenshotAlt": "Startseite von beercaps: 3D-Kronkorken auf nachtblauem Hintergrund"
+      },
+      "table-des-recettes": {
+        "figure": "250+ Rezepte",
+        "need": "Die über die Jahre aus Katalogen gesammelten Familienrezepte zusammenführen",
+        "users": "Die Familie",
+        "does": "Eine Rezeptseite mit Suche",
+        "screenshotAlt": "La table des recettes: alphabetischer Index mit 260 Rezepten und Suche"
+      },
+      "prosed": {
+        "figure": "Open Source",
+        "need": "Texte korrigieren, ohne sie an einen Server zu schicken",
+        "users": "Ich jeden Tag, und es ist Open Source",
+        "does": "Unterstreicht Fehler im Browser und in macOS- und Windows-Apps, mit einem lokalen Modell",
+        "screenshotAlt": "Website von prosed: eine Grammatikprüfung, die auf dem eigenen Rechner läuft"
+      }
+    }
   },
   "journey": {
     "sectionTitle": "Werdegang",
@@ -42,10 +77,15 @@
         "location": "Birmingham • Vereinigtes Königreich",
         "description": "Auf nach Birmingham, um die PM-Connect-Website neu zu bauen (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). Mein erstes Startup, mein erstes internationales Team, und Englisch im Alltag — persönlich wie beruflich ein großer Schritt."
       },
-      "aujourdhui": {
-        "title": "Heute",
+      "sencrop": {
+        "title": "Fullstack-Entwickler",
         "location": "Lille • Frankreich",
-        "description": "Sechs Jahre bei Sencrop, im AgTech-Bereich. Ich habe das Growth-Team aufgebaut und geleitet, dann das Sales-Impact-Team — Umsatz hoch, Churn runter. Auf Produktseite habe ich die Test- und Produktions-Tracking-App für unsere 4G-Stationen verantwortet: vom Sensor-Prüfstand in der Fabrik bis zur Integration in die Wetter-App für Landwirte. Ich trage außerdem zum Design System bei, das nun von drei Teams genutzt wird. Tech: TypeScript überall (React, NestJS, GraphQL), Web und Native via Capacitor, Infrastruktur mit Terraform."
+        "description": "Sieben Jahre bei Sencrop, im AgTech-Bereich. Ich habe das Growth-Team aufgebaut und geleitet, dann das Sales-Impact-Team — Umsatz hoch, Churn runter. Auf Produktseite habe ich die Test- und Produktions-Tracking-App für unsere 4G-Stationen verantwortet: vom Sensor-Prüfstand in der Fabrik bis zur Integration in die Wetter-App für Landwirte. Ich trage außerdem zum Design System bei, das nun von drei Teams genutzt wird. Tech: TypeScript überall (React, NestJS, GraphQL), Web und Native via Capacitor, Infrastruktur mit Terraform."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • Frankreich",
+        "description": "2022 Tech Lead des Teams, ab 2023 dann sein Manager. Ich begleite die Entwickler und programmiere selbst weiter mit."
       }
     }
   },

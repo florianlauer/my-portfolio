@@ -85,7 +85,7 @@ Titre « Trois outils que j'utilise vraiment ». Trois rangées, dans cet ordre 
 | [table-des-recettes](https://table-des-recettes.flauercase.dev) | Réunir les recettes de famille récupérées au fil des années dans des catalogues | La famille                                                 | Un site de recettes avec recherche                                                                                | +250 recettes  |
 | [prosed](https://prosed.flauercase.dev)                         | Corriger ses textes sans les envoyer à un serveur                               | Florian tous les jours, et c'est open source               | Souligne les fautes dans le navigateur et dans les apps macOS et Windows, avec un modèle local                    | open source    |
 
-Les données structurelles (id, URL, chemin de la capture, technos, chiffre) vont dans un nouveau `src/content/projects.ts`. Les textes vont dans `src/messages/{fr,en,de}.json` sous `projects`. Les captures sont prises avec agent-browser et stockées dans `public/projects/`.
+Les données structurelles (id, URL, chemin de la capture, technos) vont dans un nouveau `src/content/projects.ts`. Les textes et le chiffre, qui se traduit, vont dans `src/messages/{fr,en,de}.json` sous `projects`. Les captures sont prises avec agent-browser et stockées dans `public/projects/`.
 
 ### 3. Parcours
 

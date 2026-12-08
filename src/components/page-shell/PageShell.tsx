@@ -17,7 +17,7 @@ export function PageShell({ children, containerClassName }: PageShellProps): Rea
   return (
     <main
       id="main-content"
-      className="relative min-h-screen overflow-x-hidden text-foreground"
+      className="relative min-h-screen overflow-x-clip text-foreground"
       tabIndex={-1}
     >
       <a

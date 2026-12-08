@@ -1,16 +1,14 @@
 {
   "site": {
     "ownerName": "Florian Lauer",
-    "heroTitle": "Senior Fullstack Engineer · orienté produit",
-    "heroSubtitle": "Dev fullstack senior, ~9 ans d'XP, formation en embarqué. Je code aux côtés des PM et designers, et j'aime regarder les chiffres avant de toucher au code.",
-    "heroImageAlt": "Photo de Florian Lauer",
-    "primaryCta": "Me contacter"
+    "heroImageAlt": "Photo de Florian Lauer"
   },
   "nav": {
     "about": "À propos",
     "gallery": "Galerie",
     "ariaLabel": "Navigation des sections",
     "sections": {
+      "projets": "Projets",
       "parcours": "Parcours",
       "stack": "Stack",
       "passions": "Passions",
@@ -19,15 +17,52 @@
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
-    "openInNewTab": "(ouvre dans un nouvel onglet)",
-    "goToStackSection": "Aller à la section Stack",
-    "stackPrincipaleLabel": "Stack principale",
-    "visualLocationPrefix": "Visuel lieu",
-    "skillsForChapter": "Compétences",
-    "flagOf": "Drapeau de {label}"
+    "openInNewTab": "(ouvre dans un nouvel onglet)"
   },
   "hero": {
-    "viewStackButton": "Voir la stack"
+    "role": "Senior Fullstack Engineer",
+    "roleSecondary": "Tech Lead & Team Manager",
+    "pitch": "À côté, je construis seul des outils dont j'ai vraiment besoin, et je les mets en ligne.",
+    "viewProjects": "Voir les projets",
+    "contactMe": "Me contacter",
+    "location": "Lille, France",
+    "facts": {
+      "experienceValue": "9 ans",
+      "experienceLabel": "d'expérience",
+      "projectsLabel": "{count, plural, one {projet perso en ligne} other {projets perso en ligne}}"
+    }
+  },
+  "projects": {
+    "title": "Trois outils que j'utilise vraiment",
+    "intro": "Chacun part d'un besoin concret, le mien ou celui de ma famille. Ils sont en ligne, et ils servent.",
+    "labels": {
+      "need": "Le besoin",
+      "users": "Qui l'utilise",
+      "does": "Ce que ça fait"
+    },
+    "items": {
+      "beercaps": {
+        "figure": "+1000 capsules",
+        "need": "Montrer la collection de capsules de bière commencée en 2015",
+        "users": "Moi pour la saisie, tout le monde pour le musée public",
+        "does": "Je photographie une capsule, l'app l'identifie (Gemini et recherche vectorielle) et l'ajoute à la collection",
+        "screenshotAlt": "Page d'accueil de beercaps : des capsules de bière en 3D sur fond bleu nuit"
+      },
+      "table-des-recettes": {
+        "figure": "+250 recettes",
+        "need": "Réunir les recettes de famille récupérées au fil des années dans des catalogues",
+        "users": "La famille",
+        "does": "Un site de recettes avec recherche",
+        "screenshotAlt": "La table des recettes : index alphabétique de 260 recettes avec recherche"
+      },
+      "prosed": {
+        "figure": "open source",
+        "need": "Corriger ses textes sans les envoyer à un serveur",
+        "users": "Moi tous les jours, et c'est open source",
+        "does": "Souligne les fautes dans le navigateur et dans les apps macOS et Windows, avec un modèle local",
+        "screenshotAlt": "Site de prosed : un correcteur de grammaire qui tourne sur la machine"
+      }
+    }
   },
   "journey": {
     "sectionTitle": "Parcours",
@@ -42,10 +77,15 @@
         "location": "Birmingham • Royaume-Uni",
         "description": "Direction Birmingham pour refondre le site de PM Connect (HTML/SCSS/JS, PHP/Symfony, Docker, Kanban). Ma première startup, ma première équipe internationale, et l'anglais au quotidien a été un cap personnel autant que pro."
       },
-      "aujourdhui": {
-        "title": "Aujourd'hui",
+      "sencrop": {
+        "title": "Développeur fullstack",
         "location": "Lille • France",
-        "description": "Six ans chez Sencrop, en AgTech. J'ai monté l'équipe Growth, puis l'équipe Sales Impact pour faire monter le revenu et faire baisser le churn. Côté produit, j'ai porté l'app de tests et de suivi production de nos stations 4G : depuis le banc capteurs à l'usine jusqu'à l'intégration dans l'app météo agricole. Je contribue aussi au design system, repris par trois équipes. Côté tech : TypeScript partout (React, NestJS, GraphQL), du web et du natif via Capacitor, infra Terraform."
+        "description": "Sept ans chez Sencrop, en AgTech. J'ai monté l'équipe Growth, puis l'équipe Sales Impact pour faire monter le revenu et faire baisser le churn. Côté produit, j'ai porté l'app de tests et de suivi production de nos stations 4G : depuis le banc capteurs à l'usine jusqu'à l'intégration dans l'app météo agricole. Je contribue aussi au design system, repris par trois équipes. Côté tech : TypeScript partout (React, NestJS, GraphQL), du web et du natif via Capacitor, infra Terraform."
+      },
+      "leadership": {
+        "title": "Tech Lead & Team Manager",
+        "location": "Lille • France",
+        "description": "Tech Lead de l'équipe en 2022, puis manager à partir de 2023. J'accompagne les développeurs et je garde les mains dans le code."
       }
     }
   },

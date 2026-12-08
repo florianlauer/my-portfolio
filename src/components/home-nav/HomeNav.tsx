@@ -14,9 +14,10 @@ const MOBILE_BREAKPOINT_PX = 640;
 const linkBaseClass =
   "home-nav-link shrink-0 rounded-md text-muted-foreground whitespace-nowrap outline-none transition-colors duration-200 pointer-hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-[2.75rem] inline-flex items-center";
 
-const SECTION_IDS = ["parcours", "stack", "passions", "contact"] as const;
+const SECTION_IDS = ["projets", "parcours", "stack", "passions", "contact"] as const;
 
 const ANCHOR_TO_SECTION: Record<string, string> = {
+  "#projets": "projets",
   "#parcours": "parcours",
   "#stack": "stack",
   "#passions": "passions",
@@ -218,7 +219,7 @@ export function HomeNav(): React.JSX.Element {
 
   return (
     <div className="fixed left-0 right-0 top-8 z-30 px-4">
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-310">
         <nav
           ref={navRef}
           aria-label={t("ariaLabel")}
@@ -240,11 +241,22 @@ export function HomeNav(): React.JSX.Element {
             href="/"
             className={cn(
               linkBaseClass,
-              "relative z-10 hidden font-semibold text-foreground lg:inline-flex",
+              "relative z-10 hidden font-semibold text-foreground xl:inline-flex",
             )}
           >
             {siteIdentity.ownerName}
           </Link>
+          <a
+            ref={registerLink("#projets")}
+            href={sectionHref("#projets")}
+            className={cn(
+              linkBaseClass,
+              "relative z-10",
+              isActive("#projets") && "text-foreground",
+            )}
+          >
+            {t("sections.projets")}
+          </a>
           <a
             ref={registerLink("#parcours")}
             href={sectionHref("#parcours")}
