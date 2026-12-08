@@ -31,7 +31,7 @@ export const StackSection = (): React.JSX.Element => {
             className="grid gap-1 border-t border-border py-4 last:border-b split:grid-cols-[14rem_minmax(0,1fr)] split:gap-4"
           >
             <dt className="text-[0.9375rem] text-subtle">{t(`families.${family}`)}</dt>
-            <dd className="font-mono text-[0.8125rem] leading-relaxed text-muted-foreground split:pt-0.5">
+            <dd className="font-mono text-[0.8125rem] leading-relaxed text-foreground split:pt-0.5">
               {itemIds.map((itemId) => t(`itemLabels.${itemId}`)).join(" · ")}
             </dd>
           </div>

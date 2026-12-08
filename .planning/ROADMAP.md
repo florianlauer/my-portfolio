@@ -104,7 +104,9 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 
 **Plans:**
 
-- [ ] 10-01 : mesure des contrastes actuels, correction dans la palette de la refonte
+- [x] 10-01 : mesure des contrastes actuels, correction dans la palette de la refonte — 2026-12-08
+
+**Résultat** (mesuré dans Chromium sur le fond `oklch(17.5% 0.012 62)`, à 1440 et 390 px, en FR, EN et DE) : avant la correction, tous les textes passaient déjà AA, mais la liste des technos (`texte secondaire`, 9,83:1) et le nom de famille (`texte tertiaire`, 6,37:1) se lisaient comme deux gris voisins. La liste passe au `texte` de la palette (16,18:1), comme les valeurs de la section projets, et le nom de famille reste son libellé. Les filets entre les lignes (1,45:1) restent décoratifs : la structure passe par le `<dl>` et la mise en page, ce qui les sort du critère 1.4.11.
 
 **Success criteria:**
 
@@ -151,5 +153,5 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 | 7. CI Quality Gate          | v1.2      | 1/1            | Complete    | 2026-05-11 |
 | 8. Motion Home Polish       | v1.2      | 0/2            | Superseded  | —          |
 | 9. Refonte UX/UI            | v2.0      | 6/6            | Complete    | 2026-12-08 |
-| 10. Contraste section Stack | v2.1      | 0/1            | Not started | —          |
+| 10. Contraste section Stack | v2.1      | 1/1            | Complete    | 2026-12-08 |
 | 11. Page /stack visuelle    | v2.1      | 0/2            | Not started | —          |
