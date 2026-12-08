@@ -125,6 +125,7 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
     size.width,
     size.height,
     reducedMotion,
+    radiusScale,
   );
 
   // Color lookup by family
