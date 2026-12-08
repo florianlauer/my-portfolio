@@ -258,6 +258,5 @@ export function nodeName(id: StackNodeId, label: string): string {
 
 /** Text drawn in the disc of a node without an icon. */
 export function discText(id: StackNodeId, label: string): string {
-  const short = SHORT_LABEL[id] ?? label;
-  return short.length > 6 ? short.slice(0, 5) : short;
+  return SHORT_LABEL[id] ?? label.slice(0, 5);
 }

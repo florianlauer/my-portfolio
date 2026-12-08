@@ -18,9 +18,12 @@ export function NodeIcon({ id, label, className }: NodeIconProps): React.JSX.Ele
       </svg>
     );
   }
+  const text = discText(id, label);
+  // Seven letters only fit the smallest discs a size down.
+  const size = text.length > 6 ? "text-[7px] md:text-[8px]" : "text-[9.5px]";
   return (
-    <span aria-hidden="true" className="font-mono text-[9.5px] leading-none font-medium">
-      {discText(id, label)}
+    <span aria-hidden="true" className={`font-mono ${size} leading-none font-medium`}>
+      {text}
     </span>
   );
 }
