@@ -8,6 +8,9 @@ export type StackNodeId = keyof Messages["stack"]["nodeDescriptions"];
 export const experienceLevels = ["basics", "intermediate", "advanced", "expert"] as const;
 export type ExperienceLevel = (typeof experienceLevels)[number];
 
+export const stackPresets = ["perso", "pro"] as const;
+export type StackPreset = (typeof stackPresets)[number];
+
 export type FamilyColor = {
   family: StackFamilyKey;
   color: string;
@@ -28,5 +31,5 @@ export type StackGraph = {
   nodes: readonly GraphNode[];
   edges: readonly GraphEdge[];
   familyColors: readonly FamilyColor[];
-  presetTypicalStack: readonly string[];
+  presets: Record<StackPreset, readonly string[]>;
 };

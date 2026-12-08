@@ -1,6 +1,7 @@
 import { useTranslations } from "use-intl";
 import { Star } from "lucide-react";
 import { filterChipClass } from "@/lib/filterChipClass";
+import type { StackPreset } from "@/types/stack-graph";
 
 type FilterPill = {
   key: string;
@@ -12,18 +13,18 @@ type GraphFiltersProps = {
   filters: FilterPill[];
   activeFilters: Set<string>;
   onToggle: (key: string) => void;
-  presetActive: boolean;
-  onPresetToggle: () => void;
-  presetLabel: string;
+  presets: { key: StackPreset; label: string }[];
+  activePreset: StackPreset | null;
+  onPresetToggle: (key: StackPreset) => void;
 };
 
 export function GraphFilters({
   filters,
   activeFilters,
   onToggle,
-  presetActive,
+  presets,
+  activePreset,
   onPresetToggle,
-  presetLabel,
 }: GraphFiltersProps): React.JSX.Element {
   const t = useTranslations("stack");
   return (
@@ -47,20 +48,26 @@ export function GraphFilters({
           </button>
         );
       })}
-      <button
-        type="button"
-        onClick={onPresetToggle}
-        aria-pressed={presetActive}
-        className={filterChipClass(presetActive)}
-      >
-        <Star
-          aria-hidden="true"
-          className="size-3.5"
-          strokeWidth={1.5}
-          fill={presetActive ? "currentColor" : "none"}
-        />
-        {presetLabel}
-      </button>
+      {presets.map(({ key, label }) => {
+        const isActive = activePreset === key;
+        return (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onPresetToggle(key)}
+            aria-pressed={isActive}
+            className={filterChipClass(isActive)}
+          >
+            <Star
+              aria-hidden="true"
+              className="size-3.5"
+              strokeWidth={1.5}
+              fill={isActive ? "currentColor" : "none"}
+            />
+            {label}
+          </button>
+        );
+      })}
     </div>
   );
 }
