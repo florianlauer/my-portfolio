@@ -8,7 +8,6 @@ type NodeIconProps = {
   className?: string;
 };
 
-/** The node's brand icon in the current text color, or a short mono label without one. */
 export function NodeIcon({ id, label, className }: NodeIconProps): React.JSX.Element {
   const icon = iconMap[id];
   if (icon) {

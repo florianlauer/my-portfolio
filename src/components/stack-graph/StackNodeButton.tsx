@@ -4,7 +4,6 @@ import type { ExperienceLevel, GraphNode } from "@/types/stack-graph";
 import { NodeIcon } from "@/components/stack-graph/NodeIcon";
 import { nodeName, type NodeTone } from "@/components/stack-graph/stack-view";
 
-// Disc diameter grows with the level: mobile, then md and up.
 const DISC_SIZE: Record<ExperienceLevel, string> = {
   expert: "size-[46px] md:size-[54px]",
   advanced: "size-10 md:size-[46px]",
@@ -12,7 +11,6 @@ const DISC_SIZE: Record<ExperienceLevel, string> = {
   basics: "size-7 md:size-[30px]",
 };
 
-// Each tone sets the disc's border, icon and fill colors and the name's color.
 // Dimming mixes colors toward the background so discs and names stay opaque
 // and the links keep passing under them.
 const TONE_CLASS: Record<NodeTone, { disc: string; name: string }> = {
@@ -59,7 +57,6 @@ export function StackNodeButton({
   const style = TONE_CLASS[tone];
   return (
     <motion.button
-      // Glides to its new place when a filter adds or removes families.
       layout="position"
       type="button"
       data-stack-node={node.id}

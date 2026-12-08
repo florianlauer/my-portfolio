@@ -10,7 +10,6 @@ declare module "use-intl" {
 
 declare module "react" {
   interface CSSProperties {
-    /** A stack family color, read by `--fam` utilities in the stack graph. */
     "--fam"?: string;
   }
 }

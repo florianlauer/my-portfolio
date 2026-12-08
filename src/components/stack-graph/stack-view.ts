@@ -11,7 +11,7 @@ import {
 export const filterKeys = ["frontend", "backend", "devops", "ai"] as const;
 export type FilterKey = (typeof filterKeys)[number];
 
-/** Families each filter chip controls. "methods" has no chip: it is always visible. */
+// "methods" has no chip: it is always visible.
 export const FILTER_GROUPS: Record<FilterKey, readonly StackFamilyKey[]> = {
   frontend: ["frontend", "mobile"],
   backend: ["backend", "data"],
@@ -19,14 +19,12 @@ export const FILTER_GROUPS: Record<FilterKey, readonly StackFamilyKey[]> = {
   ai: ["ai"],
 };
 
-/** Desktop columns, left to right. Below lg they stack in this order. */
 export const STACK_COLUMNS: readonly (readonly StackFamilyKey[])[] = [
   ["frontend", "mobile"],
   ["backend", "data", "integrations"],
   ["infra", "ai", "methods"],
 ];
 
-/** Node columns of a family grid on mobile, where the card opens inline. */
 export const MOBILE_GRID_COLUMNS = 4;
 
 export type StackViewState = {
@@ -53,7 +51,6 @@ export type StackViewAction =
 export type StackModel = {
   nodeById: ReadonlyMap<StackNodeId, GraphNode>;
   neighbors: ReadonlyMap<StackNodeId, ReadonlySet<StackNodeId>>;
-  /** Each family's nodes, highest level first. */
   familyNodes: ReadonlyMap<StackFamilyKey, readonly GraphNode[]>;
   edges: readonly GraphEdge[];
   presets: Record<StackPreset, ReadonlySet<StackNodeId>>;
@@ -123,7 +120,6 @@ export function stackViewReducer(
   }
 }
 
-/** At least one filter stays on; a hidden family takes the selection and hover with it. */
 function toggleFilter(model: StackModel, state: StackViewState, key: FilterKey): StackViewState {
   if (state.filters.has(key) && state.filters.size === 1) return state;
   const filters = new Set(state.filters);
@@ -141,10 +137,8 @@ function toggleFilter(model: StackModel, state: StackViewState, key: FilterKey):
 
 export type NodeTone = "selected" | "hovered" | "hoverNeighbor" | "neighbor" | "dimmed" | "normal";
 
-/**
- * First matching rule wins. The hover preview sits above the selection so it can
- * light up a node and its neighbors while another node's card stays open.
- */
+// The hover preview sits above the selection so it can light up a node and its
+// neighbors while another node's card stays open.
 const NODE_TONE_RULES: readonly {
   tone: NodeTone;
   applies: (model: StackModel, state: StackViewState, id: StackNodeId) => boolean;
@@ -167,7 +161,6 @@ const NODE_TONE_RULES: readonly {
   { tone: "dimmed", applies: (m, s, id) => s.preset !== null && !m.presets[s.preset].has(id) },
 ];
 
-/** The hovered node, unless it is the selected one (its links are already lit). */
 function peekId(state: StackViewState): StackNodeId | null {
   return state.hoveredId !== null && state.hoveredId !== state.selectedId ? state.hoveredId : null;
 }
@@ -194,7 +187,6 @@ export function edgeTone(
   return "rest";
 }
 
-/** Visible neighbors of a node, in data order: the card's "related to" buttons. */
 export function visibleNeighbors(
   model: StackModel,
   families: ReadonlySet<StackFamilyKey>,
@@ -205,10 +197,7 @@ export function visibleNeighbors(
   );
 }
 
-/**
- * Index of the node after which the inline card opens: the last node of the
- * selected node's row in a grid of `columns` columns.
- */
+// The inline card opens after the last node of the selected node's row.
 export function cardSlotIndex(index: number, count: number, columns: number): number {
   const rowEnd = Math.floor(index / columns) * columns + columns - 1;
   return Math.min(rowEnd, count - 1);
@@ -216,11 +205,7 @@ export function cardSlotIndex(index: number, count: number, columns: number): nu
 
 export type Point = readonly [x: number, y: number];
 
-/**
- * A shallow curve between two disc centers, bowed to the left of the a→b
- * direction. `fromEnd` traces the same curve from b back to a, so a link can
- * be drawn in starting from either node.
- */
+// `fromEnd` traces the same curve from b to a, so a link draws in from either node.
 export function edgePath([x1, y1]: Point, [x2, y2]: Point, fromEnd = false): string {
   const bow = 0.12;
   const dx = x2 - x1;
@@ -232,7 +217,6 @@ export function edgePath([x1, y1]: Point, [x2, y2]: Point, fromEnd = false): str
     : `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
 }
 
-// Abbreviations shown in place of a missing icon, and as the node name.
 const SHORT_LABEL: Partial<Record<StackNodeId, string>> = {
   tdd: "TDD",
   ddd: "DDD",
@@ -251,12 +235,10 @@ const SHORT_LABEL: Partial<Record<StackNodeId, string>> = {
   "llm-apis": "LLM",
 };
 
-/** Name under a node: its abbreviation, or its label without the parenthesis. */
 export function nodeName(id: StackNodeId, label: string): string {
   return SHORT_LABEL[id] ?? label.replace(/\s*\(.*\)\s*/, "").trim();
 }
 
-/** Text drawn in the disc of a node without an icon. */
 export function discText(id: StackNodeId, label: string): string {
   return SHORT_LABEL[id] ?? label.slice(0, 5);
 }

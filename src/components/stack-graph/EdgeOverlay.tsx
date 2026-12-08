@@ -22,7 +22,6 @@ const PATH_CLASS =
 
 type Layout = { width: number; height: number; centers: ReadonlyMap<string, Point> };
 
-/** Disc centers relative to the wrapper, for every node currently laid out. */
 function measure(wrap: HTMLElement): Layout {
   const box = wrap.getBoundingClientRect();
   const centers = new Map<string, Point>();
@@ -39,16 +38,12 @@ function measure(wrap: HTMLElement): Layout {
 type EdgeOverlayProps = {
   wrapRef: React.RefObject<HTMLElement | null>;
   edges: readonly DrawnEdge[];
-  /** Selection the lit links belong to: a new one draws them in again. */
   selectedId: StackNodeId | null;
 };
 
-/**
- * Links between disc centers, under the nodes. Centers are measured on the
- * client only, so the server and the first client render draw no links.
- * Give it a new `key` inside `AnimatePresence` when the set of laid-out nodes
- * changes: the old links fade out and the new ones wait for the layout to settle.
- */
+// Centers are measured on the client only, so the server and the first client
+// render draw no links. Remount it with a new `key` inside `AnimatePresence`
+// when the laid-out nodes change: old links fade out, new ones wait for the layout.
 export function EdgeOverlay({ wrapRef, edges, selectedId }: EdgeOverlayProps): React.JSX.Element {
   const timings = useStackMotion();
   const [layout, setLayout] = useState<Layout | null>(null);

@@ -87,7 +87,6 @@ export function StackToolbar({
   );
 }
 
-/** Hollow circles growing with the level, the same scale as the node discs. */
 function LevelKey(): React.JSX.Element {
   const t = useTranslations("stack");
   return (

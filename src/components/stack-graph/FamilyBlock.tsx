@@ -9,7 +9,7 @@ type FamilyBlockProps = {
   children: React.ReactNode;
 };
 
-/** A family's rule, name and node count over its grid of nodes. Opaque text keeps links under it. */
+// Opaque text keeps the links under it.
 export function FamilyBlock({ family, count, children }: FamilyBlockProps): React.JSX.Element {
   const t = useTranslations("stack");
   const timings = useStackMotion();

@@ -4,25 +4,16 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 type StackMotion = {
-  /** Families leaving after a filter toggle. */
   leave: Transition;
-  /** Remaining nodes and headers gliding to their new place. */
   move: Transition;
-  /** Families entering after a filter toggle. */
   enter: Transition;
-  /** Card column: the old content fades out, then the new one fades in. */
   cardOut: Transition;
   cardIn: Transition;
-  /** Mobile inline card folding and unfolding under its row. */
   fold: Transition;
   unfold: Transition;
-  /** The selected node's links drawing in from it. */
   draw: Transition;
-  /** Links fade back in once the layout has settled. */
   linksIn: Transition;
-  /** Wait before measuring links after a filter toggle: leave, then move. */
   settleMs: number;
-  /** Mobile scroll to a node picked from the card, once the cards have folded and unfolded. */
   scroll: { behavior: ScrollBehavior; delayMs: number };
 };
 
@@ -56,12 +47,10 @@ const REDUCED: StackMotion = {
   scroll: { behavior: "auto", delayMs: 0 },
 };
 
-/** Stack page timings, all instant when the system asks for reduced motion. */
 export function useStackMotion(): StackMotion {
   return usePrefersReducedMotion() ? REDUCED : FULL;
 }
 
-/** Enter and exit of a family block or a whole column when a filter is toggled. */
 export function familyPresence(timings: StackMotion) {
   return {
     initial: { opacity: 0, y: 8 },

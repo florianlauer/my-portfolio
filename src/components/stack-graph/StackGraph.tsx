@@ -48,7 +48,6 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
   const families = activeFamilies(filters);
   const rootRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  // Node to focus once a "related to" button has moved the selection to it.
   const pendingFocusRef = useRef<StackNodeId | null>(null);
 
   const colorOf = useMemo(() => {
@@ -58,7 +57,6 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
 
   useEffect(() => {
     if (selectedId === null) return undefined;
-    // A click outside any node, the card and the toolbar clears the selection.
     const onClick = (event: MouseEvent) => {
       if (
         event.target instanceof Element &&
