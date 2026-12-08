@@ -197,6 +197,8 @@ export const stackGraph = {
       "react",
       "nextjs",
       "styled-components",
+      "capacitor",
+      "bitrise",
       "nodejs",
       "nestjs",
       "graphql",
