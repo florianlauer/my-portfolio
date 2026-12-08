@@ -2,14 +2,14 @@ import type { StackGraph } from "@/types/stack-graph";
 
 export const stackGraph = {
   familyColors: [
-    { family: "frontend", color: "oklch(0.75 0.18 85)" },
-    { family: "mobile", color: "oklch(0.70 0.19 55)" },
-    { family: "backend", color: "oklch(0.68 0.16 230)" },
-    { family: "data", color: "oklch(0.72 0.14 195)" },
-    { family: "infra", color: "oklch(0.70 0.14 170)" },
-    { family: "integrations", color: "oklch(0.65 0.20 300)" },
-    { family: "ai", color: "oklch(0.68 0.19 15)" },
-    { family: "methods", color: "oklch(0.72 0.15 145)" },
+    { family: "frontend", color: "oklch(76% 0.085 85)" },
+    { family: "mobile", color: "oklch(76% 0.085 52)" },
+    { family: "backend", color: "oklch(76% 0.085 245)" },
+    { family: "data", color: "oklch(76% 0.085 205)" },
+    { family: "infra", color: "oklch(76% 0.085 165)" },
+    { family: "integrations", color: "oklch(76% 0.085 305)" },
+    { family: "ai", color: "oklch(76% 0.085 22)" },
+    { family: "methods", color: "oklch(76% 0.085 135)" },
   ],
 
   nodes: [

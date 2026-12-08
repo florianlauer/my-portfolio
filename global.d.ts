@@ -8,6 +8,12 @@ declare module "use-intl" {
   }
 }
 
+declare module "react" {
+  interface CSSProperties {
+    "--fam"?: string;
+  }
+}
+
 declare global {
   /** Injected by vite.config.ts at build time. */
   const __SITE_URL__: string;
