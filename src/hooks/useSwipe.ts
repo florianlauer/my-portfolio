@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type UseSwipeOptions = {
   onPrev: () => void;
   onNext: () => void;
+  viewportRef: React.RefObject<HTMLElement | null>;
 };
 
 type UseSwipeReturn = {
@@ -16,12 +17,12 @@ type UseSwipeReturn = {
 
 const SWIPE_THRESHOLD_PX = 50;
 
-export function useSwipe({ onPrev, onNext }: UseSwipeOptions): UseSwipeReturn {
+export function useSwipe({ onPrev, onNext, viewportRef }: UseSwipeOptions): UseSwipeReturn {
   const [dragDelta, setDragDelta] = useState(0);
   const [isDragAnimating, setIsDragAnimating] = useState(false);
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const containerWidthRef = useRef(1000);
+  const containerWidthRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
   const latestDragRef = useRef(0);
   const pendingDirectionRef = useRef<"prev" | "next" | null>(null);
@@ -32,21 +33,16 @@ export function useSwipe({ onPrev, onNext }: UseSwipeOptions): UseSwipeReturn {
     callbacksRef.current = { onPrev, onNext };
   });
 
-  useEffect(() => {
-    const updateWidth = (): void => {
-      containerWidthRef.current = window.innerWidth;
-    };
-    updateWidth();
-    window.addEventListener("resize", updateWidth, { passive: true });
-    return () => window.removeEventListener("resize", updateWidth);
-  }, []);
-
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    const t = e.touches[0];
-    if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
-    latestDragRef.current = 0;
-    setIsDragAnimating(false);
-  }, []);
+  const handleTouchStart = useCallback(
+    (e: React.TouchEvent) => {
+      const t = e.touches[0];
+      if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+      containerWidthRef.current = viewportRef.current?.clientWidth ?? 0;
+      latestDragRef.current = 0;
+      setIsDragAnimating(false);
+    },
+    [viewportRef],
+  );
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     const start = touchStartRef.current;

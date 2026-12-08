@@ -6,6 +6,7 @@
     yamllint
     docker
     colima
+    imagemagick
   ];
 
   languages.javascript = {

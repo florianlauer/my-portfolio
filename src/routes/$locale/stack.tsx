@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createTranslator, useTranslations } from "use-intl";
+import { PageHeader } from "@/components/page-shell/PageHeader";
 import { PageShell } from "@/components/page-shell/PageShell";
 import { stackGraph } from "@/content/stack-graph";
 import { pageHead } from "@/i18n/metadata";
@@ -24,9 +25,9 @@ function StackPage(): React.JSX.Element {
   const t = useTranslations("stack");
 
   return (
-    <PageShell containerClassName="max-w-7xl">
+    <PageShell>
       <div>
-        <h1 className="mb-6 text-3xl font-semibold tracking-tight">{t("pageTitle")}</h1>
+        <PageHeader title={t("pageTitle")} className="mb-10" />
         <StackGraph data={stackGraph} />
       </div>
     </PageShell>

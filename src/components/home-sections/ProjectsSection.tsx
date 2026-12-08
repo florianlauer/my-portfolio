@@ -40,7 +40,7 @@ export const ProjectsSection = (): React.JSX.Element => {
 };
 
 function ProjectRow({
-  project: { id, url, screenshot, tech },
+  project: { id, name, url, screenshot, tech },
   screenshotLast,
 }: {
   project: ProjectStructure;
@@ -75,7 +75,7 @@ function ProjectRow({
 
       <div>
         <h3 className="text-[clamp(1.75rem,2.8vw,2.375rem)] leading-[1.04] font-medium tracking-[-0.03em]">
-          {id}
+          {name}
         </h3>
         <p className="mt-2 font-medium text-primary tabular-nums">{t(`items.${id}.figure`)}</p>
         <dl className="mt-7">

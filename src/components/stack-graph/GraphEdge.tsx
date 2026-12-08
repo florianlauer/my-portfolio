@@ -25,7 +25,7 @@ export function GraphEdge({
   const cy2 = y2 - dy * 0.1;
   const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
 
-  const stroke = highlighted ? "var(--foreground)" : "#888";
+  const stroke = highlighted ? "var(--foreground)" : "var(--subtle)";
   const strokeWidth = highlighted ? 3 : 1.5;
   const strokeOpacity = highlighted ? 0.85 : 0.35;
 
