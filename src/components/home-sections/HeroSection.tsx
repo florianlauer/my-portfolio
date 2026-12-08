@@ -50,7 +50,7 @@ export const HeroSection = (): React.JSX.Element => {
         </p>
       </div>
 
-      <figure className="order-first w-full max-w-105 split:order-none split:max-w-125 split:justify-self-end">
+      <figure className="hero-portrait order-first w-full max-w-105 split:order-none split:max-w-125 split:justify-self-end">
         <Image
           src={siteIdentity.heroImage.src}
           alt={tSite("heroImageAlt")}
@@ -58,7 +58,7 @@ export const HeroSection = (): React.JSX.Element => {
           height={600}
           priority
           sizes="(min-width: 54rem) 500px, (min-width: 28rem) 420px, 100vw"
-          className="aspect-square w-full rounded-lg object-cover object-[42%_30%] split:aspect-5/6"
+          className="aspect-square w-full object-cover object-[42%_30%] split:aspect-5/6"
         />
       </figure>
     </section>
