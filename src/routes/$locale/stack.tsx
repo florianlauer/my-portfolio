@@ -6,7 +6,7 @@ import { stackGraph } from "@/content/stack-graph";
 import { pageHead } from "@/i18n/metadata";
 import { StackGraph } from "@/components/stack-graph/StackGraph";
 
-// Route-level code splitting keeps the heavy d3/simple-icons bundle out of other pages.
+// Route-level code splitting keeps the simple-icons bundle out of other pages.
 export const Route = createFileRoute("/$locale/stack")({
   head: ({ match }) => {
     const { locale, messages } = match.context;
