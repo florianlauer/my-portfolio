@@ -210,7 +210,8 @@ export function StackGraph({ data }: StackGraphProps): React.JSX.Element {
               </div>
             </LayoutGroup>
           </div>
-          <aside aria-live="polite" className="sticky top-6 hidden md:block">
+          {/* Sticks below the fixed site nav, like the home sections' scroll-mt-24. */}
+          <aside aria-live="polite" className="sticky top-28 hidden md:block">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={selectedId ?? "opinion"}
