@@ -289,7 +289,7 @@
       "agent-evals": "Um zu wissen, was ein Skill bringt, vergleiche ich die Antworten eines Agents mit und ohne ihn, bewertet über mehrere Iterationen.",
       "remote-dev": "Ich entwickle auf einem VPS und Servern zu Hause, verbunden über Tailscale. Mit T3 Code steuere ich die Agents aus dem Browser. Ein selbstgebautes Dashboard verfolgt ihre Sitzungen, ihren Speicher und tote Sitzungen, die aufzuräumen sind.",
       "mcp": "Über MCP-Server verbinde ich meine Agents mit Dokumentation, einem Browser, Tickets und Monitoring.",
-      "llm-apis": "Ich rufe Modelle über OpenRouter auf, oder lokal mit Ollama und Gemini Nano, wenn der Text das Gerät nicht verlassen darf. prosed, meine Grammatikprüfung, läuft auf diesen lokalen Modellen, und ein LLM extrahiert die Rezepte für die table des recettes.",
+      "llm-apis": "Ich rufe Modelle über OpenRouter auf, oder lokal mit Ollama und Gemini Nano, wenn der Text das Gerät nicht verlassen darf. prosed, meine Grammatikprüfung, läuft auf diesen lokalen Modellen, und für La table des recettes extrahiert ein LLM die Rezepte aus gescannten Seiten.",
       "modal": "Für GPU-Jobs auf Abruf in Python, ohne dass eine Maschine dauerhaft läuft."
     }
   },
