@@ -6,7 +6,7 @@
 - ✅ **v1.1 Polish & Mobile** — Phases 5–6 (shipped 2026-05-10)
 - ✅ **v1.2 CI & Motion Home** — Phase 7 (shipped 2026-05-11), phase 8 remplacée par la refonte
 - ✅ **v2.0 Refonte UX/UI** — Phase 9 (shipped 2026-12-08)
-- 📋 **v2.1 Stack** — Phases 10–11 (planned)
+- 📋 **v2.1 Stack** — Phases 10–12 (planned)
 
 ## Phases
 
@@ -94,7 +94,7 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 - [x] Lot 5 : pages secondaires et filtre pays de la galerie — PR #16
 - [x] Finitions : textes, portrait K, contraste du globe, mise à jour de /stack (presets perso et pro) — PR #17
 
-### 📋 v2.1 Stack (Phases 10–11)
+### 📋 v2.1 Stack (Phases 10–12)
 
 #### Phase 10: Contraste de la section Stack (home)
 
@@ -124,8 +124,8 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 
 **Plans:**
 
-- [ ] 11-01 : 2 ou 3 propositions visuelles en maquettes (1440 px et 390 px), sans toucher au code du site
-- [ ] 11-02 : implémentation de la proposition retenue
+- [x] 11-01 : 2 ou 3 propositions visuelles en maquettes (1440 px et 390 px), sans toucher au code du site — 2026-12-08
+- [x] 11-02 : implémentation de la proposition retenue, une constellation par famille à la place du graphe de forces — PR #19, 2026-12-08
 
 **Success criteria:**
 
@@ -142,6 +142,23 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 - Sur desktop, la légende recouvre en partie un nœud en bas à gauche du graphe.
 - Les libellés blancs des nœuds (11 px) n'atteignent pas 4,5:1 sur certaines couleurs de famille, par exemple « Harness » à environ 3,3:1 sur le rose de la famille IA (relevé par la revue croisée de la PR #18).
 
+#### Phase 12: Presets pro et perso : nœuds IA
+
+**Goal:** Ajouter la famille « AI & agents » aux presets « Stack pro » et « Stack perso » de `/stack`. L'IA fait partie du travail quotidien de Florian, au bureau comme sur ses projets perso, et aucun des deux presets n'en contenait.
+
+**UI hint:** yes
+
+**Plans:**
+
+- [x] 12-01 : répartition validée par Florian. Les deux presets : agents de code, écriture de skills, harness, orchestration multi-agents, MCP. Perso seul : évals de skills, dev à distance, API de LLM, Modal. Pro passe de 17 à 22 nœuds, perso de 11 à 20 — 2026-12-09
+
+**Success criteria:**
+
+1. Seuls `presets.pro` et `presets.perso` de `src/content/stack-graph.ts` changent : ni nouveau nœud, ni nouvelle traduction
+2. Avec chaque preset actif, les nœuds IA retenus ne sont plus atténués et le compteur affiche la nouvelle taille du preset
+3. Nœuds lisibles et sans chevauchement à 1440 et 390 px, preset actif
+4. `pnpm check`, `pnpm test` et `pnpm build` verts
+
 ## Progress
 
 | Phase                       | Milestone | Plans Complete | Status      | Completed  |
@@ -156,4 +173,5 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 | 8. Motion Home Polish       | v1.2      | 0/2            | Superseded  | —          |
 | 9. Refonte UX/UI            | v2.0      | 6/6            | Complete    | 2026-12-08 |
 | 10. Contraste section Stack | v2.1      | 2/2            | Complete    | 2026-12-08 |
-| 11. Page /stack visuelle    | v2.1      | 0/2            | Not started | —          |
+| 11. Page /stack visuelle    | v2.1      | 2/2            | Complete    | 2026-12-08 |
+| 12. Presets IA              | v2.1      | 1/1            | Complete    | 2026-12-09 |
