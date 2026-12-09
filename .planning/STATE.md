@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v2.1
 milestone_name: Stack
-status: planned
+status: complete
 stopped_at: ""
-last_updated: "2026-12-08T00:00:00.000Z"
-last_activity: 2026-12-08 -- Phase 9 (Refonte UX/UI) shipped via PR #12 to #17
+last_updated: "2026-12-09T00:00:00.000Z"
+last_activity: 2026-12-09 -- Phase 12 (Presets IA) shipped
 progress:
-  total_phases: 2
-  completed_phases: 0
-  total_plans: 3
-  completed_plans: 0
-  percent: 0
+  total_phases: 3
+  completed_phases: 3
+  total_plans: 5
+  completed_plans: 5
+  percent: 100
 ---
 
 # Project State
@@ -21,17 +21,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-10 after v1.1 close)
 
 **Core value:** Le visiteur comprend en un coup d'oeil les relations entre les compétences de Florian
-**Current focus:** v2.1 — Stack (contraste de la section Stack de la home, nouvelle proposition visuelle de la page /stack)
+**Current focus:** v2.1 — Stack (contraste de la section Stack de la home, nouvelle proposition visuelle de la page /stack, nœuds IA dans les presets pro et perso)
 
 ## Current Position
 
-Milestone: v2.1 -- planned (v2.0 Refonte UX/UI shipped, phase 8 superseded by it)
-Phase: next = 10 (Contraste section Stack) and 11 (Page /stack visuelle)
-Plan: none started
-Status: Phase 9 (Refonte UX/UI) shipped via PR #12 to #17
-Last activity: 2026-12-08 -- Phase 9 (Refonte UX/UI) shipped
+Milestone: v2.1 -- phases 10 to 12 complete (v2.0 Refonte UX/UI shipped, phase 8 superseded by it)
+Phase: 12 (Presets IA) complete
+Plan: 12-01 complete
+Status: Phase 11 shipped via PR #19, phase 12 via the presets PR
+Last activity: 2026-12-09 -- Phase 12 (Presets IA) shipped
 
-Next step: phase 10 et phase 11 (11-01 : propositions visuelles à valider avant implémentation)
+Next step: clôturer le milestone v2.1 ou y planifier une nouvelle phase (défauts connus de /stack listés sous la phase 11)
 
 ## Performance Metrics
 
