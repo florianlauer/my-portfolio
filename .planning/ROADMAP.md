@@ -6,7 +6,7 @@
 - ✅ **v1.1 Polish & Mobile** — Phases 5–6 (shipped 2026-05-10)
 - ✅ **v1.2 CI & Motion Home** — Phase 7 (shipped 2026-05-11), phase 8 remplacée par la refonte
 - ✅ **v2.0 Refonte UX/UI** — Phase 9 (shipped 2026-12-08)
-- 📋 **v2.1 Stack** — Phases 10–12 (planned)
+- ✅ **v2.1 Stack** — Phases 10–12 (shipped 2026-12-09)
 
 ## Phases
 
@@ -94,7 +94,7 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 - [x] Lot 5 : pages secondaires et filtre pays de la galerie — PR #16
 - [x] Finitions : textes, portrait K, contraste du globe, mise à jour de /stack (presets perso et pro) — PR #17
 
-### 📋 v2.1 Stack (Phases 10–12)
+### ✅ v2.1 Stack (Phases 10–12)
 
 #### Phase 10: Contraste de la section Stack (home)
 
@@ -135,11 +135,8 @@ Full details : `.planning/MILESTONES.md` (entry v1.1)
 4. Textes en FR, EN et DE sans clé manquante
 5. `pnpm check`, `pnpm test` et `pnpm build` verts
 
-**Défauts connus à reprendre** (relevés le 2026-12-08 par le vérificateur de la PR #17, présents avant elle) :
+**Défaut connu à reprendre** :
 
-- En mouvement réduit, la mise en page n'est pas recalculée au redimensionnement. Passer de 390 à 1024 px fait grossir les nœuds sur place et en fait se chevaucher (17 paires mesurées) (`use-force-layout.ts`, branche reduced-motion).
-- Après un élargissement de 390 à 1024 px sans rechargement, la boîte du graphe garde la forme mobile (976×1627 au lieu de 976×732) : le `viewBox` du SVG pousse le conteneur au-delà de son `aspect-[4/3]` (`StackGraph.tsx`).
-- Sur desktop, la légende recouvre en partie un nœud en bas à gauche du graphe.
 - Les libellés blancs des nœuds (11 px) n'atteignent pas 4,5:1 sur certaines couleurs de famille, par exemple « Harness » à environ 3,3:1 sur le rose de la famille IA (relevé par la revue croisée de la PR #18).
 
 #### Phase 12: Presets pro et perso : nœuds IA
